@@ -1,5 +1,5 @@
-# Enable channel 11 and 16
-channel_mask: 0x10800
+# Enable channel 11, 16 and 25
+channel_mask: 0x2010800
 
 # You can add an installation code here
 # NOTE: This code must be added to the Zigbee network too!

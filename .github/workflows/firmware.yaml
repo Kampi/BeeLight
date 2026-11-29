@@ -20,11 +20,12 @@ env:
 jobs:
   generate_outputs:
     runs-on: ubuntu-24.04
-    container: ghcr.io/zephyrproject-rtos/ci:v0.27.4
+    # NCS 3.4.2 / Zephyr 4.4 need the Zephyr SDK 1.0.x
+    container: ghcr.io/zephyrproject-rtos/ci:v0.29.1
     strategy:
       matrix:
         built_type: [debug, release]
-        board: [beelight@1/nrf54l15/cpuapp]
+        board: [beelight@1/nrf54l15/cpuapp, beelight@2/nrf54l15/cpuapp]
 
     steps:
       - name: Checkout
@@ -74,11 +75,12 @@ jobs:
         working-directory: BeeLight/firmware/app
         run: |
           set -e
-          west build --build-dir "${{ env.BUILD_DIR }}" --pristine --board "${{ matrix.board }}" -- -DNCS_TOOLCHAIN_VERSION=NONE -DCONF_FILE="config/${{ matrix.built_type }}.conf" -DBOARD_ROOT=.
+          west build --build-dir "${{ env.BUILD_DIR }}" --sysbuild --pristine --board "${{ matrix.board }}" -- -DNCS_TOOLCHAIN_VERSION=NONE -DEXTRA_CONF_FILE="config/${{ matrix.built_type }}.conf" -DBOARD_ROOT=.
           src_hex=""
           if [ -f "${{ env.BUILD_DIR }}/merged.hex" ]; then src_hex="${{ env.BUILD_DIR }}/merged.hex"; fi
           if [ -z "$src_hex" ] && [ -f "${{ env.BUILD_DIR }}/zephyr/merged.hex" ]; then src_hex="${{ env.BUILD_DIR }}/zephyr/merged.hex"; fi
-          if [ -n "$src_hex" ]; then cp "$src_hex" "fw_images/${{ matrix.built_type }}.hex"; else echo "merged.hex not found, skipping"; fi
+          if [ -z "$src_hex" ] && [ -f "${{ env.BUILD_DIR }}/app/zephyr/zephyr.hex" ]; then src_hex="${{ env.BUILD_DIR }}/app/zephyr/zephyr.hex"; fi
+          if [ -n "$src_hex" ]; then cp "$src_hex" "fw_images/${{ matrix.built_type }}.hex"; else echo "firmware hex not found, skipping"; fi
 
       - name: Upload Firmware
         env:

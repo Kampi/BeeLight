@@ -4,16 +4,16 @@ Date: Tue, 3 Mar 2026 22:17:17 +0100
 Subject: [PATCH] Add BeeLight specific clusters
 
 ---
- lib/zboss/include/osif/zb_vendor.h            |   5 +
- lib/zboss/include/zboss_api_zcl.h             |   9 ++
- .../include/zcl/zb_beelight_co2_cluster.h     | 108 +++++++++++++++++
- .../include/zcl/zb_beelight_iaq_cluster.h     | 108 +++++++++++++++++
- .../include/zcl/zb_beelight_voc_cluster.h     | 108 +++++++++++++++++
- lib/zboss/include/zcl/zb_zcl_common.h         |   5 +-
- lib/zboss/src/CMakeLists.txt                  |   4 +-
- lib/zboss/src/zcl/beelight_co2_measurement.c  | 112 ++++++++++++++++++
- lib/zboss/src/zcl/beelight_iaq_measurement.c  | 111 +++++++++++++++++
- lib/zboss/src/zcl/beelight_voc_measurement.c  | 111 +++++++++++++++++
+ lib/zboss/include/zb_config.h                   |   5 +
+ lib/zboss/include/zboss_api_zcl.h               |   9 ++
+ lib/zboss/include/zcl/zb_beelight_co2_cluster.h | 108 +++++++++++++++++++++
+ lib/zboss/include/zcl/zb_beelight_iaq_cluster.h | 108 +++++++++++++++++++++
+ lib/zboss/include/zcl/zb_beelight_voc_cluster.h | 108 +++++++++++++++++++++
+ lib/zboss/include/zcl/zb_zcl_common.h           |   5 +-
+ lib/zboss/src/CMakeLists.txt                    |   4 +-
+ lib/zboss/src/zcl/beelight_co2_measurement.c    | 112 ++++++++++++++++++++++
+ lib/zboss/src/zcl/beelight_iaq_measurement.c    | 111 +++++++++++++++++++++
+ lib/zboss/src/zcl/beelight_voc_measurement.c    | 111 +++++++++++++++++++++
  10 files changed, 679 insertions(+), 2 deletions(-)
  create mode 100644 lib/zboss/include/zcl/zb_beelight_co2_cluster.h
  create mode 100644 lib/zboss/include/zcl/zb_beelight_iaq_cluster.h
@@ -22,24 +22,24 @@ Subject: [PATCH] Add BeeLight specific clusters
  create mode 100644 lib/zboss/src/zcl/beelight_iaq_measurement.c
  create mode 100644 lib/zboss/src/zcl/beelight_voc_measurement.c
 
-diff --git a/lib/zboss/include/osif/zb_vendor.h b/lib/zboss/include/osif/zb_vendor.h
-index 445e9b4..e8c48b5 100644
---- a/lib/zboss/include/osif/zb_vendor.h
-+++ b/lib/zboss/include/osif/zb_vendor.h
-@@ -376,6 +376,11 @@
- #define ZB_ZCL_SUPPORT_CLUSTER_WINDOW_COVERING
- #define ZB_ZCL_SUPPORT_CLUSTER_WWAH
+diff --git a/lib/zboss/include/zb_config.h b/lib/zboss/include/zb_config.h
+index 9e1128a..1df278f 100644
+--- a/lib/zboss/include/zb_config.h
++++ b/lib/zboss/include/zb_config.h
+@@ -57,6 +57,11 @@ constants etc.
+    @{ */
+ #include "zb_vendor.h"
  
-+/* Support custom IAQ, VOC and CO2 cluster */
++/* BeeLight: custom IAQ, VOC and CO2 clusters (public and private zb_vendor.h) */
 +#define ZB_BEELIGHT_SUPPORT_CLUSTER_IAQ_MEASUREMENT
 +#define ZB_BEELIGHT_SUPPORT_CLUSTER_VOC_MEASUREMENT
 +#define ZB_BEELIGHT_SUPPORT_CLUSTER_CO2_MEASUREMENT
 +
- #endif /* CONFIG_ZB_STACK_REGRESSION_TESTING_API */
- 
- /* Include rejoin backoff procedure (always included, except macsplit). */
+ /**
+    Load common ZBOSS definitions
+ */
 diff --git a/lib/zboss/include/zboss_api_zcl.h b/lib/zboss/include/zboss_api_zcl.h
-index 9effbbb..2442088 100644
+index 92d837f..fed9a52 100644
 --- a/lib/zboss/include/zboss_api_zcl.h
 +++ b/lib/zboss/include/zboss_api_zcl.h
 @@ -174,6 +174,15 @@
@@ -401,10 +401,10 @@ index 0000000..1de724a
 +
 +#endif /* ZB_BEELIGHT_VOC_MEASUREMENT_H_ */
 diff --git a/lib/zboss/include/zcl/zb_zcl_common.h b/lib/zboss/include/zcl/zb_zcl_common.h
-index b83bd65..20e4964 100644
+index dc12fbe..eac396a 100644
 --- a/lib/zboss/include/zcl/zb_zcl_common.h
 +++ b/lib/zboss/include/zcl/zb_zcl_common.h
-@@ -275,6 +275,9 @@ zb_zcl_cluster_write_attr_hook_t zb_zcl_get_control4_cluster_write_attr_hook(zb_
+@@ -269,6 +269,9 @@ zb_zcl_cluster_write_attr_hook_t zb_zcl_get_control4_cluster_write_attr_hook(zb_
  #define ZB_ZCL_CLUSTER_ID_PRESSURE_MEASUREMENT     0x0403U /*!< Pressure measurement */
  #define ZB_ZCL_CLUSTER_ID_REL_HUMIDITY_MEASUREMENT 0x0405U /*!< Relative humidity measurement */
  #define ZB_ZCL_CLUSTER_ID_OCCUPANCY_SENSING        0x0406U /*!< Occupancy sensing */
@@ -414,7 +414,7 @@ index b83bd65..20e4964 100644
  
  /* Measurement and Sensing: Concentration Measurement */
  #define ZB_ZCL_CLUSTER_ID_CARBON_DIOXIDE_MEASUREMENT 0x040DU /*!< Carbon Dioxide (CO2) measurement */
-@@ -2572,7 +2575,7 @@ zb_zcl_status_t zb_zcl_set_attr_val_manuf_internal(zb_uint8_t ep,
+@@ -2602,7 +2605,7 @@ zb_zcl_status_t zb_zcl_set_attr_val_manuf_internal(zb_uint8_t ep,
   */
  zb_zcl_status_t zb_zcl_map_ret_code_to_zcl_status(zb_ret_t ret_code);
  
@@ -424,10 +424,10 @@ index b83bd65..20e4964 100644
  #define ZB_ZCL_ATTRIB_LIST_GET_COUNT(list)    ZB_ARRAY_SIZE((list)) - 2
  
 diff --git a/lib/zboss/src/CMakeLists.txt b/lib/zboss/src/CMakeLists.txt
-index 77b497f..08f25d8 100644
+index 830a650..0a6ad88 100644
 --- a/lib/zboss/src/CMakeLists.txt
 +++ b/lib/zboss/src/CMakeLists.txt
-@@ -90,7 +90,9 @@ zephyr_library_sources(zcl/zcl_thermostat_ui_config.c)
+@@ -95,7 +95,9 @@ zephyr_library_sources(zcl/zcl_thermostat_ui_config.c)
  zephyr_library_sources(zcl/zcl_time.c)
  zephyr_library_sources(zcl/zcl_window_covering.c)
  zephyr_library_sources(zcl/zcl_wwah_common.c)
@@ -790,6 +790,3 @@ index 0000000..cd7314e
 +}
 +
 +#endif /* ZB_BEELIGHT_SUPPORT_CLUSTER_VOC_MEASUREMENT */
--- 
-2.34.1
-
