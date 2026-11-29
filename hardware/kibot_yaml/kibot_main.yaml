@@ -585,7 +585,9 @@ definitions:
 
   # Preflight ==================================================================
 
-  CHECK_ZONE_FILLS: false
+  # Fill the zones after the text variables are set and before the DRC and all PCB outputs.
+  # 'fill_zones' runs after the DRC (lowest priority), so the DRC would check the old fill.
+  CHECK_ZONE_FILLS: true
   STACKUP_TABLE_NOTE: external layer thicknesses are specified after plating
 
   # BoM ========================================================================
