@@ -448,7 +448,10 @@ jobs:
             echo "Netlist XML unchanged"
           else
             git commit -m "Update netlist XML from CI/CD (${{ env.DATE }})"
-            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            # A run of an earlier push may have pushed its netlist XML in the meantime. The XML of
+            # this run belongs to the newer schematic, so it wins a conflict ('theirs' is the commit
+            # that is replayed during the rebase).
+            git pull --rebase --autostash -X theirs origin "${{ github.ref_name }}"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
 
