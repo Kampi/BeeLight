@@ -43,9 +43,7 @@ Open-Source Zigbee-based light and environmental sensor with [Zigbee2MQTT](https
   - Temperature
   - Humidity
   - Pressure
-  - IAQ
-  - CO2 equivalent
-  - VOC equivalent
+  - IAQ, CO2 equivalent and VOC equivalent (optional, build with BSEC)
   - Light intensity
   - Battery voltage
 - Small housing (40x42x20 mm) with a 32x29 mm PCB
@@ -66,6 +64,14 @@ cd firmware/app
 west init -l .
 west update
 ```
+
+The firmware is pinned in `firmware/app/west.yml`:
+
+| Component | Version |
+| --- | --- |
+| nRF Connect SDK | v3.4.2 (Zephyr 4.4.2) |
+| ncs-zigbee add-on | v2.0.0 (ZBOSS 5.0.5.2, Zigbee 3.0 mode via `CONFIG_ZIGBEE_PRO_CORE_BEHAVIOR_R22`) |
+| Toolchain | nRF Connect SDK toolchain for v3.4 (Zephyr SDK 1.0.1) |
 
 You also need [nrfutil](https://www.nordicsemi.com/Products/Development-tools/nRF-Util) and the `nrf5sdk-tools` to flash the production configuration to the sensor. First install `nrfutil` and then run the following command to install the SDK tools:
 
@@ -98,8 +104,30 @@ The firmware can be built with the following command:
 
 ```sh
 cd firmware/app
-west build --build-dir build . --pristine --board beelight@1/nrf54l15/cpuapp -- -DNCS_TOOLCHAIN_VERSION=NONE -DEXTRA_CONF_FILE=config/debug.conf -DBOARD_ROOT=.
+west build --build-dir build . --sysbuild --pristine --board beelight@1/nrf54l15/cpuapp -- -DNCS_TOOLCHAIN_VERSION=NONE -DEXTRA_CONF_FILE=config/debug.conf -DBOARD_ROOT=.
 ```
+
+Select the board revision that matches your PCB:
+
+| PCB | Board | I2C |
+| --- | --- | --- |
+| Version 1 | `beelight@1/nrf54l15/cpuapp` | emulated (`gpio-i2c`, SDA P2.06, SCL P0.03) |
+| Version 2 | `beelight@2/nrf54l15/cpuapp` | hardware TWIM (SDA P0.04, SCL P0.03) |
+
+The Zigbee channel is fixed with `CONFIG_ZIGBEE_CHANNEL` (default 25) and must match your coordinator.
+
+The gas measurement of the BME688 is disabled by default because its heater dominates the power consumption. To build with Bosch BSEC for IAQ, CO2 and VOC, add `config/bsec.conf`:
+
+```sh
+west build --build-dir build . --sysbuild --pristine --board beelight@1/nrf54l15/cpuapp -- -DNCS_TOOLCHAIN_VERSION=NONE "-DEXTRA_CONF_FILE=config/release.conf;config/bsec.conf" -DBOARD_ROOT=.
+```
+
+| Build | Measured values | Average current | SW build ID |
+| --- | --- | --- | --- |
+| Default | Temperature, humidity, pressure, light, battery | about 2.5 µA | `<version>-nobsec` |
+| With `config/bsec.conf` | Additionally IAQ, CO2 and VOC | about 30 µA | `<version>-bsec` |
+
+The currents were measured on PCB version 1 at 2.9 V, see [docs/measurements](docs/measurements). The default build was measured over 24 h with a mean of 2.45 µA, which is about 8 years with a CR2032.
 
 You also need a Zigbee network to test and integrate the device. I use [Zigbee2MQTT](https://www.zigbee2mqtt.io/) running on a Raspberry Pi which allows me to connect my Zigbee network with my Home Automation.
 
@@ -118,6 +146,21 @@ to flash the firmware into the module.
 
 > **NOTE**
 > For some reason the current consumption stays high after flashing. I recommend a complete power cycle after flashing to make sure the device is consuming the lowest current possible.
+>
+> **NOTE**
+> Do not erase the whole device when updating: the production config at `0x17a000` holds the IEEE address. Without it the device joins with a different address.
+
+The flash layout is defined in `boards/kampi/beelight/beelight_nrf54l15_cpuapp.dts`:
+
+| Partition | Address | Size |
+| --- | --- | --- |
+| Application | `0x000000` | 1480 kB |
+| ZBOSS NVRAM | `0x172000` | 32 kB |
+| ZBOSS production config | `0x17a000` | 4 kB |
+| Settings (ZMS) | `0x17b000` | 8 kB |
+
+> **NOTE**
+> When updating from a firmware based on NCS 2.9, erase only the ZBOSS NVRAM and the settings partition (ZMS replaces FCB) and join the network again. The BSEC calibration starts from scratch.
 
 #### Generate the production config for the device
 
@@ -135,7 +178,7 @@ nrfjprog --program zigbee_config.hex --verify
 ```
 
 > **NOTE**
-> The offset `0x17a000` is taken from the `PM_ZBOSS_PRODUCT_CONFIG_OFFSET` macro in `build/<app>/zephyr/include/generated/pm_config.h`. Also make sure to change `extended_address` in the Zigbee
+> The offset `0x17a000` is the `zboss_product_config` partition in the board devicetree. Also make sure to change `extended_address` in the Zigbee
 > configuration file if you use more than one device!
 
 ### Housing
@@ -157,7 +200,9 @@ The device uses different standard and custom cluster to report the data to the 
 
 #### Custom cluster
 
-The device uses three custom cluster to report `IAQ`, `VOC` and `CO2` to the network. All three clusters have four attributes for `value`, `min_value`, `max_value` and `tolerance`.
+Firmware built with BSEC uses three custom cluster to report `IAQ`, `VOC` and `CO2` to the network. The default build does not have these clusters. Each cluster has the attributes `value`, `min_value`, `max_value` and `tolerance`.
+
+The Basic cluster attribute `SWBuildID` (`0x4000`) shows the variant, for example `2.0.0-nobsec` or `2.0.0-bsec`.
 
 | Cluster | ID |
 | ------- | -- |
@@ -178,114 +223,16 @@ Make sure to use a Zigbee 3 compatible dongle like [SONOFF ZBDongle-E](https://s
 
 #### Install the device to Zigbee2MQTT
 
-> **NOTE**
-> Because it's not possible to use custom clusters with Zigbee2MQTT easily, you must adjust the application directly to use the sensor. Please take a look into the directory `z2m/data/external_converters/example` if you want to check how the modified files look like.
+The external converter registers the custom IAQ, VOC and CO2 clusters itself, so Zigbee2MQTT and its `node_modules` do not need to be patched (tested with Zigbee2MQTT 2.12.0).
 
 1. Download and install [Zigbee2MQTT](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt)
-2. Copy the external converter from `z2m/data_external_converters` to the `data` directory of your `Zigbee2MQTT` installation
-3. Switch into the directory `.../zigbee2mqtt/node_modules/zigbee-herdsman/dist/zspec/zcl/definition` and open `cluster.js` and add the following code to `exports.Clusters`
-
-```ts
-...
-    msBeelightIAQ: {
-        ID: 6666,
-        attributes: {
-            measuredValue: { ID: 0, type: enums_1.DataType.UINT16 },
-            minMeasuredValue: { ID: 1, type: enums_1.DataType.UINT16 },
-            maxMeasuredValue: { ID: 2, type: enums_1.DataType.UINT16 },
-            tolerance: { ID: 3, type: enums_1.DataType.UINT8 },
-        },
-        commands: {},
-        commandsResponse: {},
-    },
-    msBeelightVOC: {
-        ID: 6667,
-        attributes: {
-            measuredValue: { ID: 0, type: enums_1.DataType.UINT16 },
-            minMeasuredValue: { ID: 1, type: enums_1.DataType.UINT16 },
-            maxMeasuredValue: { ID: 2, type: enums_1.DataType.UINT16 },
-            tolerance: { ID: 3, type: enums_1.DataType.UINT8 },
-        },
-        commands: {},
-        commandsResponse: {},
-    },
-    msBeelightCO2: {
-        ID: 6668,
-        attributes: {
-            measuredValue: { ID: 0, type: enums_1.DataType.UINT16 },
-            minMeasuredValue: { ID: 1, type: enums_1.DataType.UINT16 },
-            maxMeasuredValue: { ID: 2, type: enums_1.DataType.UINT16 },
-            tolerance: { ID: 3, type: enums_1.DataType.UINT8 },
-        },
-        commands: {},
-        commandsResponse: {},
-    },
-...
-```
-
-4. Save the file
-5. Switch to `.../zigbee2mqtt/node_modules/zigbee-herdsman-converters/dist/lib`
-6. Open the file `modernExtend.js` and add the following cluster to the end of the list at the end of the file:
-7. Add
-
-```js
-...
-exports.BeeLight_iaq = BeeLight_iaq;
-exports.BeeLight_co2 = BeeLight_co2;
-exports.BeeLight_voc = BeeLight_voc;
-...
-```
-
-8. Extend the following section
-
-```js
-// #region Measurement and Sensing
-function BeeLight_iaq(args = {}) {
-    return numeric({
-        name: "BeeLight_iaq",
-        cluster: "msBeelightIAQ",
-        attribute: "measuredValue",
-        reporting: { min: "5_MINUTES", max: "1_HOUR", change: 10 },
-        description: "Measured IAQ value",
-        unit: "",
-        scale: 1,
-        access: "STATE_GET",
-        ...args,
-    });
-}
-function BeeLight_co2(args = {}) {
-    return numeric({
-        name: "BeeLight_co2",
-        cluster: "msBeelightCO2",
-        attribute: "measuredValue",
-        reporting: { min: "5_MINUTES", max: "1_HOUR", change: 10 },
-        description: "Measured CO2 value",
-        unit: "ppm",
-        scale: 1,
-        access: "STATE_GET",
-        ...args,
-    });
-}
-function BeeLight_voc(args = {}) {
-    return numeric({
-        name: "BeeLight_voc",
-        cluster: "msBeelightVOC",
-        attribute: "measuredValue",
-        reporting: { min: "5_MINUTES", max: "1_HOUR", change: 10 },
-        description: "Measured VOC value",
-        unit: "ppm",
-        scale: 1,
-        access: "STATE_GET",
-        ...args,
-    });
-}
-...
-```
-
-9. Save the file
-10. Restart Zigbee2MQTT
+2. Copy `z2m/data/external_converters/beelight.mjs` to the `external_converters` directory in the `data` directory of your `Zigbee2MQTT` installation
+3. Restart Zigbee2MQTT
+4. Permit joining and power on the device
 
 The device can now be connected to your Zigbee network and with this to your Home Assistant.
+
+The converter shows IAQ, CO2 and VOC only for firmware with BSEC. After changing the firmware variant of a paired device, interview it again in Zigbee2MQTT so that the new SW build ID and clusters are read.
 
 ![Zigbee2MQTT](docs/images/Zigbee2MQTT.png)
 ![HomeAssistant](docs/images/HomeAssistant.png)

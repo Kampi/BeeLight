@@ -38,6 +38,14 @@
 #include "events.h"
 #include "beelight/beelight.h"
 
+/** @brief Fast polling time after joining or rejoining the network in milliseconds.
+ */
+#define BEELIGHT_NETWORK_START_TURBO_POLL_MS    (60 * 1000UL)
+
+/** @brief Long poll interval in milliseconds.
+ */
+#define BEELIGHT_LONG_POLL_INTERVAL_MS          (10 * 60 * 1000UL)
+
 /** @brief Zigbee device application context storage.
  */
 static device_ctx_t dev_ctx;
@@ -203,19 +211,19 @@ ZBUS_LISTENER_DEFINE(battery_data_lis, zbus_on_battery_callback);
 LOG_MODULE_REGISTER(app, LOG_LEVEL_DBG);
 
 /** @brief          Function to toggle the identify LED.
- *  @param bufid    Unused parameter, required by ZBOSS scheduler API
+ *  @param param    Unused parameter, required by ZBOSS scheduler API
  */
-static void toggle_identify_led(zb_bufid_t bufid)
+static void toggle_identify_led(zb_cb_param_t param)
 {
-    ZB_SCHEDULE_APP_ALARM(toggle_identify_led, bufid, ZB_MILLISECONDS_TO_BEACON_INTERVAL(100));
+    ZB_SCHEDULE_APP_ALARM(toggle_identify_led, ZB_UNPACK_BUF_REF(param), ZB_MILLISECONDS_TO_BEACON_INTERVAL(100));
 }
 
 /** @brief          Starts identifying the device.
- *  @param bufid    Unused parameter, required by ZBOSS scheduler API
+ *  @param param    Unused parameter, required by ZBOSS scheduler API
  */
-static void start_identifying(zb_bufid_t bufid)
+static void start_identifying(zb_cb_param_t param)
 {
-    ZVUNUSED(bufid);
+    ZVUNUSED(param);
 
     if (ZB_JOINED()) {
         /* Check if endpoint is in identifying mode, if not, put desired endpoint in identifying mode. */
@@ -239,13 +247,13 @@ static void start_identifying(zb_bufid_t bufid)
     }
 }
 
-static void on_Identify_Handler(zb_bufid_t bufid)
+static void on_Identify_Handler(zb_cb_param_t param)
 {
     zb_ret_t err = RET_OK;
 
-    if (bufid) {
+    if (param) {
         /* Schedule a self-scheduling function that will toggle the LED */
-        err = ZB_SCHEDULE_APP_CALLBACK(toggle_identify_led, bufid);
+        err = ZB_SCHEDULE_APP_CALLBACK(toggle_identify_led, param);
         if (err) {
             LOG_ERR("Failed to schedule app callback: %d", err);
         } else {
@@ -340,6 +348,15 @@ static void app_clusters_attr_init(void)
         ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_LOCATION_DESC)
     );
 
+    BUILD_ASSERT((sizeof(INIT_BASIC_SW_BUILD_ID) - 1) < sizeof(dev_ctx.basic_attr.sw_ver),
+                 "SW build ID does not fit into the Basic cluster attribute");
+
+    ZB_ZCL_SET_STRING_VAL(
+        dev_ctx.basic_attr.sw_ver,
+        INIT_BASIC_SW_BUILD_ID,
+        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_SW_BUILD_ID)
+    );
+
     dev_ctx.basic_attr.ph_env = ZB_ZCL_BASIC_ENV_UNSPECIFIED;
 
     /* Identify cluster attributes data. */
@@ -376,27 +393,29 @@ static void app_clusters_attr_init(void)
     );
 }
 
+#ifdef CONFIG_ZIGBEE_FOTA
 /** @brief          Callback function for handling ZCL commands.
- *  @param bufid    Reference to Zigbee stack buffer used to pass received data
+ *  @param param    Reference to Zigbee stack buffer used to pass received data
  */
-static void on_zcl_cb_handler(zb_bufid_t bufid)
+static void on_zcl_cb_handler(zb_cb_param_t param)
 {
+    zb_bufid_t bufid = ZB_UNPACK_BUF_REF(param);
     zb_zcl_device_callback_param_t *device_cb_param = ZB_BUF_GET_PARAM(bufid, zb_zcl_device_callback_param_t);
 
     if (device_cb_param->device_cb_id == ZB_ZCL_OTA_UPGRADE_VALUE_CB_ID) {
-#ifdef CONFIG_ZIGBEE_FOTA
         zigbee_fota_zcl_cb(bufid);
-#endif /* CONFIG_ZIGBEE_FOTA */
     } else {
         device_cb_param->status = RET_NOT_IMPLEMENTED;
     }
 }
+#endif /* CONFIG_ZIGBEE_FOTA */
 
 /** @brief          Zigbee stack event handler.
- *  @param bufid    Reference to the Zigbee stack buffer used to pass signal
+ *  @param param    Reference to the Zigbee stack buffer used to pass signal
  */
-void zboss_signal_handler(zb_bufid_t bufid)
+void zboss_signal_handler(zb_cb_param_t param)
 {
+    zb_bufid_t bufid = ZB_UNPACK_BUF_REF(param);
     zb_zdo_app_signal_hdr_t *p_sg_p = NULL;
     zb_zdo_app_signal_type_t sig = zb_get_app_signal(bufid, &p_sg_p);
     zb_ret_t status = ZB_GET_APP_SIGNAL_STATUS(bufid);
@@ -412,6 +431,19 @@ void zboss_signal_handler(zb_bufid_t bufid)
                     dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
                     k_msleep(100);
                 }
+            }
+
+            break;
+        }
+        case ZB_BDB_SIGNAL_DEVICE_FIRST_START:
+        case ZB_BDB_SIGNAL_DEVICE_REBOOT:
+        case ZB_BDB_SIGNAL_STEERING: {
+            if (status == RET_OK) {
+                /* The stack resets the long poll interval during a join, so set it afterwards */
+                zb_zdo_pim_set_long_poll_interval(BEELIGHT_LONG_POLL_INTERVAL_MS);
+
+                /* Stay responsive so the coordinator can interview and configure the device */
+                zb_zdo_pim_start_turbo_poll_continuous(BEELIGHT_NETWORK_START_TURBO_POLL_MS);
             }
 
             break;
@@ -438,7 +470,7 @@ void zboss_signal_handler(zb_bufid_t bufid)
     }
 
     /* No application-specific behavior is required. Call default signal handler. */
-    ZB_ERROR_CHECK(zigbee_default_signal_handler(bufid));
+    ZB_ERROR_CHECK(zigbee_default_signal_handler(param));
 
     /* All callbacks should either reuse or free passed buffers. */
     /* If bufid == 0, the buffer is invalid (not passed). */
@@ -673,8 +705,7 @@ int main(void)
     register_factory_reset_button(FACTORY_RESET_BUTTON);
 
     zb_set_ed_timeout(ED_AGING_TIMEOUT_64MIN);
-    zb_set_keepalive_timeout(ZB_MILLISECONDS_TO_BEACON_INTERVAL(1 * 60 * 1000));
-    zb_zdo_pim_set_long_poll_interval(ZB_MILLISECONDS_TO_BEACON_INTERVAL(10 * 60 * 1000));
+    zb_set_keepalive_timeout(ZB_MILLISECONDS_TO_BEACON_INTERVAL(BEELIGHT_LONG_POLL_INTERVAL_MS));
 
 #ifdef CONFIG_ZIGBEE_FOTA
 #error "Not supported yet!"

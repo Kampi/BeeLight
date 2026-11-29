@@ -17,6 +17,9 @@
 
 #pragma once
 
+#include <app_version.h>
+#include <zephyr/toolchain.h>
+
 /* Version of the application software (1 byte). */
 #define INIT_BASIC_APP_VERSION                  1
 
@@ -45,6 +48,17 @@
  * May be modified during commissioning process.
  */
 #define INIT_BASIC_LOCATION_DESC                "Office desk"
+
+/* Firmware version and BME688 variant, reported as SW build ID (16 bytes). */
+#if CONFIG_BME68X_IAQ
+#define BEELIGHT_BUILD_VARIANT                  "bsec"
+#else
+#define BEELIGHT_BUILD_VARIANT                  "nobsec"
+#endif /* CONFIG_BME68X_IAQ */
+
+#define INIT_BASIC_SW_BUILD_ID                  STRINGIFY(APP_VERSION_MAJOR) "." \
+                                                STRINGIFY(APP_VERSION_MINOR) "." \
+                                                STRINGIFY(APP_PATCHLEVEL) "-" BEELIGHT_BUILD_VARIANT
 
 /* Button used to enter the Identify mode. */
 #define IDENTIFY_MODE_BUTTON                    DK_BTN1_MSK
