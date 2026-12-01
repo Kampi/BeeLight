@@ -26,7 +26,8 @@
 #       Readable titles are set for the PDF and HTML results (set_output_titles.py).
 #     - release: Creates a GitHub Release with the generated ZIP artifact.
 #       Only runs on tag pushes.
-#     - deploy: Publishes the generated outputs to GitHub Pages.
+#     - deploy: Publishes the generated outputs to GitHub Pages. A failed
+#       deployment is repeated once after 60 seconds.
 #       Only runs on tag pushes.
 #
 # Variables:
@@ -478,7 +479,7 @@ jobs:
 
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
 
     # Pages always shows the latest release
     if: github.ref_type == 'tag'
@@ -519,6 +520,21 @@ jobs:
         with:
           path: production/${{ env.kibot_output_dir }}-${{ env.kibot_variant }}
 
+      # GitHub can list a new artifact with a delay ('No artifacts named "github-pages" were found').
+      # A failed deployment is repeated once, only the second failure fails the job.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::warning title=Pages deployment failed::The deployment is repeated in 60 seconds"
+          sleep 60
+
+      - name: Deploy to GitHub Pages (second attempt)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
