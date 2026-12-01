@@ -8,7 +8,9 @@
 	)
 	(paper "A4")
 	(title_block
-		(date "2025-05-12")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -6756,6 +6758,17 @@
 		)
 	)
 	(gr_rect
+		(start 23.4 112)
+		(end 103.4 121)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(fill no)
+		(layer "User.1")
+		(uuid "ca0bed8a-0d69-4fb6-ad14-c756a5e8f4ec")
+	)
+	(gr_rect
 		(start 35.2 28.2)
 		(end 117.7 110.7)
 		(stroke
@@ -7323,6 +7336,34 @@
 		)
 		(layer "User.6")
 		(uuid "f2868c74-c7aa-4730-acdc-5d77790b426c")
+	)
+	(gr_text "Drill Table"
+		(at 24.4 106 0)
+		(layer "User.1")
+		(uuid "15e9d01c-f054-4bfd-97b9-c97c5dfa7bed")
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "Layer Stack Legend"
+		(at 24.4 32.7 0)
+		(layer "User.6")
+		(uuid "d7c20f14-b14d-437b-9dcc-3ad6e6b1ed93")
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left)
+		)
 	)
 	(gr_text "${REVISION}"
 		(at 137.4 110.1 0)
@@ -16006,6 +16047,27 @@
 		)
 	)
 	(gr_text_box ""
+		(start 24.4 112.5)
+		(end 53.9 116)
+		(margins 0.825 0.825 0.825 0.825)
+		(layer "User.1")
+		(uuid "5565b624-6273-4ddd-acfa-bd09a0698488")
+		(effects
+			(font
+				(face "Arial")
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left top)
+		)
+		(border no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(knockout no)
+	)
+	(gr_text_box ""
 		(start 28.65 88.1)
 		(end 65.15 91.059458)
 		(margins 0.825 0.825 0.825 0.825)
@@ -19261,6 +19323,10 @@
 				(xy 141.5625 82.1255) (xy 152.971356 82.1255) (xy 152.99693 82.1255)
 			)
 		)
+	)
+	(group "kibot_table_csv_drill_table"
+		(uuid "0016c477-b997-47b7-a262-cec3d4ddbe7a")
+		(members "ca0bed8a-0d69-4fb6-ad14-c756a5e8f4ec" "5565b624-6273-4ddd-acfa-bd09a0698488")
 	)
 	(group "kibot_image_png_3d_viewer_angled_top"
 		(uuid "7b2a00ab-92d8-4c87-a31b-4d61620f53bc")
