@@ -4,7 +4,5 @@ CONFIG_I2C_GPIO=y
 # Light sensor configuration
 CONFIG_APDS9306=y
 
-# BME688 configuration
-CONFIG_BME680=n
-CONFIG_BME68X_IAQ=y
-CONFIG_BME68X_IAQ_SAMPLE_RATE_QUICK_ULTRA_LOW_POWER=y
+# BME688 configuration without gas measurement, see config/bsec.conf for IAQ, VOC and CO2
+CONFIG_BME680=y

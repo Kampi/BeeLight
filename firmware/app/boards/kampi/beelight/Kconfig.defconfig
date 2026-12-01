@@ -5,7 +5,7 @@ if BOARD_BEELIGHT_NRF54L15_CPUAPP
 endif
 
 if BOARD_BEELIGHT_NRF54L15_CPUAPP_NS
-    config BT_CTLR
+    config HAS_BT_CTLR
         default BT
 
     # By default, if we build for a Non-Secure version of the board,

@@ -13,12 +13,12 @@ manifest:
   projects:
     - name: ncs-zigbee
       remote: ncs
-      revision: main
+      revision: v2.0.0
 
     - name: nrf
       remote: ncs
       repo-path: sdk-nrf
-      revision: v2.9.2
+      revision: v3.4.2
       import:
         name-blocklist:
           - ci-tools

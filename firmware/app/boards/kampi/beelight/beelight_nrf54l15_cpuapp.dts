@@ -13,5 +13,42 @@
     compatible = "nordic,beelight-nRF54L15-cpuapp";
 
     chosen {
+        zephyr,code-partition = &slot0_partition;
+        zephyr,sram = &cpuapp_sram;
+    };
+};
+
+/* NCS 3.4 defines the partitions in the devicetree (no Partition Manager).
+ * ZBOSS NVRAM, product config and settings keep the addresses of the previous
+ * firmware, so devices keep their product config (0x17a000) after an update.
+ */
+&cpuapp_rram {
+    partitions {
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        slot0_partition: partition@0 {
+            compatible = "zephyr,mapped-partition";
+            label = "image-0";
+            reg = <0x0 0x172000>;
+        };
+
+        zboss_nvram: partition@172000 {
+            compatible = "zephyr,mapped-partition";
+            label = "zboss-nvram";
+            reg = <0x172000 DT_SIZE_K(32)>;
+        };
+
+        zboss_product_config: partition@17a000 {
+            compatible = "zephyr,mapped-partition";
+            label = "zboss-product-config";
+            reg = <0x17a000 DT_SIZE_K(4)>;
+        };
+
+        storage_partition: partition@17b000 {
+            compatible = "zephyr,mapped-partition";
+            label = "storage";
+            reg = <0x17b000 DT_SIZE_K(8)>;
+        };
     };
 };

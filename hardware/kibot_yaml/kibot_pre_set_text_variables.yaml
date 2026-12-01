@@ -14,7 +14,7 @@ preflight:
       # command: 'git describe --tags --abbrev=0 || echo ""'
       text: '@REVISION@'
     - variable: 'RELEASE_DATE'
-      command: 'git log -1 --format="%ad" --date="format:%d-%b-%Y"'
+      command: 'git log -1 --format="%ad" --date="format:%Y-%m-%d"'
     - variable: 'RELEASE_DATE_NUM'
       command: 'git log -1 --format="%ad" --date=short'
     - variable: 'GIT_HASH_SCH'
@@ -33,24 +33,25 @@ preflight:
       text: '@COMPANY@'
     - variable: 'DESIGNER'
       text: '@DESIGNER@'
-    - variable: 'VARIANT'
+    - variable: 'PCB_VARIANT'
       text: '%V'
 
     # Changelog
-    - variable: '@RELEASE_TITLE_VAR@2.2.0'
-      command: '@GET_TITLE_CMD@ 2.2.0'
-    - variable: '@RELEASE_BODY_VAR@2.2.0'
-      command: '@GET_BODY_CMD@ 2.2.0'
-
-    # - variable: '@RELEASE_TITLE_VAR@x.y.z'
-    #   command: '@GET_TITLE_CMD@ x.y.z'
-    # - variable: '@RELEASE_BODY_VAR@x.y.z'
-    #   command: '@GET_BODY_CMD@ x.y.z'
+    - variable: '@RELEASE_TITLE_VAR@2.1.0'
+      command: '@GET_TITLE_CMD@ 2.1.0'
+    - variable: '@RELEASE_BODY_VAR@2.1.0'
+      command: '@GET_BODY_CMD@ 2.1.0'
 
     - variable: '@RELEASE_TITLE_VAR@UNRELEASED'
       command: '@GET_TITLE_CMD@ Unreleased'
     - variable: '@RELEASE_BODY_VAR@UNRELEASED'
       command: '@GET_BODY_CMD@ Unreleased'
+
+    # Unused columns of the revision history table
+    - variable: '@RELEASE_TITLE_VAR@...'
+      text: ' '
+    - variable: '@RELEASE_BODY_VAR@...'
+      text: ' '
 
     # Fabrication notes
     - variable: 'FABRICATION_NOTES'
