@@ -2,27 +2,25 @@
 <export version="E">
   <design>
     <source>/__w/BeeLight/BeeLight/hardware/BeeLight.kicad_sch</source>
-    <date>2026-12-01T06:35:28</date>
+    <date>2026-12-01T06:46:09</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">3fa06f7</textvar>
+    <textvar name="GIT_HASH_PCB">ec16706</textvar>
     <textvar name="GIT_HASH_SCH">16804de</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
     <textvar name="PCB_VARIANT">CHECKED</textvar>
     <textvar name="PROJECT_NAME">BeeLight</textvar>
     <textvar name="RELEASE_BODY_..."> </textvar>
     <textvar name="RELEASE_BODY_2.1.0">Version 2.1.0 not found.</textvar>
-    <textvar name="RELEASE_BODY_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
     <textvar name="RELEASE_DATE">2026-12-01</textvar>
     <textvar name="RELEASE_DATE_NUM">2026-12-01</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
     <textvar name="RELEASE_TITLE_2.1.0">Version 2.1.0 not found.</textvar>
-    <textvar name="RELEASE_TITLE_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased not found.</textvar>
     <textvar name="REVISION"/>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
@@ -184,6 +182,9 @@
         <field name="manf">Keystone</field>
         <field name="manf#">3039</field>
         <field name="mouser#">534-3039</field>
+        <field name="Sim.Device">V</field>
+        <field name="Sim.Type">DC</field>
+        <field name="Sim.Pins">1=+ 2=-</field>
         <field name="Footprint">Keystone:3039</field>
         <field name="Datasheet">https://www.mouser.de/datasheet/3/201/1/3039.pdf</field>
         <field name="Description">Single-cell battery</field>
@@ -192,6 +193,9 @@
       <property name="manf" value="Keystone"/>
       <property name="manf#" value="3039"/>
       <property name="mouser#" value="534-3039"/>
+      <property name="Sim.Device" value="V"/>
+      <property name="Sim.Type" value="DC"/>
+      <property name="Sim.Pins" value="1=+ 2=-"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
@@ -1160,6 +1164,9 @@
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description">Single-cell battery</field>
+        <field name="Sim.Device">V</field>
+        <field name="Sim.Type">DC</field>
+        <field name="Sim.Pins">1=+ 2=-</field>
       </fields>
       <pins>
         <pin num="1" name="+" type="passive"/>
