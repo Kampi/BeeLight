@@ -1,6 +1,6 @@
 ---
 name: create-release
-description: Create a hardware release x.y.z of this KiCad project. Runs ERC/DRC, checks and fixes the page numbers of the schematic, checks the impedance table against the net classes of the layout, sets the changelog variables of the release in the KiBot configuration and the schematic, switches the KiBot variant to CHECKED, pushes "Prepare Release x.y.z" to the development branch, waits for the KiBot pipeline, merges into the main branch, creates and pushes the tag x.y.z, waits for the release pipeline, pulls the released state of the main branch and finishes with the main branch checked out. Use when the user asks to prepare, create or publish a release.
+description: Create a hardware release x.y.z of this KiCad project. Runs ERC/DRC, checks and fixes the page numbers of the schematic, checks the impedance table against the net classes of the layout, sets the changelog variables of the release in the KiBot configuration and the schematic, switches the KiBot variant to CHECKED, pushes "Prepare Release x.y.z" to the development branch, waits for the KiBot pipeline, reviews its logs, documents the findings and reports critical problems before the merge, merges into the main branch, creates and pushes the tag x.y.z, waits for the release pipeline, pulls the released state of the main branch and finishes with the main branch checked out. Use when the user asks to prepare, create or publish a release.
 ---
 
 # Create Release
@@ -38,6 +38,7 @@ Files changed by this skill:
 | `hardware/kibot_yaml/kibot_pre_set_text_variables.yaml` | 4    |
 | `hardware/Revision History.kicad_sch`                   | 4    |
 | `.github/workflows/hw-pcb.yaml`                                     | 5    |
+| `release-checks/<VERSION>.md` (new, review of the pipeline)          | 8    |
 
 Shell state is not kept between commands, so set the parameters again in every command that uses them:
 
@@ -56,7 +57,7 @@ VERSION_RE=${VERSION//./\\.}
 TEXT_VARS="$INPUT_DIR/kibot_yaml/kibot_pre_set_text_variables.yaml"
 ```
 
-`VERSION` is used for the changelog variables (step 4), the commit message (step 6) and the tag (step 9).
+`VERSION` is used for the changelog variables (step 4), the commit message (step 6), the report (step 8) and the tag (step 10).
 
 ## GitHub user
 
@@ -342,9 +343,127 @@ RUN_ID=$(gh run list --workflow hw-pcb.yaml --branch "$DEV_BRANCH" --commit "$SH
 gh run watch "$RUN_ID" --exit-status
 ```
 
-On failure show the failed jobs (`gh run view "$RUN_ID" --log-failed | tail -n 100`) and abort.
+Keep `RUN_ID` and `SHA` for step 8. On failure do not print the failed log, it can contain credentials.
+Review the run with step 8 and abort afterwards.
 
-### 8. Pull the netlist XML, switch to the main branch and merge the development branch
+### 8. Review the logs of the pipeline
+
+A successful run can still contain problems: warnings do not fail the run, and some steps are allowed to
+fail (`continue-on-error`). Review the logs after every run of step 7, also when it has failed. Nothing is
+merged or tagged before this review is finished.
+
+**Download the logs and the outputs** of exactly this run into a new directory outside the repository:
+
+```bash
+# RUN_ID and SHA from step 7
+REVIEW_DIR=$(mktemp -d)
+echo "REVIEW_DIR=$REVIEW_DIR"
+gh run view "$RUN_ID" --json headSha,conclusion,url
+gh run view "$RUN_ID" --log > "$REVIEW_DIR/job.log"
+gh run download "$RUN_ID" --name Log-CHECKED.zip --dir "$REVIEW_DIR/logs"
+gh run download "$RUN_ID" --name CHECKED.zip --dir "$REVIEW_DIR/outputs"
+```
+
+`headSha` must be `SHA`. After a successful run all three downloads must work, otherwise abort. After a
+failed run artifacts can be missing: review what is available and name the missing parts in the report.
+
+**Run the check.** [check_logs.py](check_logs.py) from this directory summarizes the warnings, errors,
+credentials, ERC/DRC reports, the BoM check and missing outputs. Leave out `--output-dir` if there are no
+outputs. Without a KiBot log the check returns `2`, then review the job log manually:
+
+```bash
+python3 .github/skills/create-release/check_logs.py "$REVIEW_DIR/logs" \
+    --job-log "$REVIEW_DIR/job.log" --output-dir "$REVIEW_DIR/outputs"
+```
+
+- Exit code `0`: no critical finding by the script, continue with the review.
+- Exit code `1`: critical findings, include all of them in the review.
+- Exit code `2`: the input can not be read. Abort after a successful run.
+
+**Review the findings.** The script only finds known patterns, its result alone is not the review:
+
+- Read the context of every finding in the log, and the details of the ERC/DRC warnings in the reports.
+- Look for problems without a warning, e.g. skipped outputs, repeated attempts or failed steps
+  (`gh run view "$RUN_ID" --json jobs`).
+- Compare the findings with the report of the previous release in `release-checks/`, if there is one, and
+  mark new findings.
+- Rate every finding. Do not rate it lower only because the run was successful or it is already known:
+
+| Rating   | Meaning                                              | Examples |
+| -------- | ---------------------------------------------------- | -------- |
+| Critical | Wrong or incomplete production data, or a security problem | Failed run, ERC/DRC errors, failed BoM check, missing or empty outputs, traceback, credentials in logs or outputs |
+| Warning  | Does not block the release, but should be checked    | Part without distributor information, footprint that is not in the schematic, pin conflict, date that can not be read |
+| Note     | Caused by the CI environment, no effect on the outputs | Library not installed in the container, cache not available, distributor without API key |
+
+A critical finding of the script is only rated lower if the log or the output proves that it is a false
+positive. Write the proof into the report. If the rating is unclear, use the higher one.
+
+**Never show, copy or commit the value of a credential**, not even in parts: the report is committed and
+logs can be public. Only name the file, the line and the type. Do not print these lines of the log. Tell
+the user to replace the credential first, then to delete the affected artifacts, and to stop the log
+output before the next run. Do not delete artifacts without asking the user.
+
+**Document the findings** in English in `release-checks/<VERSION>.md`. Write the report also when there are
+no findings. After a new run replace its content, the earlier version stays in the Git history:
+
+```markdown
+# Pipeline Review <VERSION>
+
+- Run: <URL of the run>
+- Commit: `<SHA>`
+- Pipeline result: <success or failure>
+- Review result: **<PASSED, PASSED WITH WARNINGS or CRITICAL>**
+- Reviewed: <logs, reports and outputs, also name missing parts>
+
+## Critical
+
+| Finding | Source | Effect | Recommendation | New |
+| ------- | ------ | ------ | -------------- | --- |
+
+## Warnings
+
+(same table)
+
+## Notes
+
+(same table, combine findings with the same cause)
+```
+
+Write `None` instead of an empty table. `New` is `yes`, `no` or `-` (no earlier report). The result is
+`CRITICAL` with at least one critical finding and `PASSED WITH WARNINGS` with at least one warning.
+
+Commit only the report and push it. The directory is not part of the paths of `hw-pcb.yaml`, so this starts
+no new KiBot run. Never use `[skip ci]` or a similar marker: if this commit gets the tag, the marker
+also prevents the release pipeline.
+
+```bash
+git add "release-checks/$VERSION.md"
+git diff --cached --stat
+git commit -m "docs: Add pipeline review for release $VERSION"
+git pull --rebase origin "$DEV_BRANCH"
+git_push origin "$DEV_BRANCH"
+```
+
+Check that nothing else has changed since the reviewed run. Only the netlist XML of the pipeline and the
+report are allowed, otherwise stop and tell the user. Other changes need a new run and a new review:
+
+```bash
+git diff --name-only "$SHA" HEAD
+```
+
+**Report the result to the user**, critical problems first, each with its effect and recommendation. Then
+the warnings, a short summary of the notes and the path of the report:
+
+- **Pipeline failed**: always abort after the report. This can not be approved.
+- **Critical finding**: stop. Do not merge, tag or push the main branch. After a fix start again with
+  step 1. Only continue without a fix if the user approves each critical finding explicitly after this
+  report. An earlier confirmation of the release does not count. Add the approval and its reason to the
+  report, then commit and push it as above.
+- **Only warnings or notes**: continue with step 9.
+
+Delete `REVIEW_DIR` after the review, the logs can contain credentials.
+
+### 9. Pull the netlist XML, switch to the main branch and merge the development branch
 
 The pipeline pushes the generated netlist XML (`INPUT_DIR/BOARD.xml`) back to the development branch.
 The release pipeline reads the sheet titles from it, so pull it before merging. The other outputs are
@@ -360,7 +479,7 @@ git pull --no-rebase --no-edit origin "$DEV_BRANCH"
 
 On merge conflicts stop and hand over to the user.
 
-### 9. Create the tag
+### 10. Create the tag
 
 The tag is the version determined from the branch name, e.g. tag `2.3.0` on `2.3.0_Dev`. It must match
 the version used in step 4 and in the commit message of step 6.
@@ -369,13 +488,13 @@ the version used in step 4 and in the commit message of step 6.
 git tag "$VERSION"
 ```
 
-### 10. Push the main branch and the tag
+### 11. Push the main branch and the tag
 
 ```bash
 git_push --atomic origin "$MAIN_BRANCH" "$VERSION"
 ```
 
-### 11. Wait for the release pipeline
+### 12. Wait for the release pipeline
 
 The push of the tag starts the run that builds the release. The push of the main branch starts no run,
 `hw-pcb.yaml` is not triggered by the main branch. Only the tag run decides whether the release was
@@ -401,7 +520,7 @@ A failure of such a run does not fail the release: report it as a warning with t
 
 Report the release URL (`gh release view "$VERSION" --json url --jq .url`).
 
-### 12. Pull the release state
+### 13. Pull the release state
 
 The release pipeline pushes the updated `CHANGELOG.md` and the release outputs to the main branch.
 Pull them, so the local main branch has the released state:
@@ -414,11 +533,11 @@ git log --oneline -n 5
 
 `MAIN_BRANCH` is the branch from `master_branch` in `hw-pcb.yaml` (`main` or `master`).
 
-### 13. Check out the main branch
+### 14. Check out the main branch
 
 The release ends with the main branch checked out, so the working copy shows the released state and no further
-work lands on the old development branch by accident. Do this as the last action, also when step 12 fails
-(e.g. because of local changes) or a run of the main branch failed in step 11:
+work lands on the old development branch by accident. Do this as the last action, also when step 13 fails
+(e.g. because of local changes) or a run of the main branch failed in step 12:
 
 ```bash
 git checkout "$MAIN_BRANCH"

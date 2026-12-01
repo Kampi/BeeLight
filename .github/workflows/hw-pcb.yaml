@@ -124,13 +124,13 @@ jobs:
           echo "kibot_variant=RELEASED" >> ${GITHUB_ENV}
 
       - name: Download updated CHANGELOG
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: CHANGELOG.md
           path: .
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ env.kibot_variant }}.zip
           path: .
@@ -195,7 +195,7 @@ jobs:
 
       - name: Extract release notes
         if: ${{ github.ref_type == 'tag' }}
-        uses: ffurrer2/extract-release-notes@v2
+        uses: ffurrer2/extract-release-notes@v3
         with:
           changelog_file: ${{ env.kibot_input_dir }}/CHANGELOG.md
           prerelease: true
@@ -226,26 +226,38 @@ jobs:
 
       - name: Commit updated CHANGELOG
         if: ${{ github.ref_type == 'tag' }}
-        uses: stefanzweifel/git-auto-commit-action@v6
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           branch: ${{ env.master_branch }}
           commit_message: Update CHANGELOG
           file_pattern: ${{ env.kibot_input_dir }}/CHANGELOG.md
           push_options: '--force'
 
+      # KiBot only stores the downloaded 3D models in the cache directory if KIBOT_3D_MODELS is set
+      - name: Prepare 3D models cache
+        shell: bash
+        run: |
+          mkdir -p "${HOME}/cache_3d"
+          echo "KIBOT_3D_MODELS=${HOME}/cache_3d" >> "${GITHUB_ENV}"
+
+      # An existing cache is never overwritten. Every run saves a new cache and restores the latest one
       - name: Cache 3D models data
-        uses: set-soft/cache@main
+        uses: actions/cache@v6
         with:
           path: ~/cache_3d
-          key: cache_3d
+          key: cache_3d-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            cache_3d-
 
       - name: Cache KiCost data
-        uses: set-soft/cache@main
+        uses: actions/cache@v6
         with:
           path: |
             ~/kicost_cache
             ~/.cache/kicost
-          key: kicost_cache
+          key: kicost_cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kicost_cache-
 
       - name: Replace .wrl with .step in PCB file
         shell: bash
@@ -363,7 +375,7 @@ jobs:
           rm -f "${attempt_log}"
 
       - name: Upload artifacts (logs)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: ${{ always() }}
         with:
           name: Log-${{ env.kibot_variant }}.zip
@@ -419,7 +431,7 @@ jobs:
           fi
 
       - name: Upload artifacts (results)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.kibot_variant }}.zip
           path: production
@@ -428,7 +440,7 @@ jobs:
 
       - name: Upload updated CHANGELOG
         if: ${{ github.ref_type == 'tag' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CHANGELOG.md
           path: ${{ env.kibot_input_dir }}/CHANGELOG.md
@@ -497,16 +509,16 @@ jobs:
           done
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ env.kibot_variant }}.zip
           path: production
 
       - name: Upload pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: production/${{ env.kibot_output_dir }}-${{ env.kibot_variant }}
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
