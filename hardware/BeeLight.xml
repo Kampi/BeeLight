@@ -2,14 +2,14 @@
 <export version="E">
   <design>
     <source>/__w/BeeLight/BeeLight/hardware/BeeLight.kicad_sch</source>
-    <date>2026-11-30T19:34:09</date>
+    <date>2026-12-01T06:13:51</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">3b4ef68</textvar>
+    <textvar name="GIT_HASH_PCB">6eac0a7</textvar>
     <textvar name="GIT_HASH_SCH">16804de</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
     <textvar name="PCB_VARIANT">CHECKED</textvar>
@@ -18,8 +18,8 @@
     <textvar name="RELEASE_BODY_2.1.0">Version 2.1.0 not found.</textvar>
     <textvar name="RELEASE_BODY_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_DATE">2026-11-30</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-11-30</textvar>
+    <textvar name="RELEASE_DATE">2026-12-01</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-01</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
     <textvar name="RELEASE_TITLE_2.1.0">Version 2.1.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_2.2.0">Version 2.2.0 not found.</textvar>
