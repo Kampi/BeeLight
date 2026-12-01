@@ -2,14 +2,14 @@
 <export version="E">
   <design>
     <source>/__w/BeeLight/BeeLight/hardware/BeeLight.kicad_sch</source>
-    <date>2026-12-01T06:13:51</date>
+    <date>2026-12-01T06:35:28</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">6eac0a7</textvar>
+    <textvar name="GIT_HASH_PCB">3fa06f7</textvar>
     <textvar name="GIT_HASH_SCH">16804de</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
     <textvar name="PCB_VARIANT">CHECKED</textvar>
@@ -278,7 +278,7 @@
       <fields>
         <field name="manf">Murata Electronics</field>
         <field name="manf#">GCM1555C2A102JE02D</field>
-        <field name="mouser#">81-GCM1555C2A102JE02D</field>
+        <field name="mouser#">81-GCM1555C2A102JE2D</field>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</field>
         <field name="Datasheet">https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GCM1555C2A102JE02-01A.pdf</field>
         <field name="Description">Unpolarized capacitor</field>
@@ -286,7 +286,7 @@
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="manf" value="Murata Electronics"/>
       <property name="manf#" value="GCM1555C2A102JE02D"/>
-      <property name="mouser#" value="81-GCM1555C2A102JE02D"/>
+      <property name="mouser#" value="81-GCM1555C2A102JE2D"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
