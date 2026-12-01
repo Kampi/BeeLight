@@ -154,11 +154,9 @@
 	(property "GIT_URL" "https://github.com/Kampi/BeeLight")
 	(property "PCB_VARIANT" "PRELIMINARY")
 	(property "PROJECT_NAME" "BeeLight")
-	(property "RELEASE_BODY_2.2.0" "Version 2.2.0 not found.")
 	(property "RELEASE_BODY_UNRELEASED" "Version Unreleased not found.")
 	(property "RELEASE_DATE" "03-Mar-2026")
 	(property "RELEASE_DATE_NUM" "2026-03-03")
-	(property "RELEASE_TITLE_2.2.0" "Version 2.2.0 not found.")
 	(property "RELEASE_TITLE_UNRELEASED" "Version Unreleased not found.")
 	(property "REVISION" "(Unreleased)")
 	(property "SHEET_NAME_1" "Cover Page")
@@ -6590,6 +6588,48 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ee862e25-66f1-425c-a800-7ef742644420")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "93c247bb-8461-469c-b5e5-e7837ffc6bfa")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6207925e-118b-40a6-943e-9ec0440f3f48")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f23dfd2b-6d08-4d43-b3fd-841336a16028")
 			(effects
 				(font
 					(size 0.8 0.8)

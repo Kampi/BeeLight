@@ -45,6 +45,8 @@ BEARER = re.compile(r"(?i)(\bBearer\s+)([A-Za-z0-9+/_.=-]{16,})")
 # Masked values are no finding. KiCost keeps the first and the last character and the '-' and replaces
 # the rest by 'X' (hide_secrets), e.g. "1XXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXX2"
 MASKED = re.compile(r".[X-]+.")
+# Keys of the caches in hw-pcb.yaml with run ID and attempt, e.g. "key: cache_3d-12345678901-1"
+CACHE_KEY = re.compile(r"(?:cache_3d|kicost_cache)-\d+-\d+")
 TEXT_OUTPUTS = {".csv", ".json", ".log", ".md", ".net", ".rpt", ".txt", ".xml", ".yaml"}
 
 # Outputs that every checked release needs (glob patterns below the output directory)
@@ -77,7 +79,7 @@ def redact(text):
 
 
 def has_credential(line):
-    return any(not MASKED.fullmatch(match.group(2))
+    return any(not MASKED.fullmatch(match.group(2)) and not CACHE_KEY.fullmatch(match.group(2))
                for pattern in (CREDENTIAL, BEARER) for match in pattern.finditer(line))
 
 
