@@ -1,6 +1,6 @@
 = Sensor-Module
 Daniel Kampert <DanielKampert@kampis-elektroecke.de>
-:description: BeeLight Firmware – Sensor-Module
+:description: APDS-9306 Lichtsensor, BME688 Umgebungssensor (inkl. BSEC) und Batterieüberwachung.
 :doctype: book
 :toc: left
 :toclevels: 3

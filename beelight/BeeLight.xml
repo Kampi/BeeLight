@@ -2,17 +2,17 @@
 <export version="E">
   <design>
     <source>/__w/BeeLight/BeeLight/beelight/BeeLight.kicad_sch</source>
-    <date>2026-12-26T18:29:35</date>
+    <date>2026-12-28T11:29:25</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">1756ae0</textvar>
+    <textvar name="GIT_HASH_PCB">cc6fac9</textvar>
     <textvar name="GIT_HASH_SCH">b14b712</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
-    <textvar name="PCB_VARIANT">PRELIMINARY</textvar>
+    <textvar name="PCB_VARIANT">CHECKED</textvar>
     <textvar name="PROJECT_NAME">BeeLight</textvar>
     <textvar name="RELEASE_BODY_..."> </textvar>
     <textvar name="RELEASE_BODY_2.1.0">**Added:**
@@ -26,14 +26,14 @@
 - Update the project to the latest KiCad template and KiCad 10
 
 - Rename the text variable VARIANT to PCB_VARIANT</textvar>
+    <textvar name="RELEASE_BODY_3.0.0">Version 3.0.0 not found.</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_BODY_x.y.z"/>
     <textvar name="RELEASE_DATE">2026-12-26</textvar>
     <textvar name="RELEASE_DATE_NUM">2026-12-26</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
     <textvar name="RELEASE_TITLE_2.1.0">Version 2.1.0 - 2026-12-01</textvar>
+    <textvar name="RELEASE_TITLE_3.0.0">Version 3.0.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_TITLE_x.y.z"/>
     <textvar name="REVISION"/>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
     <textvar name="SHEET_NAME_10">......................................</textvar>

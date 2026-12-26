@@ -1,6 +1,6 @@
 = Software-Architektur
 Daniel Kampert <DanielKampert@kampis-elektroecke.de>
-:description: BeeLight Firmware – Software-Architektur
+:description: ZBus-Ereignissystem, Modul-Übersicht, Datenflüsse und Stromverbrauchsstrategie.
 :doctype: book
 :toc: left
 :toclevels: 3

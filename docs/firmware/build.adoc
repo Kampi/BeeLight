@@ -1,6 +1,6 @@
 = Build & Konfiguration
 Daniel Kampert <DanielKampert@kampis-elektroecke.de>
-:description: BeeLight Firmware – Build & Konfiguration
+:description: Voraussetzungen, west-Build-Befehle, Kconfig-Optionen und Konfiguration.
 :doctype: book
 :toc: left
 :toclevels: 3

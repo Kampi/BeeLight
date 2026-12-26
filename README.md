@@ -59,7 +59,6 @@ The project directory contains the hardware as a [KiCad 10](https://www.kicad.or
 ```sh
 git clone https://github.com/Kampi/BeeLight
 cd BeeLight
-git submodule update --init --recursive
 cd firmware/app
 west init -l .
 west update
@@ -264,10 +263,11 @@ You can test the device by using the NCS Zigbee Shell example and an nRF54DK or 
 ## Directory structure
 
 - `3d-print`: Print project of the housing (Bambu Studio)
-- `cad`: [Fusion project, STEP models and assembly notes](cad/README.md) of the housing, models of the PCB and the subcomponents
+- `cad`: [Fusion project, STEP models and assembly notes](cad/README.md) of the housing, models of the PCB
 - `docs`: Project documentation
   - `firmware`: Firmware documentation
   - `images`: All documentation-related images
+  - `pages.json`: Content of the [website](https://kampi.github.io/BeeLight/) with the hardware and firmware documentation
   - `measurements`: Current measurements
 - `beelight`: KiCad project for the PCB
 - `firmware`: Zephyr project for the device firmware

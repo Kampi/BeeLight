@@ -28,7 +28,8 @@
 #       (get_board_center.py).
 #     - release: Creates a GitHub Release with the generated ZIP artifact.
 #       Only runs on tag pushes.
-#     - deploy: Publishes the generated outputs to GitHub Pages. A failed
+#     - deploy: Publishes the generated outputs together with the software
+#       documentation to GitHub Pages (scripts/python/build-pages.py). A failed
 #       deployment is repeated once after 60 seconds.
 #       Only runs on tag pushes.
 #
@@ -87,7 +88,7 @@ env:
   # PRELIMINARY: Will generate both schematic and PCB documents, but no ERC/DRC
   # CHECKED: Will generate both schematic and PCB documents, with ERC/DRC
   # RELEASED: Similar to CHECKED, automatically selected when pushing a tag to main
-  kibot_variant: PRELIMINARY
+  kibot_variant: CHECKED
 
   # Master branch. Can be changed for testing
   master_branch: master
@@ -488,6 +489,7 @@ jobs:
       cancel-in-progress: false
 
     permissions:
+      contents: read
       pages: write
       id-token: write
       actions: write
@@ -507,6 +509,11 @@ jobs:
           else
             echo "kibot_variant=${{ env.kibot_variant }}" >> "${GITHUB_ENV}"
           fi
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       # Re-running just this job (e.g. after a transient "Fetching artifact
       # metadata failed" error from deploy-pages) would otherwise leave a
@@ -530,10 +537,23 @@ jobs:
           name: ${{ env.kibot_variant }}.zip
           path: production
 
+      - name: Install documentation tools
+        shell: bash
+        run: |
+          # The Ubuntu package ruby-asciidoctor-pdf does not provide the command asciidoctor-pdf
+          sudo gem install --no-document asciidoctor asciidoctor-pdf 'rouge:~> 4.0'
+          pip3 install --break-system-packages markdown-it-py mdit-py-plugins
+
+      - name: Build the website
+        shell: bash
+        run: |
+          python3 scripts/python/build-pages.py --output site \
+            --hardware "production/${{ env.kibot_output_dir }}-${{ env.kibot_variant }}"
+
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: production/${{ env.kibot_output_dir }}-${{ env.kibot_variant }}
+          path: site
 
       # GitHub can list a new artifact with a delay ('No artifacts named "github-pages" were found').
       # A failed deployment is repeated once, only the second failure fails the job.

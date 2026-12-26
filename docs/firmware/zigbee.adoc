@@ -1,6 +1,6 @@
 = Zigbee-Integration
 Daniel Kampert <DanielKampert@kampis-elektroecke.de>
-:description: BeeLight Firmware – Zigbee-Integration
+:description: Zigbee-Cluster, ZCL-Attribute, BeeLight Custom Cluster (CO2, IAQ, VOC) und Netzwerk-Verhalten.
 :doctype: book
 :toc: left
 :toclevels: 3

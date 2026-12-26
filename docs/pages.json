@@ -1,0 +1,11 @@
+{
+    "name": "BeeLight",
+    "description": "Zigbee based light & environment sensor for Home Automation",
+    "documents": [
+        "docs/firmware/index.adoc",
+        "docs/firmware/architecture.adoc",
+        "docs/firmware/sensors.adoc",
+        "docs/firmware/zigbee.adoc",
+        "docs/firmware/build.adoc"
+    ]
+}

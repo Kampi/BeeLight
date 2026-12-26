@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [3.0.0] - Unreleased
+## [3.0.0] - 2026-12-26
 
 **Added:**
 

@@ -20,6 +20,7 @@
 - Update the block diagram (`docs/BeeLight.drawio` and the Block Diagram sheet)
 - Move the revision text out of the area of the battery holder
 - Assemble the pull-up resistor (R405) of the light sensor interrupt
+- Change the surface finish to lead-free HASL and the solder mask to green
 
 **Removed:**
 

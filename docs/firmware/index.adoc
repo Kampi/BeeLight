@@ -1,6 +1,6 @@
 = BeeLight Firmware
 Daniel Kampert <DanielKampert@kampis-elektroecke.de>
-:description: BeeLight Firmware – Projektübersicht
+:description: Einführung in das BeeLight-Projekt: Features, Hardware-Revisionen und Integration.
 :doctype: book
 :toc: left
 :toclevels: 3

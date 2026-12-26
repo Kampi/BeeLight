@@ -4,7 +4,7 @@
 
 **[Open the housing in the Fusion web viewer](https://a360.co/4BgaUHl)**
 
-![Board of the BeeLight, version 3.0.0](../docs/images/Device.png)
+<img alt="Exploded view of the housing with the board" src="../docs/images/Housing.png" width="500">
 
 | File | Content |
 | ---- | ------- |
@@ -14,8 +14,6 @@
 | `Top.f3d` | Fusion design of the lid |
 | `PCB.stp` | Board with all components |
 | [`PCB.stl`](PCB.stl) | Board as mesh, GitHub shows it as 3D view |
-| `BIVAR__INC_PLP1-188-F.stp` | Light pipe Bivar PLP1-188-F |
-| `LFB012CTP.stp` | Light pipe LFB012CTP |
 
 ## Printing
 
