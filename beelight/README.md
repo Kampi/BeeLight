@@ -13,7 +13,7 @@
 ***
 
 <p align="center">
-  <img alt="Rendering" src="../docs/images/Rendering.png" width="60%">
+  <img alt="Rendering" src="../docs/images/Device.png" width="60%">
 </p>
 
 ***

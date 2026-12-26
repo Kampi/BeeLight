@@ -818,7 +818,7 @@
         "uuid": "d5742f03-3b1a-42e5-a384-018bd4b919aa"
       }
     ],
-    "used_designators": "Y401,IC401-402,R401-406,#FLG401-402,D401,BT401,#PWR401-425,C401-407,M401,SW401,X401",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [

@@ -15,7 +15,7 @@
 - Replace the green LED D401 with a red one (HSMC-C170) and change its series resistor (R406) to 470R, the forward voltage of the green LED is higher than the battery voltage
 - Use a GND plane on the top layer and route +BATT as track
 - Move the BME688 (IC402) to the edge of the board without copper around it
-- Keep the copper away from the screw heads and name the mounting holes H1 and H2
+- Keep the copper away from the screw heads and add the mounting holes H401 and H402 to the schematic
 - Move the revision text out of the area of the battery holder
 
 **Removed:**

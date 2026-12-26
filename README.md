@@ -33,7 +33,7 @@
 
 Open-Source Zigbee-based light and environmental sensor with [Zigbee2MQTT](https://www.zigbee2mqtt.io/) support for your Home Automation (e.g., Home Assistant).
 
-![Rendering](docs/images/Rendering.png)
+![Rendering](docs/images/Device.png)
 
 ### Technical features
 

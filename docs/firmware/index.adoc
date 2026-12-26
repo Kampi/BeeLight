@@ -13,7 +13,7 @@ Daniel Kampert <DanielKampert@kampis-elektroecke.de>
 BeeLight ist ein batteriebetriebener Zigbee-Umgebungssensor auf Basis des Nordic Semiconductor nRF54L15 SoC.
 Das Gerät erfasst Beleuchtungsstärke, Temperatur, Luftdruck, Luftfeuchtigkeit sowie die Batteriespannung und übermittelt alle Messwerte über ein Zigbee-Netzwerk an einen Koordinator (z. B. Home Assistant via Zigbee2MQTT).
 
-image::Rendering.png[BeeLight 3D-Rendering, 600, align="center"]
+image::Device.png[BeeLight 3D-Rendering, 600, align="center"]
 
 === Eigenschaften
 
