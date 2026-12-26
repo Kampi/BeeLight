@@ -41,8 +41,8 @@ jobs:
 
     - name: Install AsciiDoctor
       run: |
-        sudo apt-get update
-        sudo apt-get install -y asciidoctor ruby-asciidoctor-pdf
+        # The Ubuntu package ruby-asciidoctor-pdf does not provide the command asciidoctor-pdf
+        sudo gem install --no-document asciidoctor asciidoctor-pdf 'rouge:~> 4.0'
 
     - name: Build AsciiDoc Documentation
       run: |
