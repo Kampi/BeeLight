@@ -71,7 +71,7 @@ Alle Mess­werte werden als ZCL-Attribute auf Endpoint 10 bereitgestellt und kö
 | `PowerSource`          | enum8  | Battery (`0x03`)
 | `LocationDescription`  | string | `"Office desk"`
 | `PhysicalEnvironment`  | enum8  | Unspecified
-| `SWBuildID`            | string | Git-Commit-Hash (automatisch)
+| `SWBuildID`            | string | Firmware-Version und Variante, z. B. `"3.0.0-nobsec"` oder `"3.0.0-bsec"`
 |===
 
 === Power Configuration Cluster (0x0001)
@@ -192,7 +192,7 @@ Im Identify-Modus blinkt LED 1 (`ZIGBEE_NETWORK_STATE_LED`) in 100-ms-Intervalle
 | Parameter | Wert/Verhalten
 | Geräterolle               | End Device (kein Router, kein Koordinator)
 | ED Aging Timeout          | 64 Minuten
-| Keepalive-Intervall        | 1 Minute
+| Keepalive-Intervall        | 10 Minuten
 | Long Poll Intervall        | 10 Minuten
 | Netzwerk-LED (Join)        | 4× Blinken bei erfolgreichem Beitritt
 | Netzwerk-LED (Leave)       | 2× Blinken beim Verlassen des Netzwerks

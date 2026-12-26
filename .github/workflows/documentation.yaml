@@ -56,11 +56,17 @@ jobs:
             base_name="$(basename ${File%.adoc})"
             echo "  - Building ${base_name}..."
 
+            # index.html is the landing page that is created below
+            html_name="${base_name}"
+            if [ "${base_name}" = "index" ]; then
+              html_name="overview"
+            fi
+
             # Generate HTML (images referenced as images/ relative to output dir)
             asciidoctor "$File" \
               -a imagesdir=images \
               -D "${{ env.docs_out_dir }}" \
-              -o "${base_name}.html"
+              -o "${html_name}.html"
 
             # Generate PDF (images resolved relative to source file at build time)
             asciidoctor-pdf "$File" \
@@ -129,7 +135,7 @@ jobs:
               <span class="badge">nRF54L15</span>
               <span class="badge">Zigbee 3.0</span>
               <span class="badge">Zephyr RTOS</span>
-              <span class="badge">nRF Connect SDK 2.9.2</span>
+              <span class="badge">nRF Connect SDK 3.4.2</span>
               <span class="badge">BME688</span>
               <span class="badge">APDS-9306</span>
             </p>
@@ -140,7 +146,7 @@ jobs:
               <h3>Projektueberblick</h3>
               <p>Einfuehrung in das BeeLight-Projekt: Features, Hardware-Revisionen und Integration.</p>
               <div class="doc-links">
-                <a href="index.html">HTML</a>
+                <a href="overview.html">HTML</a>
                 <a href="pdf/index.pdf">PDF</a>
               </div>
             </div>

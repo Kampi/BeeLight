@@ -5,6 +5,7 @@
 **Added:**
 
 - Add a 32.768 kHz crystal (Y401) to P1.00 and P1.01
+- Add a new housing for this board: Fusion project, STEP models and 3D print project
 
 **Changed:**
 
@@ -16,6 +17,7 @@
 - Use a GND plane on the top layer and route +BATT as track
 - Move the BME688 (IC402) to the edge of the board without copper around it
 - Keep the copper away from the screw heads and add the mounting holes H401 and H402 to the schematic
+- Update the block diagram (`docs/BeeLight.drawio` and the Block Diagram sheet)
 - Move the revision text out of the area of the battery holder
 
 **Removed:**

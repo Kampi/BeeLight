@@ -18,7 +18,7 @@ image::Device.png[BeeLight 3D-Rendering, 600, align="center"]
 === Eigenschaften
 
 * *MCU*: Nordic Semiconductor nRF54L15 (ARM Cortex-M33, 128 MHz)
-* *RTOS*: Zephyr RTOS mit nRF Connect SDK 2.9.2
+* *RTOS*: Zephyr RTOS mit nRF Connect SDK 3.4.2
 * *Protokoll*: Zigbee 3.0 – Home Automation Profile (ZBOSS Stack via ncs-zigbee)
 * *Sensoren*:
 ** Broadcom APDS-9306 – Beleuchtungsstärkemessung

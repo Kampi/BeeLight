@@ -33,7 +33,7 @@
 
 Open-Source Zigbee-based light and environmental sensor with [Zigbee2MQTT](https://www.zigbee2mqtt.io/) support for your Home Automation (e.g., Home Assistant).
 
-![Rendering](docs/images/Device.png)
+![Top view of the BeeLight PCB](docs/images/Device.png)
 
 ### Technical features
 
@@ -46,7 +46,7 @@ Open-Source Zigbee-based light and environmental sensor with [Zigbee2MQTT](https
   - IAQ, CO2 equivalent and VOC equivalent (optional, build with BSEC)
   - Light intensity
   - Battery voltage
-- Small housing (40x42x20 mm) with a 32x29 mm PCB
+- Small housing (38x41x20 mm) with a 32x29 mm PCB
 - Very basic electronic → Can be assembled by hand very easily
 - Zigbee2MQTT compatibility
 
@@ -127,7 +127,7 @@ west build --build-dir build . --sysbuild --pristine --board beelight@1/nrf54l15
 | Default | Temperature, humidity, pressure, light, battery | about 2.5 µA | `<version>-nobsec` |
 | With `config/bsec.conf` | Additionally IAQ, CO2 and VOC | about 30 µA | `<version>-bsec` |
 
-The currents were measured on PCB version 1 at 2.9 V, see [docs/measurements](docs/measurements). The default build was measured over 24 h with a mean of 2.45 µA, which is about 8 years with a CR2032.
+The currents were measured on PCB version 1 at 2.9 V, see [docs/measurements](docs/measurements). The default build was measured over 24 h with a mean of 2.45 µA, which is about 8 years with a CR2032 (80 % usable, without self-discharge). The CR2477 of this device has about four times the capacity, so its self-discharge limits the runtime.
 
 You also need a Zigbee network to test and integrate the device. I use [Zigbee2MQTT](https://www.zigbee2mqtt.io/) running on a Raspberry Pi which allows me to connect my Zigbee network with my Home Automation.
 
@@ -166,7 +166,7 @@ The flash layout is defined in `boards/kampi/beelight/beelight_nrf54l15_cpuapp.d
 
 ##### Using west
 
-You can run the command `west upload_config` to build and upload your configuration to the device automatically.
+You can run the command `west upload-config` to build and upload your configuration to the device automatically.
 
 ##### Using the command line
 
@@ -183,7 +183,7 @@ nrfjprog --program zigbee_config.hex --verify
 
 ### Housing
 
-The housing is optimized for 3D printing and needs ~12 g of filament (PLA). You can find all the needed files in the `cad` directory of this project.
+The housing is optimized for 3D printing and needs ~12 g of filament (PLA). You can find the Fusion project and the STEP files in the [cad](cad/README.md) directory and the print project for Bambu Studio in the [3d-print](3d-print) directory of this project.
 
 ### Zigbee
 
@@ -193,6 +193,7 @@ The device uses different standard and custom cluster to report the data to the 
 
 | Cluster | ID |
 | ------- | -- |
+| Battery (Power Configuration) | 0x0001 |
 | Temperature | 0x0402 |
 | Pressure | 0x0403 |
 | Rel. Humidity | 0x0405 |
@@ -202,7 +203,7 @@ The device uses different standard and custom cluster to report the data to the 
 
 Firmware built with BSEC uses three custom cluster to report `IAQ`, `VOC` and `CO2` to the network. The default build does not have these clusters. Each cluster has the attributes `value`, `min_value`, `max_value` and `tolerance`.
 
-The Basic cluster attribute `SWBuildID` (`0x4000`) shows the variant, for example `2.0.0-nobsec` or `2.0.0-bsec`.
+The Basic cluster attribute `SWBuildID` (`0x4000`) shows the variant, for example `3.0.0-nobsec` or `3.0.0-bsec`.
 
 | Cluster | ID |
 | ------- | -- |
@@ -244,7 +245,7 @@ You can test the device by using the NCS Zigbee Shell example and an nRF54DK or 
 1. Flash the Zigbee Shell example to your board
 2. Execute `nvram disable`
 3. Execute `bdb role zc`
-4. Execute `bdb channel 11`
+4. Execute `bdb channel 25` (must match `CONFIG_ZIGBEE_CHANNEL`)
 5. Execute `bdb start`
 6. Flash the sensor device firmware and the network configuration
 7. Reset the sensor device and start the join procedure
@@ -262,13 +263,16 @@ You can test the device by using the NCS Zigbee Shell example and an nRF54DK or 
 
 ## Directory structure
 
-- `cad`: Housing (Fusion 360) and 3D models of the subcomponents
+- `3d-print`: Print project of the housing (Bambu Studio)
+- `cad`: [Fusion project and STEP models](cad/README.md) of the housing, the PCB and the subcomponents
 - `docs`: Project documentation
   - `firmware`: Firmware documentation
   - `images`: All documentation-related images
+  - `measurements`: Current measurements
 - `beelight`: KiCad project for the PCB
 - `firmware`: Zephyr project for the device firmware
 - `prebuilt`: Prebuilt binaries
+- `release-checks`: Reviews of the release pipelines
 - `scripts`: Helper scripts
 - `z2m`: Zigbee2MQTT-related files
 

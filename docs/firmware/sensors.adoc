@@ -28,7 +28,7 @@ Jedes Modul abonniert einen periodischen ZBus-Kanal und veröffentlicht seine Me
 Der Broadcom APDS-9306 ist ein digitaler Umgebungslichtsensor (ALS) mit I²C-Schnittstelle.
 Er misst die Beleuchtungsstärke in Lux und wird im Devicetree unter dem Label `apds9306` referenziert.
 
-NOTE: Der APDS-9306-Treiber wird über Zephyr-Patches aus `patches/zephyr/` in den Build eingebunden.
+NOTE: Der APDS-9306-Treiber ist Teil von Zephyr, es sind keine Patches notwendig.
 
 === Funktionsweise
 
@@ -67,7 +67,7 @@ Bei aktiviertem `CONFIG_DEBUG` und nicht vorhandenem Sensor werden synthetische 
 [cols="2,4", options="header"]
 |===
 | Kconfig-Option | Beschreibung
-| `CONFIG_APDS9306` | Aktiviert den APDS-9306-Treiber (wird über Zephyr-Patch bereitgestellt)
+| `CONFIG_APDS9306` | Aktiviert den APDS-9306-Treiber von Zephyr
 |===
 
 == Umgebungssensor – BME688
@@ -82,7 +82,7 @@ Im Devicetree wird der Sensor unter dem Label `bme688` referenziert.
 
 ==== Basismode (ohne BSEC2)
 
-Es werden Temperatur, Luftdruck und Luftfeuchtigkeit gemessen:
+Es werden Temperatur, Luftdruck und Luftfeuchtigkeit gemessen. Die Firmware schaltet den Gasheizer vor jeder Messung ab, weil er den Stromverbrauch dominiert:
 
 [cols="2,3", options="header"]
 |===
@@ -94,7 +94,7 @@ Es werden Temperatur, Luftdruck und Luftfeuchtigkeit gemessen:
 
 ==== IAQ-Modus (mit BSEC2)
 
-Bei aktiviertem `CONFIG_BME68X_IAQ` werden zusätzlich folgende Kanäle ausgewertet:
+Bei aktiviertem `CONFIG_BME68X_IAQ` (`config/bsec.conf`) werden zusätzlich folgende Kanäle ausgewertet:
 
 [cols="2,3", options="header"]
 |===
@@ -104,7 +104,7 @@ Bei aktiviertem `CONFIG_BME68X_IAQ` werden zusätzlich folgende Kanäle ausgewer
 | `SENSOR_CHAN_IAQ`  | IAQ-Index (0–500)
 |===
 
-Jeder BSEC2-Wert beinhaltet zusätzlich einen `tolerance`-Wert, der die Messgenauigkeit/-verlässlichkeit angibt.
+Jeder BSEC2-Wert beinhaltet zusätzlich einen `tolerance`-Wert mit der Genauigkeitsstufe des BSEC2-Algorithmus (Kanäle `SENSOR_CHAN_CO2_ACC`, `SENSOR_CHAN_VOC_ACC` und `SENSOR_CHAN_IAQ_ACC`).
 
 === Messablauf
 
@@ -112,7 +112,7 @@ Jeder BSEC2-Wert beinhaltet zusätzlich einen `tolerance`-Wert, der die Messgena
 ----
 sensor_sample_fetch(bme688);
 sensor_channel_get(bme688, SENSOR_CHAN_AMBIENT_TEMP, &sensor_val);
-evt.temperature = sensor_val.val1;
+evt.temperature = sensor_val.val1;  /* nur ganze Grad */
 // ... weitere Kanäle
 zbus_chan_pub(&env_data_chan, &evt, K_NO_WAIT);
 ----

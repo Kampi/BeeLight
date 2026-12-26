@@ -41,7 +41,7 @@ Ein Modul veröffentlicht Daten auf einem Kanal; alle registrierten Listener wer
 [source,c]
 ----
 struct light_event {
-    uint16_t light;   /* Beleuchtungsstärke in Lux */
+    uint32_t light;   /* Beleuchtungsstärke in Lux */
 };
 ----
 
@@ -82,7 +82,8 @@ Das Timer-System implementiert zwei Intervalle als `k_work_delayable`-Objekte:
 | 24 Stunden | `periodic_24h_chan` | Batteriespannungsmessung (VBATT)
 |===
 
-Nach dem Zigbee-Start (`ZB_ZDO_SIGNAL_SKIP_STARTUP`) werden die Zbus-Observer der Sensormodule registriert und das Timer-System startet.
+Beide Timer starten beim Booten und lösen 10 Sekunden später die erste Messung aus. Im Debug-Build beträgt das Intervall beider Timer 10 Sekunden.
+Nach dem Zigbee-Start (`ZB_ZDO_SIGNAL_SKIP_STARTUP`) werden die ZBus-Observer registriert, die die Messwerte an den Zigbee-Stack übergeben.
 
 == Modul-Übersicht
 
@@ -93,7 +94,7 @@ Nach dem Zigbee-Start (`ZB_ZDO_SIGNAL_SKIP_STARTUP`) werden die Zbus-Observer de
 | `src/events/events.c`     | Definition aller ZBus-Kanäle und Timer-Workqueues
 | `src/sensors/light.c`     | APDS-9306 Lichtsensor – Abtastung alle 5 Minuten
 | `src/sensors/environment.c` | BME688 Umgebungssensor – Abtastung alle 5 Minuten
-| `src/sensors/battery.c`   | VBATT ADC-Messung – Abtastung alle 24 Stunden
+| `src/sensors/battery.c`   | Batteriemessung mit dem ADC – Abtastung alle 24 Stunden
 | `src/beelight/beelight.h` | Zigbee-Cluster-Definitionen, Gerätekontext, Makros
 |===
 
@@ -114,7 +115,7 @@ battery_data_chan   ──►  zbus_on_battery_callback (main.c) ──►  ZB_Z
 
 Das Design ist auf minimalen Stromverbrauch optimiert:
 
-* Zigbee End Device mit konfigurierbarem Long-Poll-Intervall (Standard: 10 Minuten)
+* Zigbee End Device mit einem Long-Poll- und Keepalive-Intervall von 10 Minuten
 * Sensormessungen nur alle 5 Minuten bzw. 24 Stunden
 * Unbenutzter RAM wird via `power_down_unused_ram()` (RAM Power Down Library) abgeschaltet
 * Sensor-Geräte nutzen `pm_device_runtime_get/put` für Power-Management

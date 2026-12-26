@@ -17,7 +17,7 @@ advanced:
   legacy_api: false
   legacy_availability_payload: false
   log_level: debug
-  channel: 11.16
+  channel: 25
 devices:
 version: 4
 device_options:

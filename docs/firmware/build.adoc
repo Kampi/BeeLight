@@ -14,8 +14,9 @@ Daniel Kampert <DanielKampert@kampis-elektroecke.de>
 [cols="2,3", options="header"]
 |===
 | Werkzeug | Version/Quelle
-| nRF Connect SDK    | 2.9.2
-| Zephyr SDK         | 0.17.0
+| nRF Connect SDK    | 3.4.2 (Zephyr 4.4.2)
+| ncs-zigbee         | 2.0.0 (ZBOSS 5)
+| Zephyr SDK         | 1.0.1
 | west               | >= 1.2.0
 | CMake              | >= 3.20.0
 | Python             | >= 3.8
@@ -35,19 +36,16 @@ git clone https://github.com/Kampi/BeeLight BeeLight
 cd BeeLight/firmware/app
 west init -l .
 
-# BSEC2-Modul aktivieren (fuer IAQ-Unterstuetzung)
-west config manifest.group-filter +bsec2
-
 # Abhaengigkeiten herunterladen
 west update
 ----
 
-NOTE: Ohne `+bsec2` in der group-filter-Konfiguration ist `CONFIG_BME68X_IAQ` nicht verfuegbar.
+NOTE: Die Gruppen `bsec` und `bsec2` fuer die IAQ-Unterstuetzung sind bereits im Manifest (`west.yml`) aktiviert.
 
 == Board-Unterstuetzung
 
 Das BeeLight-Board ist als custom Board unter `boards/kampi/beelight/` definiert.
-Beim Build muss `--board-root .` (relativ zum `app/`-Verzeichnis) angegeben werden.
+Beim Build muss `-DBOARD_ROOT=.` (relativ zum `app/`-Verzeichnis) angegeben werden.
 
 === Unterstuetzte Boards
 
@@ -63,6 +61,8 @@ Beim Build muss `--board-root .` (relativ zum `app/`-Verzeichnis) angegeben werd
 [source]
 ----
 boards/kampi/beelight/
++-- board.yml
++-- nrf54l15_cpuapp_common.dtsi
 +-- beelight_nrf54l15_cpuapp.dts
 +-- beelight_nrf54l15_cpuapp_defconfig
 +-- beelight_nrf54l15_cpuapp_1.overlay
@@ -79,12 +79,13 @@ boards/kampi/beelight/
 ----
 cd BeeLight/firmware/app
 west build \
-    --build-dir beelight@1_nrf54l15_cpuapp_debug \
+    --build-dir beelight@3_nrf54l15_cpuapp_debug \
+    --sysbuild \
     --pristine \
-    --board beelight@1/nrf54l15/cpuapp \
+    --board beelight@3/nrf54l15/cpuapp \
     -- \
     -DNCS_TOOLCHAIN_VERSION=NONE \
-    -DCONF_FILE="config/debug.conf" \
+    -DEXTRA_CONF_FILE="config/debug.conf" \
     -DBOARD_ROOT=.
 ----
 
@@ -94,20 +95,38 @@ west build \
 ----
 cd BeeLight/firmware/app
 west build \
-    --build-dir beelight@1_nrf54l15_cpuapp_release \
+    --build-dir beelight@3_nrf54l15_cpuapp_release \
+    --sysbuild \
     --pristine \
-    --board beelight@1/nrf54l15/cpuapp \
+    --board beelight@3/nrf54l15/cpuapp \
     -- \
     -DNCS_TOOLCHAIN_VERSION=NONE \
-    -DCONF_FILE="config/release.conf" \
+    -DEXTRA_CONF_FILE="config/release.conf" \
     -DBOARD_ROOT=.
 ----
+
+=== Build mit BSEC2 (IAQ, CO2, VOC)
+
+[source,bash]
+----
+west build \
+    --build-dir beelight@3_nrf54l15_cpuapp_bsec \
+    --sysbuild \
+    --pristine \
+    --board beelight@3/nrf54l15/cpuapp \
+    -- \
+    -DNCS_TOOLCHAIN_VERSION=NONE \
+    "-DEXTRA_CONF_FILE=config/release.conf;config/bsec.conf" \
+    -DBOARD_ROOT=.
+----
+
+Fuer die Hardware-Revision 1 `beelight@1` statt `beelight@3` verwenden.
 
 === Flashen
 
 [source,bash]
 ----
-west flash --build-dir beelight@1_nrf54l15_cpuapp_debug
+west flash --build-dir beelight@3_nrf54l15_cpuapp_debug
 ----
 
 == Konfigurations-Varianten
@@ -119,16 +138,18 @@ west flash --build-dir beelight@1_nrf54l15_cpuapp_debug
 CONFIG_DEBUG=y
 CONFIG_LOG=y
 CONFIG_LOG_PRINTK=y
-CONFIG_DEBUG_INFO=y
 CONFIG_DEBUG_OPTIMIZATIONS=y
 CONFIG_USE_SEGGER_RTT=y
 CONFIG_LOG_BACKEND_RTT=y
 CONFIG_LOG_BACKEND_RTT_MODE_BLOCK=y
 CONFIG_LOG_BUFFER_SIZE=4096
+CONFIG_LOG_BACKEND_RTT_OUTPUT_BUFFER_SIZE=256
+CONFIG_LOG_BLOCK_IN_THREAD=y
 ----
 
 * Logging ueber Segger RTT aktiviert
-* Debug-Optimierungen (-Og) und Debug-Informationen
+* Debug-Optimierungen (-Og)
+* Messungen alle 10 Sekunden statt alle 5 Minuten bzw. 24 Stunden
 * Im Debug-Modus werden bei fehlendem Sensor synthetische Testdaten generiert
 
 === config/release.conf
@@ -136,19 +157,32 @@ CONFIG_LOG_BUFFER_SIZE=4096
 [source,kconfig]
 ----
 CONFIG_DEBUG=n
-CONFIG_LOG=y
-CONFIG_LOG_PRINTK=y
+CONFIG_LOG=n
+CONFIG_USE_SEGGER_RTT=n
 ----
 
-* Debug-Symbol deaktiviert - kein synthetischer Sensor-Fallback
+* Kein synthetischer Sensor-Fallback
+* Kein Logging, da RTT und der Log-Thread Strom verbrauchen
+
+=== config/bsec.conf
+
+[source,kconfig]
+----
+CONFIG_BME680=n
+CONFIG_BME68X_IAQ=y
+CONFIG_BME68X_IAQ_SAMPLE_RATE_ULTRA_LOW_POWER=y
+----
+
+* Zusaetzlich zu `debug.conf` oder `release.conf` verwenden
+* Ersetzt den BME680-Treiber von Zephyr durch BSEC2, der Gasheizer erhoeht den mittleren Strom von etwa 2,5 uA auf etwa 30 uA
 
 == Wichtige Kconfig-Optionen
 
 [cols="3,1,4", options="header"]
 |===
 | Option | Default | Beschreibung
-| `CONFIG_BME68X_IAQ`             | n | Aktiviert BSEC2-Integration (CO2, VOC, IAQ). Erfordert +bsec2 West-Gruppe.
-| `CONFIG_APDS9306`               | y | Aktiviert den APDS-9306-Lichtsensor-Treiber (via Zephyr-Patch)
+| `CONFIG_BME68X_IAQ`             | n | Aktiviert BSEC2-Integration (CO2, VOC, IAQ). Wird mit `config/bsec.conf` aktiviert.
+| `CONFIG_APDS9306`               | y | Aktiviert den APDS-9306-Lichtsensor-Treiber von Zephyr
 | `CONFIG_DEBUG`                  | n | Debug-Modus (synthetische Sensordaten, Debug-Logging)
 | `CONFIG_RAM_POWER_DOWN_LIBRARY` | y | Ungenutzte RAM-Baenke beim Start abschalten
 | `CONFIG_ZIGBEE_FOTA`            | n | OTA-Firmware-Update (noch nicht unterstuetzt)
@@ -156,18 +190,7 @@ CONFIG_LOG_PRINTK=y
 
 == Patch-System
 
-Die Firmware nutzt einen zweistufigen Patch-Mechanismus, der beim CMake-Konfigurationsschritt ausgefuehrt wird.
-
-=== Zephyr-Patches (`patches/zephyr/`)
-
-[cols="3,4", options="header"]
-|===
-| Patch | Beschreibung
-| `0001-...APDS-9306.patch`       | APDS-9306-Treiber-Implementierung
-| `0003-...return-value.patch`    | Bugfix: Ungepruefte Rueckgabewerte
-| `0004-...reset.patch`           | Entfernt Reset-Sequenz aus dem Treiber
-| `0005-...lux-conversion.patch`  | Lux-Umrechnung im Treiber
-|===
+Beim CMake-Konfigurationsschritt werden die Patches fuer ncs-zigbee automatisch angewendet. Bereits angewendete Patches werden uebersprungen.
 
 === ncs-zigbee-Patches (`patches/ncs-zigbee/`)
 
@@ -177,15 +200,13 @@ Die Firmware nutzt einen zweistufigen Patch-Mechanismus, der beim CMake-Konfigur
 | `0001-Add-BeeLight-specific-clusters.patch` | Fuegt CO2-, IAQ- und VOC-Cluster (0x1A0A-0x1A0C) in ZBOSS ein
 |===
 
-IMPORTANT: In der CI/CD-Pipeline wird der ncs-zigbee-Patch als separater Pipeline-Schritt
-vor dem Build explizit angewendet, da er im CMake-Kontext nicht zuverlaessig gefunden wird.
-
 == Ausgabe-Artefakte
 
 Nach erfolgreichem Build liegt das fertige Firmware-Image unter:
 
 [source]
 ----
-<build-dir>/merged.hex          # Vollstaendiges Hex-Image (App + Bootloader)
-<build-dir>/zephyr/merged.hex   # Alternativpfad (je nach Bootloader-Konfiguration)
+<build-dir>/app/zephyr/zephyr.hex
 ----
+
+Die Firmware verwendet keinen Bootloader. Die Zigbee-Produktionskonfiguration ist nicht enthalten und wird getrennt geflasht.
