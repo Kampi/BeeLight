@@ -84,8 +84,8 @@ nrfutil install nrf5sdk-tools
 The project uses [Kibot](https://github.com/INTI-CMNB/KiBot) to automatically generate all required output data. After installing it you can execute the following command to run it:
 
 ```sh
-cd hardware
-./kibot-launch.sh
+cd beelight
+./kibot_launch.sh
 ```
 
 As an alternative you can run it via CI/CD in GitHub.
@@ -112,7 +112,7 @@ Select the board revision that matches your PCB:
 | PCB | Board | I2C |
 | --- | --- | --- |
 | Version 1 | `beelight@1/nrf54l15/cpuapp` | emulated (`gpio-i2c`, SDA P2.06, SCL P0.03) |
-| Version 2 | `beelight@2/nrf54l15/cpuapp` | hardware TWIM (SDA P0.04, SCL P0.03) |
+| Version 3 (default) | `beelight@3/nrf54l15/cpuapp` | hardware TWIM30 (SDA P0.04, SCL P0.03) |
 
 The Zigbee channel is fixed with `CONFIG_ZIGBEE_CHANNEL` (default 25) and must match your coordinator.
 
@@ -266,7 +266,7 @@ You can test the device by using the NCS Zigbee Shell example and an nRF54DK or 
 - `docs`: Project documentation
   - `firmware`: Firmware documentation
   - `images`: All documentation-related images
-- `hardware`: KiCad project for the PCB
+- `beelight`: KiCad project for the PCB
 - `firmware`: Zephyr project for the device firmware
 - `prebuilt`: Prebuilt binaries
 - `scripts`: Helper scripts

@@ -29,7 +29,7 @@ struct periodic_event {
 /** @brief
  */
 struct light_event {
-    uint16_t light;             /**< */
+    uint32_t light;             /**< Illuminance in lux. Direct sunlight exceeds 16 bit. */
 };
 
 /** @brief

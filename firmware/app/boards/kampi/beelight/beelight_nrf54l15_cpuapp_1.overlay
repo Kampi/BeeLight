@@ -56,7 +56,7 @@
         compatible = "avago,apds9306";
         reg = <0x52>;
         gain = <1>;
-        resolution = <13>;
+        resolution = <18>;
         measurement-period = <2000>;
     };
 

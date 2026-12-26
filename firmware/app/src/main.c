@@ -362,6 +362,10 @@ static void app_clusters_attr_init(void)
     /* Identify cluster attributes data. */
     dev_ctx.identify_attr.identify_time = ZB_ZCL_IDENTIFY_IDENTIFY_TIME_DEFAULT_VALUE;
 
+    /* No illuminance measured yet, so min and max are undefined. */
+    dev_ctx.illuminance_attr.min_attr = ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED;
+    dev_ctx.illuminance_attr.max_attr = ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED;
+
 #if CONFIG_BME68X_IAQ
     /* Initialize IAQ/VOC/CO2 min and max with their INVALID sentinels so that
      * check_value_iaq_measurement_server does not reject measured values > 0. */
@@ -496,10 +500,18 @@ void zbus_on_light_callback(const struct zbus_channel *chan)
 
     dev_ctx.illuminance_attr.measurement_attr = measured;
 
-    if (evt->light > dev_ctx.illuminance_attr.max_attr) {
-        dev_ctx.illuminance_attr.max_attr = dev_ctx.illuminance_attr.measurement_attr;
-    } else if (evt->light < dev_ctx.illuminance_attr.min_attr) {
-        dev_ctx.illuminance_attr.min_attr = dev_ctx.illuminance_attr.measurement_attr;
+    /* Min and max use the ZCL scale like the measured value. A value of 0 means "too low to */
+    /* be measured" and is no valid min or max. The first valid value sets both. */
+    if (measured != ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MEASURED_VALUE_TOO_LOW) {
+        if ((dev_ctx.illuminance_attr.max_attr == ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED) ||
+            (measured > dev_ctx.illuminance_attr.max_attr)) {
+            dev_ctx.illuminance_attr.max_attr = measured;
+        }
+
+        if ((dev_ctx.illuminance_attr.min_attr == ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED) ||
+            (measured < dev_ctx.illuminance_attr.min_attr)) {
+            dev_ctx.illuminance_attr.min_attr = measured;
+        }
     }
 
     LOG_DBG("Light value: %u", dev_ctx.illuminance_attr.measurement_attr);

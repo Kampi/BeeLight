@@ -36,11 +36,17 @@ Das Modul abonniert `periodic_5min_chan` und führt bei jedem Tick eine Messung 
 
 [source,c]
 ----
+/* 5-Minuten-Callback: Messung starten */
 sensor_sample_fetch(apds9306);
+k_work_reschedule(&light_read_work, K_MSEC(LIGHT_MEASUREMENT_DELAY_MS));
+
+/* light_read_handler: Ergebnis lesen und veröffentlichen */
 sensor_channel_get(apds9306, SENSOR_CHAN_LIGHT, &sensor_val);
-evt.light = sensor_val.val1;
-zbus_chan_pub(&light_data_chan, &evt, K_NO_WAIT);
+light_publish((uint32_t)sensor_val.val1);
 ----
+
+Der Treiber misst im Hintergrund über die System-Workqueue. Das Ergebnis wird deshalb erst nach 600 ms
+mit einem eigenen Work-Item gelesen, sonst würde der Wert der vorherigen Messung gesendet.
 
 Die rohe Sensorausgabe (Lux) wird in `main.c` in den logarithmischen Zigbee-Illuminance-Wert umgerechnet:
 
@@ -123,7 +129,8 @@ zbus_chan_pub(&env_data_chan, &evt, K_NO_WAIT);
 
 === Hardware
 
-Die Batteriespannung wird über einen ADC-Spannungsteiler gemessen.
+Bei Hardware-Revision 1 wird die Batteriespannung über einen ADC-Spannungsteiler gemessen.
+Ab Hardware-Revision 3 liegt die Batterie direkt an VDD und wird über den internen VDD-Eingang des ADC gemessen (Teilerverhältnis 1:1).
 Das Zephyr-Gerät ist im Devicetree unter dem Label `vbatt` als `voltage-divider`-Sensor definiert.
 
 === Messkette
@@ -145,7 +152,7 @@ Der prozentuale Ladestand wird linear zwischen den konfigurierten Grenzspannunge
 
 [source,c]
 ----
-#define BEELIGHT_RATED_VOLTAGE_MV   3300UL   /* 100 % */
+#define BEELIGHT_RATED_VOLTAGE_MV   3000UL   /* 100 % */
 #define BEELIGHT_EMPTY_VOLTAGE_MV   2700UL   /*   0 % */
 ----
 

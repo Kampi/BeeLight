@@ -25,7 +25,7 @@ jobs:
     strategy:
       matrix:
         built_type: [debug, release]
-        board: [beelight@1/nrf54l15/cpuapp, beelight@2/nrf54l15/cpuapp]
+        board: [beelight@1/nrf54l15/cpuapp, beelight@3/nrf54l15/cpuapp]
 
     steps:
       - name: Checkout

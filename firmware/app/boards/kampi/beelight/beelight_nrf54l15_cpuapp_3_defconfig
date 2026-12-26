@@ -9,3 +9,7 @@ CONFIG_APDS9306=y
 
 # BME688 configuration without gas measurement, see config/bsec.conf for IAQ, VOC and CO2
 CONFIG_BME680=y
+
+# Use the external 32.768 kHz crystal instead of the RC oscillator
+CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=n
+CONFIG_CLOCK_CONTROL_NRF_K32SRC_XTAL=y

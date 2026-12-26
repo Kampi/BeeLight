@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## [3.0.0] - Unreleased
+
+**Added:**
+
+- Add the board revision 3 with the Fanstel BM15C: LED on P1.06, button on P1.04, 32.768 kHz crystal, I2C on TWIM30 and battery measurement with the internal VDD input of the ADC
+
+**Changed:**
+
+- Increase the resolution of the APDS9306 from 13 to 18 bit (about 0.44 lux instead of 14 lux per count)
+- Use the board revision 3 as default
+- Report 100 % battery at 3.0 V (nominal voltage of a coin cell) instead of 3.3 V
+
+**Removed:**
+
+- Remove the board revision 2
+
+**Fixed:**
+
+- Compare the min and max illuminance with the ZCL-scaled value instead of the lux value and start with undefined values
+- Publish the light value of the current measurement instead of the previous one (5 minutes old, 0 after the start)
+- Do not evaluate an uninitialized result when the battery measurement fails, log the error instead
+- Store the light value with 32 bit, it was wrong above 65535 lux
+
 ## [2.1.0] - 2026-11-29
 
 **Changed:**

@@ -32,44 +32,85 @@ ZBUS_LISTENER_DEFINE(batt_periodic_sample_event_lis, zbus_24h_callback);
 
 LOG_MODULE_REGISTER(battery, LOG_LEVEL_DBG);
 
+/** @brief          Publish a battery voltage.
+ *  @param voltage  Battery voltage in millivolts
+ */
+static void battery_publish(uint32_t voltage)
+{
+    int ret;
+    struct battery_event evt = {
+        .voltage = voltage,
+    };
+
+    LOG_DBG("Publish new data...");
+    LOG_DBG("   Voltage: %u", evt.voltage);
+
+    ret = zbus_chan_pub(&battery_data_chan, &evt, K_NO_WAIT);
+    if (ret != 0) {
+        LOG_ERR("Failed to publish battery data: %d", ret);
+    }
+}
+
+/** @brief          Measure the battery voltage.
+ *                  The source depends on the board revision and is selected in the devicetree (node 'vbatt'):
+ *                  Revision 1 uses a switched voltage divider, revision 3 the internal VDD input of the ADC.
+ *  @param voltage  Pointer to the battery voltage in millivolts
+ *  @return         0 when successful
+ */
+static int battery_measure(uint32_t *voltage)
+{
+    int ret;
+    int err;
+    struct sensor_value sensor_val;
+
+    ret = pm_device_runtime_get(vbatt);
+    if (ret != 0) {
+        return ret;
+    }
+
+    ret = sensor_sample_fetch(vbatt);
+    if (ret == 0) {
+        ret = sensor_channel_get(vbatt, SENSOR_CHAN_VOLTAGE, &sensor_val);
+    }
+
+    err = pm_device_runtime_put(vbatt);
+    if (err != 0) {
+        LOG_WRN("Failed to suspend the battery measurement: %d", err);
+    }
+
+    if (ret == 0) {
+        *voltage = (sensor_val.val1 * 1000) + (sensor_val.val2 / 1000);
+    }
+
+    return ret;
+}
+
 static void zbus_24h_callback(const struct zbus_channel *chan)
 {
     int ret;
-    struct battery_event evt;
-    struct sensor_value sensor_val;
+    uint32_t voltage;
 
     if (vbatt == NULL) {
         LOG_ERR("VBATT device node not found");
         return;
     }
 
-    if ((vbatt != NULL) && (device_is_ready(vbatt))) {
-        pm_device_runtime_get(vbatt);
-        if ((sensor_sample_fetch(vbatt) == 0) &&
-            (sensor_channel_get(vbatt, SENSOR_CHAN_VOLTAGE, &sensor_val) == 0)) {
-
-            memset(&evt, 0, sizeof(struct battery_event));
-
-            evt.voltage = (sensor_val.val1 * 1000) + (sensor_val.val2 / 1000);
-            ret = zbus_chan_pub(&battery_data_chan, &evt, K_NO_WAIT);
-
-            LOG_DBG("Publish new data...");
-            LOG_DBG("   Voltage: %u", evt.voltage);
+    if (device_is_ready(vbatt)) {
+        ret = battery_measure(&voltage);
+        if (ret != 0) {
+            LOG_ERR("Failed to measure the battery voltage: %d", ret);
+            return;
         }
-        pm_device_runtime_put(vbatt);
+
+        battery_publish(voltage);
     } else {
         LOG_WRN("Device is not ready!");
 
 #ifdef CONFIG_DEBUG
-        static int i = 0;
+        static uint32_t i = 0;
         LOG_INF("Sending fake data...");
-        evt.voltage = i++;
-        ret = zbus_chan_pub(&battery_data_chan, &evt, K_NO_WAIT);
+        battery_publish(i++);
 #endif
-
-        if (ret != 0) {
-            LOG_ERR("Failed to publish battery data: %d", ret);
-        }
     }
 }
 

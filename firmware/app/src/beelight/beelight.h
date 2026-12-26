@@ -80,7 +80,7 @@
 
 /** @brief The rated battery voltage in millivolts.
  */
-#define BEELIGHT_RATED_VOLTAGE_MV               3300UL
+#define BEELIGHT_RATED_VOLTAGE_MV               3000UL
 
 /** @brief The lowest battery voltage in millivolts.
  */

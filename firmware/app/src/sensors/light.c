@@ -21,7 +21,16 @@
 
 #include "events.h"
 
+/** @brief  Time between the start of a measurement and reading the result.
+ *          The driver measures in the background and needs up to 500 ms (400 ms integration time at 20 bit
+ *          and 100 ms startup time). The rest is margin.
+ */
+#define LIGHT_MEASUREMENT_DELAY_MS              600
+
 static void zbus_5min_callback(const struct zbus_channel *chan);
+static void light_read_handler(struct k_work *work);
+
+static K_WORK_DELAYABLE_DEFINE(light_read_work, light_read_handler);
 
 const struct device *const apds9306 = DEVICE_DT_GET_OR_NULL(DT_NODELABEL(apds9306));
 
@@ -31,35 +40,66 @@ ZBUS_LISTENER_DEFINE(light_periodic_sample_event_lis, zbus_5min_callback);
 
 LOG_MODULE_REGISTER(light, LOG_LEVEL_DBG);
 
-static void zbus_5min_callback(const struct zbus_channel *chan)
+/** @brief      Publish a light value.
+ *  @param lux  Illuminance in lux
+ */
+static void light_publish(uint32_t lux)
 {
-    int ret = 0;
-    struct light_event evt;
+    int ret;
+    struct light_event evt = {
+        .light = lux,
+    };
+
+    LOG_DBG("Publish new data...");
+    LOG_DBG("   Light: %u", evt.light);
+
+    ret = zbus_chan_pub(&light_data_chan, &evt, K_NO_WAIT);
+    if (ret != 0) {
+        LOG_ERR("Failed to publish light data: %d", ret);
+    }
+}
+
+/** @brief      Read and publish the result of the measurement started by the 5 minute event.
+ *  @param work Work item
+ */
+static void light_read_handler(struct k_work *work)
+{
+    int ret;
     struct sensor_value sensor_val;
 
+    ARG_UNUSED(work);
+
+    ret = sensor_channel_get(apds9306, SENSOR_CHAN_LIGHT, &sensor_val);
+    if (ret != 0) {
+        LOG_ERR("Failed to read light data: %d", ret);
+        return;
+    }
+
+    light_publish((uint32_t)sensor_val.val1);
+}
+
+static void zbus_5min_callback(const struct zbus_channel *chan)
+{
+    int ret;
+
     if ((apds9306 != NULL) && (device_is_ready(apds9306))) {
-        if ((sensor_sample_fetch(apds9306) == 0) &&
-            (sensor_channel_get(apds9306, SENSOR_CHAN_LIGHT, &sensor_val) == 0)) {
-
-            evt.light = sensor_val.val1;
-            ret = zbus_chan_pub(&light_data_chan, &evt, K_NO_WAIT);
-
-            LOG_DBG("Publish new data...");
-            LOG_DBG("   Light: %u", evt.light);
+        /* This only starts the measurement. The driver reads the result with a work item in the system workqueue, */
+        /* which also runs this callback. So do not wait here, read the result later with a separate work item. */
+        ret = sensor_sample_fetch(apds9306);
+        if (ret != 0) {
+            LOG_ERR("Failed to start light measurement: %d", ret);
+            return;
         }
+
+        k_work_reschedule(&light_read_work, K_MSEC(LIGHT_MEASUREMENT_DELAY_MS));
     } else {
         LOG_WRN("Device is not ready!");
 
 #ifdef CONFIG_DEBUG
-        static int i = 0;
+        static uint32_t i = 0;
         LOG_INF("Sending fake data...");
-        evt.light = i++;
-        ret = zbus_chan_pub(&light_data_chan, &evt, K_NO_WAIT);
+        light_publish(i++);
 #endif
-    }
-
-    if (ret != 0) {
-        LOG_ERR("Failed to publish light data: %d", ret);
     }
 }
 

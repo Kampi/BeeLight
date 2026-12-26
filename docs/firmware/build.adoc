@@ -55,7 +55,7 @@ Beim Build muss `--board-root .` (relativ zum `app/`-Verzeichnis) angegeben werd
 |===
 | Board-Qualifier | Revision | Beschreibung
 | `beelight/nrf54l15/cpuapp` | 1 | Hardware-Revision 1 (`beelight@1`)
-| `beelight/nrf54l15/cpuapp` | 2 | Hardware-Revision 2 (`beelight@2`)
+| `beelight/nrf54l15/cpuapp` | 3 | Hardware-Revision 3 (`beelight@3`, Standard)
 |===
 
 === Board-Dateien
@@ -67,8 +67,8 @@ boards/kampi/beelight/
 +-- beelight_nrf54l15_cpuapp_defconfig
 +-- beelight_nrf54l15_cpuapp_1.overlay
 +-- beelight_nrf54l15_cpuapp_1_defconfig
-+-- beelight_nrf54l15_cpuapp_2.overlay
-+-- beelight_nrf54l15_cpuapp_2_defconfig
++-- beelight_nrf54l15_cpuapp_3.overlay
++-- beelight_nrf54l15_cpuapp_3_defconfig
 ----
 
 == Build-Befehle

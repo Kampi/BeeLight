@@ -73,7 +73,7 @@ CONFIG_ZIGBEE_PRO_CORE_BEHAVIOR_R22=y
 CONFIG_ZIGBEE_CHANNEL_SELECTION_MODE_SINGLE=y
 CONFIG_ZIGBEE_CHANNEL=25
 
-# Must be set to "y" because no external 32 kHz crystal is used here
+# Revision 1 has no external 32 kHz crystal, revision 3 overrides this
 CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y
 
 # Enable API for powering down unused RAM parts

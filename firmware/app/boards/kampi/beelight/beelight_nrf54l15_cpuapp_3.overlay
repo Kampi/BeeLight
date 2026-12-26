@@ -10,7 +10,7 @@
         compatible = "gpio-leds";
 
         led0: led_0 {
-            gpios = <&gpio1 1 GPIO_ACTIVE_LOW>;
+            gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
             label = "Identify LED";
         };
     };
@@ -20,7 +20,7 @@
         compatible = "gpio-keys";
 
         button0: button_0 {
-            gpios = <&gpio1 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            gpios = <&gpio1 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label = "Join button";
             zephyr,code = <INPUT_KEY_0>;
         };
@@ -30,14 +30,29 @@
         status = "okay";
         compatible = "voltage-divider";
         io-channels = <&adc 0>;
-        output-ohms = <2200>;
-        /* 8.2k + 2.2k = 10.4k */
-        full-ohms = <10400>;
-        power-gpios = <&gpio2 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        /* The battery is connected to VDD and measured internally, so there is no divider (1:1) */
+        output-ohms = <1>;
+        full-ohms = <1>;
     };
 };
 
-&i2c20 {
+/* 32.768 kHz crystal Y401 (CL = 7 pF) on P1.00 and P1.01 without external capacitors. */
+/* Capacitance of each pin: 2 * 7 pF minus about 1 pF stray capacitance of the PCB. */
+&lfxo {
+    load-capacitors = "internal";
+    load-capacitance-femtofarad = <13000>;
+};
+
+/* Measure VDD with the internal input of the SAADC. 0.9 V reference and a gain of 1/4 allow up to 3.6 V. */
+&adc {
+    channel@0 {
+        zephyr,input-positive = <NRF_SAADC_VDD>;
+        zephyr,resolution = <12>;
+    };
+};
+
+/* The pins of port 0 are only available for the serial instance 30 */
+&i2c30 {
     status = "okay";
     compatible = "nordic,nrf-twim";
     clock-frequency = <I2C_BITRATE_FAST>;
@@ -50,7 +65,7 @@
         compatible = "avago,apds9306";
         reg = <0x52>;
         gain = <1>;
-        resolution = <13>;
+        resolution = <18>;
         measurement-period = <2000>;
     };
 
