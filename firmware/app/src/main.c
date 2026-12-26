@@ -210,11 +210,18 @@ ZBUS_LISTENER_DEFINE(battery_data_lis, zbus_on_battery_callback);
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_DBG);
 
+/** @brief State of the LED in the identify mode.
+ */
+static bool identify_led_on;
+
 /** @brief          Function to toggle the identify LED.
  *  @param param    Unused parameter, required by ZBOSS scheduler API
  */
 static void toggle_identify_led(zb_cb_param_t param)
 {
+    identify_led_on = !identify_led_on;
+    dk_set_led(ZIGBEE_NETWORK_STATE_LED, identify_led_on);
+
     ZB_SCHEDULE_APP_ALARM(toggle_identify_led, ZB_UNPACK_BUF_REF(param), ZB_MILLISECONDS_TO_BEACON_INTERVAL(100));
 }
 
@@ -252,6 +259,10 @@ static void on_Identify_Handler(zb_cb_param_t param)
     zb_ret_t err = RET_OK;
 
     if (param) {
+        /* Stop a running toggling function, otherwise a repeated request starts a second one */
+        (void)ZB_SCHEDULE_APP_ALARM_CANCEL(toggle_identify_led, ZB_ALARM_ANY_PARAM);
+        identify_led_on = false;
+
         /* Schedule a self-scheduling function that will toggle the LED */
         err = ZB_SCHEDULE_APP_CALLBACK(toggle_identify_led, param);
         if (err) {
@@ -266,9 +277,11 @@ static void on_Identify_Handler(zb_cb_param_t param)
         if (err) {
             LOG_ERR("Failed to schedule app alarm cancel: %d", err);
         } else {
-            dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
             LOG_INF("Cancel identify mode");
         }
+
+        identify_led_on = false;
+        dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
     }
 }
 

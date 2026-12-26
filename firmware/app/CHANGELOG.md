@@ -22,6 +22,7 @@
 - Publish the light value of the current measurement instead of the previous one (5 minutes old, 0 after the start)
 - Do not evaluate an uninitialized result when the battery measurement fails, log the error instead
 - Store the light value with 32 bit, it was wrong above 65535 lux
+- Toggle the LED in the identify mode, it was never switched on
 
 ## [2.1.0] - 2026-11-29
 
