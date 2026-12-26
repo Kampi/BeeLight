@@ -1,4 +1,5 @@
-docs/images/Thumbs.db
+# Windows thumbnail cache
+Thumbs.db
 
 /production/
 .history/
