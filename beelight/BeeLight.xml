@@ -1,27 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/__w/BeeLight/BeeLight/hardware/BeeLight.kicad_sch</source>
-    <date>2026-12-01T06:52:45</date>
+    <source>/__w/BeeLight/BeeLight/beelight/BeeLight.kicad_sch</source>
+    <date>2026-12-26T13:06:34</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">a1befcc</textvar>
-    <textvar name="GIT_HASH_SCH">16804de</textvar>
+    <textvar name="GIT_HASH_PCB">9edc15b</textvar>
+    <textvar name="GIT_HASH_SCH">b14b712</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
-    <textvar name="PCB_VARIANT">CHECKED</textvar>
+    <textvar name="PCB_VARIANT">PRELIMINARY</textvar>
     <textvar name="PROJECT_NAME">BeeLight</textvar>
     <textvar name="RELEASE_BODY_..."> </textvar>
-    <textvar name="RELEASE_BODY_2.1.0">Version 2.1.0 not found.</textvar>
+    <textvar name="RELEASE_BODY_2.1.0">**Added:**
+
+- Add two 47 uF bulk capacitors (C107, C108) to +BATT
+
+**Changed:**
+
+- Rearrange C105, C106 and IC103 and adapt the routing
+
+- Update the project to the latest KiCad template and KiCad 10
+
+- Rename the text variable VARIANT to PCB_VARIANT</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_DATE">2026-12-01</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-01</textvar>
+    <textvar name="RELEASE_BODY_x.y.z"/>
+    <textvar name="RELEASE_DATE">2026-12-26</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-26</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
-    <textvar name="RELEASE_TITLE_2.1.0">Version 2.1.0 not found.</textvar>
+    <textvar name="RELEASE_TITLE_2.1.0">Version 2.1.0 - 2026-12-01</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased not found.</textvar>
+    <textvar name="RELEASE_TITLE_x.y.z"/>
     <textvar name="REVISION"/>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
     <textvar name="SHEET_NAME_10">......................................</textvar>
@@ -173,7 +185,7 @@
     </sheet>
   </design>
   <components>
-    <comp ref="BT101">
+    <comp ref="BT401">
       <value>Battery_Cell</value>
       <footprint>Keystone:3039</footprint>
       <datasheet>https://www.mouser.de/datasheet/3/201/1/3039.pdf</datasheet>
@@ -182,9 +194,6 @@
         <field name="manf">Keystone</field>
         <field name="manf#">3039</field>
         <field name="mouser#">534-3039</field>
-        <field name="Sim.Device">V</field>
-        <field name="Sim.Type">DC</field>
-        <field name="Sim.Pins">1=+ 2=-</field>
         <field name="Footprint">Keystone:3039</field>
         <field name="Datasheet">https://www.mouser.de/datasheet/3/201/1/3039.pdf</field>
         <field name="Description">Single-cell battery</field>
@@ -193,9 +202,6 @@
       <property name="manf" value="Keystone"/>
       <property name="manf#" value="3039"/>
       <property name="mouser#" value="534-3039"/>
-      <property name="Sim.Device" value="V"/>
-      <property name="Sim.Type" value="DC"/>
-      <property name="Sim.Pins" value="1=+ 2=-"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
@@ -210,7 +216,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C101">
+    <comp ref="C401">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
@@ -242,7 +248,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C102">
+    <comp ref="C402">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
@@ -274,29 +280,50 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C103">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
-      <datasheet>https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GCM1555C2A102JE02-01A.pdf</datasheet>
-      <description>Unpolarized capacitor</description>
+    <comp ref="C403">
+      <value>47u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <datasheet>https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</datasheet>
+      <description>47u 6.3V 20% X5R</description>
       <fields>
-        <field name="manf">Murata Electronics</field>
-        <field name="manf#">GCM1555C2A102JE02D</field>
-        <field name="mouser#">81-GCM1555C2A102JE2D</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</field>
-        <field name="Datasheet">https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GCM1555C2A102JE02-01A.pdf</field>
-        <field name="Description">Unpolarized capacitor</field>
+        <field name="manf">KYOCERA AVX</field>
+        <field name="manf#">KGM21AR50J476MU</field>
+        <field name="mouser#">581-KGM21AR50J476MU</field>
+        <field name="Config"/>
+        <field name="Part-DB URL">https://inventory.lan/de/part/332/info</field>
+        <field name="Category">Kondensator/MLCC</field>
+        <field name="Manufacturer">KYOCERA AVX</field>
+        <field name="MPN">KGM21AR50J476MU</field>
+        <field name="Manufacturing Status">Active</field>
+        <field name="Part-DB Footprint">0805</field>
+        <field name="Part-DB ID">332</field>
+        <field name="Mouser SPN">581-KGM21AR50J476MU</field>
+        <field name="Mouser SPN 2">581-KGM21AR51A476MU</field>
+        <field name="Stock">0</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</field>
+        <field name="Description">47u 6.3V 20% X5R</field>
       </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="manf" value="Murata Electronics"/>
-      <property name="manf#" value="GCM1555C2A102JE02D"/>
-      <property name="mouser#" value="81-GCM1555C2A102JE2D"/>
+      <libsource lib="partdb" part="KGM21AR50J476MU" description="47u 6.3V 20% X5R"/>
+      <property name="manf" value="KYOCERA AVX"/>
+      <property name="manf#" value="KGM21AR50J476MU"/>
+      <property name="mouser#" value="581-KGM21AR50J476MU"/>
+      <property name="Config" value=""/>
+      <property name="Part-DB URL" value="https://inventory.lan/de/part/332/info"/>
+      <property name="Category" value="Kondensator/MLCC"/>
+      <property name="Manufacturer" value="KYOCERA AVX"/>
+      <property name="MPN" value="KGM21AR50J476MU"/>
+      <property name="Manufacturing Status" value="Active"/>
+      <property name="Part-DB Footprint" value="0805"/>
+      <property name="Part-DB ID" value="332"/>
+      <property name="Mouser SPN" value="581-KGM21AR50J476MU"/>
+      <property name="Mouser SPN 2" value="581-KGM21AR51A476MU"/>
+      <property name="Stock" value="0"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
+      <property name="ki_fp_filters" value="Capacitor_SMD:C_0805_2012Metric"/>
       <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>441bcb3c-4743-45ff-a9f1-40f02893a2b3</tstamps>
+      <tstamps>8d4627d6-3c2e-4265-97f9-a77e5086bc11</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -306,7 +333,60 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C104">
+    <comp ref="C404">
+      <value>47u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <datasheet>https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</datasheet>
+      <description>47u 6.3V 20% X5R</description>
+      <fields>
+        <field name="manf">KYOCERA AVX</field>
+        <field name="manf#">KGM21AR50J476MU</field>
+        <field name="mouser#">581-KGM21AR50J476MU</field>
+        <field name="Config"/>
+        <field name="Part-DB URL">https://inventory.lan/de/part/332/info</field>
+        <field name="Category">Kondensator/MLCC</field>
+        <field name="Manufacturer">KYOCERA AVX</field>
+        <field name="MPN">KGM21AR50J476MU</field>
+        <field name="Manufacturing Status">Active</field>
+        <field name="Part-DB Footprint">0805</field>
+        <field name="Part-DB ID">332</field>
+        <field name="Mouser SPN">581-KGM21AR50J476MU</field>
+        <field name="Mouser SPN 2">581-KGM21AR51A476MU</field>
+        <field name="Stock">0</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</field>
+        <field name="Description">47u 6.3V 20% X5R</field>
+      </fields>
+      <libsource lib="partdb" part="KGM21AR50J476MU" description="47u 6.3V 20% X5R"/>
+      <property name="manf" value="KYOCERA AVX"/>
+      <property name="manf#" value="KGM21AR50J476MU"/>
+      <property name="mouser#" value="581-KGM21AR50J476MU"/>
+      <property name="Config" value=""/>
+      <property name="Part-DB URL" value="https://inventory.lan/de/part/332/info"/>
+      <property name="Category" value="Kondensator/MLCC"/>
+      <property name="Manufacturer" value="KYOCERA AVX"/>
+      <property name="MPN" value="KGM21AR50J476MU"/>
+      <property name="Manufacturing Status" value="Active"/>
+      <property name="Part-DB Footprint" value="0805"/>
+      <property name="Part-DB ID" value="332"/>
+      <property name="Mouser SPN" value="581-KGM21AR50J476MU"/>
+      <property name="Mouser SPN 2" value="581-KGM21AR51A476MU"/>
+      <property name="Stock" value="0"/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="ki_fp_filters" value="Capacitor_SMD:C_0805_2012Metric"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>8a3ff926-77df-41de-9c17-55c1bd0cb25d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C405">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
@@ -338,39 +418,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C105">
-      <value>100n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
-      <description>Unpolarized capacitor</description>
-      <fields>
-        <field name="manf">KYOCERA AVX</field>
-        <field name="manf#">04025C104KAT4A</field>
-        <field name="mouser#">581-04025C104KAT4A</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</field>
-        <field name="Description">Unpolarized capacitor</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="manf" value="KYOCERA AVX"/>
-      <property name="manf#" value="04025C104KAT4A"/>
-      <property name="mouser#" value="581-04025C104KAT4A"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>fb5a56f7-647d-4b64-9880-5dd36bbcdab4</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C106">
+    <comp ref="C406">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
@@ -404,50 +452,29 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C107">
-      <value>47u</value>
-      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
-      <datasheet>https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</datasheet>
-      <description>47u 6.3V 20% X5R</description>
+    <comp ref="C407">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</footprint>
+      <datasheet>https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</datasheet>
+      <description>Unpolarized capacitor</description>
       <fields>
         <field name="manf">KYOCERA AVX</field>
-        <field name="manf#">KGM21AR50J476MU</field>
-        <field name="mouser#">581-KGM21AR51A476MU</field>
-        <field name="Config"/>
-        <field name="Part-DB URL">https://inventory.lan/de/part/332/info</field>
-        <field name="Category">Kondensator/MLCC</field>
-        <field name="Manufacturer">KYOCERA AVX</field>
-        <field name="MPN">KGM21AR50J476MU</field>
-        <field name="Manufacturing Status">Active</field>
-        <field name="Part-DB Footprint">0805</field>
-        <field name="Part-DB ID">332</field>
-        <field name="Mouser SPN">581-KGM21AR50J476MU</field>
-        <field name="Mouser SPN 2">581-KGM21AR51A476MU</field>
-        <field name="Stock">0</field>
-        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
-        <field name="Datasheet">https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</field>
-        <field name="Description">47u 6.3V 20% X5R</field>
+        <field name="manf#">04025C104KAT4A</field>
+        <field name="mouser#">581-04025C104KAT4A</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder</field>
+        <field name="Datasheet">https://www.mouser.de/datasheet/2/40/KGM_X7R-3223212.pdf</field>
+        <field name="Description">Unpolarized capacitor</field>
       </fields>
-      <libsource lib="partdb" part="KGM21AR50J476MU" description="47u 6.3V 20% X5R"/>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="manf" value="KYOCERA AVX"/>
-      <property name="manf#" value="KGM21AR50J476MU"/>
-      <property name="mouser#" value="581-KGM21AR51A476MU"/>
-      <property name="Config" value=""/>
-      <property name="Part-DB URL" value="https://inventory.lan/de/part/332/info"/>
-      <property name="Category" value="Kondensator/MLCC"/>
-      <property name="Manufacturer" value="KYOCERA AVX"/>
-      <property name="MPN" value="KGM21AR50J476MU"/>
-      <property name="Manufacturing Status" value="Active"/>
-      <property name="Part-DB Footprint" value="0805"/>
-      <property name="Part-DB ID" value="332"/>
-      <property name="Mouser SPN" value="581-KGM21AR50J476MU"/>
-      <property name="Mouser SPN 2" value="581-KGM21AR51A476MU"/>
-      <property name="Stock" value="0"/>
+      <property name="manf#" value="04025C104KAT4A"/>
+      <property name="mouser#" value="581-04025C104KAT4A"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_fp_filters" value="Capacitor_SMD:C_0805_2012Metric"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>8d4627d6-3c2e-4265-97f9-a77e5086bc11</tstamps>
+      <tstamps>fb5a56f7-647d-4b64-9880-5dd36bbcdab4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -457,75 +484,30 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C108">
-      <value>47u</value>
-      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
-      <datasheet>https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</datasheet>
-      <description>47u 6.3V 20% X5R</description>
-      <fields>
-        <field name="manf">KYOCERA AVX</field>
-        <field name="manf#">KGM21AR50J476MU</field>
-        <field name="mouser#">581-KGM21AR51A476MU</field>
-        <field name="Config"/>
-        <field name="Part-DB URL">https://inventory.lan/de/part/332/info</field>
-        <field name="Category">Kondensator/MLCC</field>
-        <field name="Manufacturer">KYOCERA AVX</field>
-        <field name="MPN">KGM21AR50J476MU</field>
-        <field name="Manufacturing Status">Active</field>
-        <field name="Part-DB Footprint">0805</field>
-        <field name="Part-DB ID">332</field>
-        <field name="Mouser SPN">581-KGM21AR50J476MU</field>
-        <field name="Mouser SPN 2">581-KGM21AR51A476MU</field>
-        <field name="Stock">0</field>
-        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
-        <field name="Datasheet">https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf</field>
-        <field name="Description">47u 6.3V 20% X5R</field>
-      </fields>
-      <libsource lib="partdb" part="KGM21AR50J476MU" description="47u 6.3V 20% X5R"/>
-      <property name="manf" value="KYOCERA AVX"/>
-      <property name="manf#" value="KGM21AR50J476MU"/>
-      <property name="mouser#" value="581-KGM21AR51A476MU"/>
-      <property name="Config" value=""/>
-      <property name="Part-DB URL" value="https://inventory.lan/de/part/332/info"/>
-      <property name="Category" value="Kondensator/MLCC"/>
-      <property name="Manufacturer" value="KYOCERA AVX"/>
-      <property name="MPN" value="KGM21AR50J476MU"/>
-      <property name="Manufacturing Status" value="Active"/>
-      <property name="Part-DB Footprint" value="0805"/>
-      <property name="Part-DB ID" value="332"/>
-      <property name="Mouser SPN" value="581-KGM21AR50J476MU"/>
-      <property name="Mouser SPN 2" value="581-KGM21AR51A476MU"/>
-      <property name="Stock" value="0"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_fp_filters" value="Capacitor_SMD:C_0805_2012Metric"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>8a3ff926-77df-41de-9c17-55c1bd0cb25d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D101">
-      <value>IDENTIFY</value>
+    <comp ref="D401">
+      <value>Identify</value>
       <footprint>LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder</footprint>
       <description>Light emitting diode</description>
       <fields>
         <field name="manf">Broadcom / Avago</field>
-        <field name="manf#">HSMQ-C170-T0000</field>
-        <field name="mouser#">630-HSMQ-C170-T0000</field>
+        <field name="manf#">HSMC-C170</field>
+        <field name="mouser#">630-HSMC-C170</field>
+        <field name="assembly"/>
+        <field name="alt_manf"/>
+        <field name="alt_manf#"/>
+        <field name="Config"/>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description">Light emitting diode</field>
       </fields>
       <libsource lib="Device" part="LED" description="Light emitting diode"/>
       <property name="manf" value="Broadcom / Avago"/>
-      <property name="manf#" value="HSMQ-C170-T0000"/>
-      <property name="mouser#" value="630-HSMQ-C170-T0000"/>
+      <property name="manf#" value="HSMC-C170"/>
+      <property name="mouser#" value="630-HSMC-C170"/>
+      <property name="assembly" value=""/>
+      <property name="alt_manf" value=""/>
+      <property name="alt_manf#" value=""/>
+      <property name="Config" value=""/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -541,7 +523,83 @@
         </unit>
       </units>
     </comp>
-    <comp ref="IC102">
+    <comp ref="H401">
+      <value>MountingHole_2.1mm</value>
+      <footprint>MountingHole:MountingHole_2.1mm</footprint>
+      <description>Mounting Hole without connection</description>
+      <fields>
+        <field name="assembly"/>
+        <field name="alt_manf"/>
+        <field name="alt_manf#"/>
+        <field name="manf"/>
+        <field name="manf#"/>
+        <field name="mouser#"/>
+        <field name="Config"/>
+        <field name="Footprint">MountingHole:MountingHole_2.1mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="assembly" value=""/>
+      <property name="alt_manf" value=""/>
+      <property name="alt_manf#" value=""/>
+      <property name="manf" value=""/>
+      <property name="manf#" value=""/>
+      <property name="mouser#" value=""/>
+      <property name="Config" value=""/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>3de0cb27-8741-434b-9849-ae03897eb036</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H402">
+      <value>MountingHole_2.1mm</value>
+      <footprint>MountingHole:MountingHole_2.1mm</footprint>
+      <description>Mounting Hole without connection</description>
+      <fields>
+        <field name="assembly"/>
+        <field name="alt_manf"/>
+        <field name="alt_manf#"/>
+        <field name="manf"/>
+        <field name="manf#"/>
+        <field name="mouser#"/>
+        <field name="Config"/>
+        <field name="Footprint">MountingHole:MountingHole_2.1mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="assembly" value=""/>
+      <property name="alt_manf" value=""/>
+      <property name="alt_manf#" value=""/>
+      <property name="manf" value=""/>
+      <property name="manf#" value=""/>
+      <property name="mouser#" value=""/>
+      <property name="Config" value=""/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>859abc99-e286-4176-8570-f4d6a2c1cdb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="IC401">
       <value>APDS-9306-065</value>
       <footprint>Broadcom:Broadcom_DFN-6_2x2mm_P0.65mm</footprint>
       <datasheet>https://docs.broadcom.com/docs/AV02-4755EN</datasheet>
@@ -576,7 +634,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="IC103">
+    <comp ref="IC402">
       <value>BME688</value>
       <footprint>Package_LGA_Kampi:Bosch_LGA-8_3x3mm_P0.8mm_ClockwisePinNumbering</footprint>
       <datasheet>https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf</datasheet>
@@ -614,108 +672,101 @@
         </unit>
       </units>
     </comp>
-    <comp ref="M101">
-      <value>BL54L15</value>
-      <footprint>Ezurio:BL54L15</footprint>
-      <datasheet>https://www.ezurio.com/documentation/datasheet-bl54l15-series</datasheet>
-      <description>nRFL15 module</description>
+    <comp ref="M401">
+      <value>BM15C</value>
+      <footprint>Fanstel:BM15C</footprint>
+      <datasheet>https://www.mouser.com/datasheet/2/915/BM15C_2bProduct_2bSpecifications-3555318.pdf</datasheet>
+      <description>Bluetooth-Module – 802.15.1 nRF54L15 BLE 6.0 module with a chip antenna</description>
       <fields>
-        <field name="manf">Ezurio</field>
-        <field name="manf#">453-00001C</field>
-        <field name="mouser#">239-453-00001C</field>
-        <field name="Footprint">Ezurio:BL54L15</field>
-        <field name="Datasheet">https://www.ezurio.com/documentation/datasheet-bl54l15-series</field>
-        <field name="Description">nRFL15 module</field>
+        <field name="manf">Fanstel</field>
+        <field name="manf#">BM15C</field>
+        <field name="mouser#">308-BM15C</field>
+        <field name="Part-DB URL">https://inventory.lan/de/part/52/info</field>
+        <field name="Category">Modul/Fanstel</field>
+        <field name="Manufacturer">Fanstel</field>
+        <field name="MPN">BM15C</field>
+        <field name="Manufacturing Status">Active</field>
+        <field name="Part-DB Footprint">BM15C</field>
+        <field name="Part-DB ID">52</field>
+        <field name="Mouser SPN">308-BM15C</field>
+        <field name="Stock">2</field>
+        <field name="Storage Location">Sortierregal</field>
+        <field name="Footprint">Fanstel:BM15C</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/2/915/BM15C_2bProduct_2bSpecifications-3555318.pdf</field>
+        <field name="Description">Bluetooth-Module – 802.15.1 nRF54L15 BLE 6.0 module with a chip antenna</field>
       </fields>
-      <libsource lib="Ezurio" part="BL54L15" description="nRFL15 module"/>
-      <property name="manf" value="Ezurio"/>
-      <property name="manf#" value="453-00001C"/>
-      <property name="mouser#" value="239-453-00001C"/>
+      <libsource lib="partdb" part="BM15C" description="Bluetooth-Module – 802.15.1 nRF54L15 BLE 6.0 module with a chip antenna"/>
+      <property name="manf" value="Fanstel"/>
+      <property name="manf#" value="BM15C"/>
+      <property name="mouser#" value="308-BM15C"/>
+      <property name="Part-DB URL" value="https://inventory.lan/de/part/52/info"/>
+      <property name="Category" value="Modul/Fanstel"/>
+      <property name="Manufacturer" value="Fanstel"/>
+      <property name="MPN" value="BM15C"/>
+      <property name="Manufacturing Status" value="Active"/>
+      <property name="Part-DB Footprint" value="BM15C"/>
+      <property name="Part-DB ID" value="52"/>
+      <property name="Mouser SPN" value="308-BM15C"/>
+      <property name="Stock" value="2"/>
+      <property name="Storage Location" value="Sortierregal"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="nRFL15"/>
+      <property name="ki_fp_filters" value="Fanstel:BM15C"/>
       <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>70e605a1-accd-484b-a374-688c2195912c</tstamps>
+      <tstamps>cf86fb03-640c-459f-a7d6-f9500138bd20</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="7"/>
-            <pin num="6"/>
-            <pin num="5"/>
-            <pin num="14"/>
-            <pin num="15"/>
-            <pin num="17"/>
-            <pin num="18"/>
-            <pin num="19"/>
-            <pin num="36"/>
-            <pin num="31"/>
-            <pin num="26"/>
-            <pin num="1"/>
-            <pin num="27"/>
-            <pin num="16"/>
-            <pin num="39"/>
-            <pin num="25"/>
-            <pin num="24"/>
-            <pin num="23"/>
-            <pin num="22"/>
-            <pin num="21"/>
-            <pin num="20"/>
-            <pin num="30"/>
-            <pin num="29"/>
-            <pin num="28"/>
-            <pin num="35"/>
-            <pin num="34"/>
-            <pin num="33"/>
-            <pin num="32"/>
-            <pin num="9"/>
-            <pin num="10"/>
-            <pin num="8"/>
-            <pin num="13"/>
-            <pin num="11"/>
-            <pin num="12"/>
-            <pin num="38"/>
-            <pin num="4"/>
-            <pin num="3"/>
-            <pin num="2"/>
-            <pin num="37"/>
+            <pin num="G2"/>
+            <pin num="K3"/>
+            <pin num="J3"/>
+            <pin num="E8"/>
+            <pin num="D9"/>
+            <pin num="J4"/>
+            <pin num="K4"/>
+            <pin num="K2"/>
+            <pin num="J2"/>
+            <pin num="H2"/>
+            <pin num="B8"/>
+            <pin num="C8"/>
+            <pin num="D1"/>
+            <pin num="H8"/>
+            <pin num="F1"/>
+            <pin num="E1"/>
+            <pin num="B9"/>
+            <pin num="B7"/>
+            <pin num="B1"/>
+            <pin num="A9"/>
+            <pin num="A1"/>
+            <pin num="D8"/>
+            <pin num="C9"/>
+            <pin num="E9"/>
+            <pin num="F8"/>
+            <pin num="F9"/>
+            <pin num="G9"/>
+            <pin num="G8"/>
+            <pin num="A3"/>
+            <pin num="B2"/>
+            <pin num="B3"/>
+            <pin num="B4"/>
+            <pin num="B5"/>
+            <pin num="B6"/>
+            <pin num="H9"/>
+            <pin num="J9"/>
+            <pin num="J8"/>
+            <pin num="J7"/>
+            <pin num="K9"/>
+            <pin num="K8"/>
+            <pin num="K7"/>
+            <pin num="J6"/>
+            <pin num="K6"/>
+            <pin num="J5"/>
+            <pin num="K5"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="Q101">
-      <value>BSS84</value>
-      <footprint>Package_TO_SOT_SMD:SOT-23-3</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/308/1/BSS84_D-2310226.pdf</datasheet>
-      <description>-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</description>
-      <fields>
-        <field name="manf">onsemi / Fairchild</field>
-        <field name="manf#">BSS84</field>
-        <field name="mouser#">512-BSS84</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-3</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/308/1/BSS84_D-2310226.pdf</field>
-        <field name="Description">-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</field>
-      </fields>
-      <libsource lib="Transistor_FET" part="BSS84" description="-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23"/>
-      <property name="manf" value="onsemi / Fairchild"/>
-      <property name="manf#" value="BSS84"/>
-      <property name="mouser#" value="512-BSS84"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="P-Channel MOSFET"/>
-      <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>42d0b01b-8176-4263-be8f-c28b2c774a8c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="3"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R101">
+    <comp ref="R401">
       <value>100k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
@@ -747,103 +798,7 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R102">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/54/cr_a_as-1858644.pdf</datasheet>
-      <description>Resistor</description>
-      <fields>
-        <field name="manf">Bourns</field>
-        <field name="manf#">CR0805AJ/-000EAS</field>
-        <field name="mouser#">652-CR0805AJ/-000EAS</field>
-        <field name="Footprint">Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/54/cr_a_as-1858644.pdf</field>
-        <field name="Description">Resistor</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="Bourns"/>
-      <property name="manf#" value="CR0805AJ/-000EAS"/>
-      <property name="mouser#" value="652-CR0805AJ/-000EAS"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>eb2abf88-1f4b-4e76-a932-51cf723a4228</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R103">
-      <value>220R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/54/cr-1858361.pdf</datasheet>
-      <description>Resistor</description>
-      <fields>
-        <field name="manf">Bourns</field>
-        <field name="manf#">CR0402-JW-221GLF</field>
-        <field name="mouser#">652-CR0402-JW-221GLF</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/54/cr-1858361.pdf</field>
-        <field name="Description">Resistor</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="Bourns"/>
-      <property name="manf#" value="CR0402-JW-221GLF"/>
-      <property name="mouser#" value="652-CR0402-JW-221GLF"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>8d10dc5f-c0c0-4b71-ba85-2b964d217e9b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R104">
-      <value>1k8</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
-      <description>Resistor</description>
-      <fields>
-        <field name="manf">YAGEO</field>
-        <field name="manf#">RC0402FR-071K8L</field>
-        <field name="mouser#">603-RC0402FR-071K8L</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</field>
-        <field name="Description">Resistor</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="YAGEO"/>
-      <property name="manf#" value="RC0402FR-071K8L"/>
-      <property name="mouser#" value="603-RC0402FR-071K8L"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>6a7732e2-9d09-46c7-bad7-bba3a645dd0f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R105">
+    <comp ref="R402">
       <value>1k8</value>
       <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
@@ -875,7 +830,71 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R106">
+    <comp ref="R403">
+      <value>1k8</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
+      <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
+      <description>Resistor</description>
+      <fields>
+        <field name="manf">YAGEO</field>
+        <field name="manf#">RC0402FR-071K8L</field>
+        <field name="mouser#">603-RC0402FR-071K8L</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
+        <field name="Datasheet">https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="manf" value="YAGEO"/>
+      <property name="manf#" value="RC0402FR-071K8L"/>
+      <property name="mouser#" value="603-RC0402FR-071K8L"/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>6a7732e2-9d09-46c7-bad7-bba3a645dd0f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R404">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</footprint>
+      <datasheet>https://www.mouser.de/datasheet/2/54/cr_a_as-1858644.pdf</datasheet>
+      <description>Resistor</description>
+      <fields>
+        <field name="manf">Bourns</field>
+        <field name="manf#">CR0805AJ/-000EAS</field>
+        <field name="mouser#">652-CR0805AJ/-000EAS</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</field>
+        <field name="Datasheet">https://www.mouser.de/datasheet/2/54/cr_a_as-1858644.pdf</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="manf" value="Bourns"/>
+      <property name="manf#" value="CR0805AJ/-000EAS"/>
+      <property name="mouser#" value="652-CR0805AJ/-000EAS"/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>eb2abf88-1f4b-4e76-a932-51cf723a4228</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R405">
       <value>1k8</value>
       <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
@@ -909,31 +928,29 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R107">
-      <value>100k</value>
+    <comp ref="R406">
+      <value>470R</value>
       <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
       <datasheet>https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</datasheet>
       <description>Resistor</description>
       <fields>
         <field name="manf">YAGEO</field>
-        <field name="manf#">RC0402FR-07100KL</field>
-        <field name="mouser#">603-RC0402FR-07100KL</field>
+        <field name="manf#">RC0402FR-07470RL</field>
+        <field name="mouser#">603-RC0402FR-07470RL</field>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
         <field name="Datasheet">https://www.mouser.de/datasheet/2/447/YAGEO_PYu_RC_Group_51_RoHS_L_12-3313492.pdf</field>
         <field name="Description">Resistor</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="manf" value="YAGEO"/>
-      <property name="manf#" value="RC0402FR-07100KL"/>
-      <property name="mouser#" value="603-RC0402FR-07100KL"/>
+      <property name="manf#" value="RC0402FR-07470RL"/>
+      <property name="mouser#" value="603-RC0402FR-07470RL"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="dnp"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>26e26747-0926-4a88-be3e-3cccf912fe95</tstamps>
+      <tstamps>8d10dc5f-c0c0-4b71-ba85-2b964d217e9b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -943,72 +960,8 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R108">
-      <value>8k2</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf</datasheet>
-      <description>Resistor 62.5 mW 0.1%</description>
-      <fields>
-        <field name="manf">Yageo</field>
-        <field name="manf#">RT0402BRD078K2L</field>
-        <field name="mouser#">603-RT0402BRD078K2L</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf</field>
-        <field name="Description">Resistor 62.5 mW 0.1%</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="Yageo"/>
-      <property name="manf#" value="RT0402BRD078K2L"/>
-      <property name="mouser#" value="603-RT0402BRD078K2L"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>4adf7266-b730-41f7-87eb-6d4889836a1a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R109">
-      <value>2k2</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</footprint>
-      <datasheet>https://www.mouser.de/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf</datasheet>
-      <description>Resistor 62.5 mW 0.1</description>
-      <fields>
-        <field name="manf">YAGEO</field>
-        <field name="manf#">RT0402BRD072K2L</field>
-        <field name="mouser#">603-RT0402BRD072K2L</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder</field>
-        <field name="Datasheet">https://www.mouser.de/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf</field>
-        <field name="Description">Resistor 62.5 mW 0.1</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="YAGEO"/>
-      <property name="manf#" value="RT0402BRD072K2L"/>
-      <property name="mouser#" value="603-RT0402BRD072K2L"/>
-      <property name="Sheetname" value="Main"/>
-      <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
-      <tstamps>a560d111-6c6a-45fc-9cc5-4451c7568eda</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="SW101">
-      <value>JOIN</value>
+    <comp ref="SW401">
+      <value>Join</value>
       <footprint>Wuerth:WS-TASV-6x6</footprint>
       <datasheet>https://www.we-online.com/components/products/datasheet/430182095816.pdf</datasheet>
       <description>Taster 6x6mm 9.5mm 160gf SMD</description>
@@ -1027,6 +980,9 @@
         <field name="Part-DB ID">24</field>
         <field name="Mouser SPN">710-430182095816</field>
         <field name="Stock">0</field>
+        <field name="assembly"/>
+        <field name="alt_manf"/>
+        <field name="alt_manf#"/>
         <field name="Footprint">Wuerth:WS-TASV-6x6</field>
         <field name="Datasheet">https://www.we-online.com/components/products/datasheet/430182095816.pdf</field>
         <field name="Description">Taster 6x6mm 9.5mm 160gf SMD</field>
@@ -1046,6 +1002,9 @@
       <property name="Part-DB ID" value="24"/>
       <property name="Mouser SPN" value="710-430182095816"/>
       <property name="Stock" value="0"/>
+      <property name="assembly" value=""/>
+      <property name="alt_manf" value=""/>
+      <property name="alt_manf#" value=""/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="ki_fp_filters" value="Wuerth:WS-TASV-6x6"/>
@@ -1062,8 +1021,8 @@
         </unit>
       </units>
     </comp>
-    <comp ref="X102">
-      <value>DEBUG</value>
+    <comp ref="X401">
+      <value>Debug</value>
       <footprint>Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical</footprint>
       <datasheet>http://infocenter.arm.com/help/topic/com.arm.doc.ddi0314h/DDI0314H_coresight_components_trm.pdf</datasheet>
       <description>Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface</description>
@@ -1071,6 +1030,10 @@
         <field name="manf">Samtec</field>
         <field name="manf#">SHF-105-01-L-D-TH-TR</field>
         <field name="mouser#">200-SHF-105-01-L-D-TH-TR</field>
+        <field name="assembly"/>
+        <field name="alt_manf"/>
+        <field name="alt_manf#"/>
+        <field name="Config"/>
         <field name="Footprint">Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical</field>
         <field name="Datasheet">http://infocenter.arm.com/help/topic/com.arm.doc.ddi0314h/DDI0314H_coresight_components_trm.pdf</field>
         <field name="Description">Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface</field>
@@ -1079,6 +1042,10 @@
       <property name="manf" value="Samtec"/>
       <property name="manf#" value="SHF-105-01-L-D-TH-TR"/>
       <property name="mouser#" value="200-SHF-105-01-L-D-TH-TR"/>
+      <property name="assembly" value=""/>
+      <property name="alt_manf" value=""/>
+      <property name="alt_manf#" value=""/>
+      <property name="Config" value=""/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -1100,6 +1067,38 @@
             <pin num="2"/>
             <pin num="6"/>
             <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y401">
+      <value>32 kHz</value>
+      <footprint>Crystal:Crystal_SMD_MicroCrystal_CC7V-T1A-2Pin_3.2x1.5mm</footprint>
+      <datasheet>https://www.buerklin.com/en/p/epson/quartze/q13fc1350000212/77D627/</datasheet>
+      <description>Two pin crystal</description>
+      <fields>
+        <field name="manf">Epson</field>
+        <field name="manf#">Q13FC1350000212</field>
+        <field name="mouser#">732-FC135-32.76KAAG0</field>
+        <field name="Footprint">Crystal:Crystal_SMD_MicroCrystal_CC7V-T1A-2Pin_3.2x1.5mm</field>
+        <field name="Datasheet">https://www.buerklin.com/en/p/epson/quartze/q13fc1350000212/77D627/</field>
+        <field name="Description">Two pin crystal</field>
+      </fields>
+      <libsource lib="Device" part="Crystal" description="Two pin crystal"/>
+      <property name="manf" value="Epson"/>
+      <property name="manf#" value="Q13FC1350000212"/>
+      <property name="mouser#" value="732-FC135-32.76KAAG0"/>
+      <property name="Sheetname" value="Main"/>
+      <property name="Sheetfile" value="Main.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>2f73ed1e-acff-473a-b9b1-b9338bd4e5d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
@@ -1190,6 +1189,23 @@
         <pin num="2" name="" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Device" part="Crystal">
+      <description>Two pin crystal</description>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Two pin crystal</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Device" part="LED">
       <description>Light emitting diode</description>
       <footprints>
@@ -1227,57 +1243,18 @@
         <pin num="2" name="" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Ezurio" part="BL54L15">
-      <description>nRFL15 module</description>
-      <docs>https://www.ezurio.com/documentation/datasheet-bl54l15-series</docs>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
       <fields>
-        <field name="Reference">M</field>
-        <field name="Value">BL54L15</field>
-        <field name="Footprint">Ezurio:BL54L15</field>
-        <field name="Datasheet">https://www.ezurio.com/documentation/datasheet-bl54l15-series</field>
-        <field name="Description">nRFL15 module</field>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
       </fields>
-      <pins>
-        <pin num="1" name="GND" type="passive"/>
-        <pin num="2" name="P2.09" type="bidirectional"/>
-        <pin num="3" name="P2.08" type="bidirectional"/>
-        <pin num="4" name="P2.07" type="bidirectional"/>
-        <pin num="5" name="SWDIO" type="bidirectional"/>
-        <pin num="6" name="SWDCLK" type="input"/>
-        <pin num="7" name="~{RESET}" type="input"/>
-        <pin num="8" name="P2.02" type="bidirectional"/>
-        <pin num="9" name="P2.00" type="bidirectional"/>
-        <pin num="10" name="P2.01" type="bidirectional"/>
-        <pin num="11" name="P2.04" type="bidirectional"/>
-        <pin num="12" name="P2.05" type="bidirectional"/>
-        <pin num="13" name="P2.03" type="bidirectional"/>
-        <pin num="14" name="P1.03/NFC2" type="bidirectional"/>
-        <pin num="15" name="P1.02/NFC1" type="bidirectional"/>
-        <pin num="16" name="GND" type="passive"/>
-        <pin num="17" name="P0.00" type="bidirectional"/>
-        <pin num="18" name="P0.01" type="bidirectional"/>
-        <pin num="19" name="P0.02" type="bidirectional"/>
-        <pin num="20" name="P1.07/AIN3" type="bidirectional"/>
-        <pin num="21" name="O1.06/AIN2" type="bidirectional"/>
-        <pin num="22" name="P1.05/AIN1" type="bidirectional"/>
-        <pin num="23" name="P1.04/AIN0" type="bidirectional"/>
-        <pin num="24" name="P1.01/32K" type="bidirectional"/>
-        <pin num="25" name="P1.00/32K" type="bidirectional"/>
-        <pin num="26" name="VDD" type="passive"/>
-        <pin num="27" name="GND" type="passive"/>
-        <pin num="28" name="P1.10" type="bidirectional"/>
-        <pin num="29" name="P1.09" type="bidirectional"/>
-        <pin num="30" name="P1.08" type="bidirectional"/>
-        <pin num="31" name="P0.04" type="bidirectional"/>
-        <pin num="32" name="P1.14/AIN7" type="bidirectional"/>
-        <pin num="33" name="P1.13/AIN6" type="bidirectional"/>
-        <pin num="34" name="P1.12/AIN5" type="bidirectional"/>
-        <pin num="35" name="P1.11/AIN4" type="bidirectional"/>
-        <pin num="36" name="P0.03" type="bidirectional"/>
-        <pin num="37" name="P2.10" type="bidirectional"/>
-        <pin num="38" name="P2.06" type="bidirectional"/>
-        <pin num="39" name="GND" type="passive"/>
-      </pins>
     </libpart>
     <libpart lib="Sensor_Optical" part="APDS-9306-065">
       <description>Ambient Light Sensor, I2C interface, 1.7-3.6V, DFN-6</description>
@@ -1299,25 +1276,6 @@
         <pin num="4" name="INT" type="open_collector"/>
         <pin num="5" name="NC" type="no_connect"/>
         <pin num="6" name="GND" type="power_in"/>
-      </pins>
-    </libpart>
-    <libpart lib="Transistor_FET" part="BSS84">
-      <description>-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</description>
-      <docs>http://assets.nexperia.com/documents/data-sheet/BSS84.pdf</docs>
-      <footprints>
-        <fp>SOT?23*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">BSS84</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
-        <field name="Datasheet">http://assets.nexperia.com/documents/data-sheet/BSS84.pdf</field>
-        <field name="Description">-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</field>
-      </fields>
-      <pins>
-        <pin num="1" name="G" type="input"/>
-        <pin num="2" name="S" type="passive"/>
-        <pin num="3" name="D" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="partdb" part="430182095816">
@@ -1351,6 +1309,80 @@
         <pin num="2" name="2" type="passive"/>
         <pin num="3" name="3" type="passive"/>
         <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="partdb" part="BM15C">
+      <description>Bluetooth-Module – 802.15.1 nRF54L15 BLE 6.0 module with a chip antenna</description>
+      <docs>https://www.mouser.com/datasheet/2/915/BM15C_2bProduct_2bSpecifications-3555318.pdf</docs>
+      <footprints>
+        <fp>Fanstel:BM15C</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BM15C</field>
+        <field name="Footprint">Fanstel:BM15C</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/2/915/BM15C_2bProduct_2bSpecifications-3555318.pdf</field>
+        <field name="Description">Bluetooth-Module – 802.15.1 nRF54L15 BLE 6.0 module with a chip antenna</field>
+        <field name="Part-DB URL">https://inventory.lan/de/part/52/info</field>
+        <field name="Category">Modul/Fanstel</field>
+        <field name="Manufacturer">Fanstel</field>
+        <field name="MPN">BM15C</field>
+        <field name="Manufacturing Status">Active</field>
+        <field name="Part-DB Footprint">BM15C</field>
+        <field name="Part-DB ID">52</field>
+        <field name="manf">Fanstel</field>
+        <field name="manf#">BM15C</field>
+        <field name="Mouser SPN">308-BM15C</field>
+        <field name="mouser#">308-BM15C</field>
+        <field name="Stock">2</field>
+        <field name="Storage Location">Sortierregal</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A3" name="P1.09" type="bidirectional"/>
+        <pin num="A9" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B2" name="P1.10" type="bidirectional"/>
+        <pin num="B3" name="P1.11/AIN4" type="bidirectional"/>
+        <pin num="B4" name="P1.12/AIN5" type="bidirectional"/>
+        <pin num="B5" name="P1.13/AIN6" type="bidirectional"/>
+        <pin num="B6" name="P1.14/AIN7" type="bidirectional"/>
+        <pin num="B7" name="GND" type="passive"/>
+        <pin num="B8" name="VDD" type="power_in"/>
+        <pin num="B9" name="GND" type="passive"/>
+        <pin num="C8" name="VDD" type="power_in"/>
+        <pin num="C9" name="P1.01/32K" type="bidirectional"/>
+        <pin num="D1" name="GND" type="passive"/>
+        <pin num="D8" name="P1.00/32K" type="bidirectional"/>
+        <pin num="D9" name="P1.02/NFC1" type="bidirectional"/>
+        <pin num="E1" name="GND" type="passive"/>
+        <pin num="E8" name="P1.03/NFC2" type="bidirectional"/>
+        <pin num="E9" name="P1.04/AIN0" type="bidirectional"/>
+        <pin num="F1" name="GND" type="passive"/>
+        <pin num="F8" name="P1.05/AIN1" type="bidirectional"/>
+        <pin num="F9" name="P1.06/AIN2" type="bidirectional"/>
+        <pin num="G2" name="~{RESET}" type="bidirectional"/>
+        <pin num="G8" name="P1.08" type="bidirectional"/>
+        <pin num="G9" name="P1.07/AIN3" type="bidirectional"/>
+        <pin num="H2" name="P0.04" type="bidirectional"/>
+        <pin num="H8" name="GND" type="passive"/>
+        <pin num="H9" name="P2.00" type="bidirectional"/>
+        <pin num="J2" name="P0.03" type="bidirectional"/>
+        <pin num="J3" name="SWDIO" type="bidirectional"/>
+        <pin num="J4" name="P0.00" type="bidirectional"/>
+        <pin num="J5" name="P2.09" type="bidirectional"/>
+        <pin num="J6" name="P2.07" type="bidirectional"/>
+        <pin num="J7" name="P2.03" type="bidirectional"/>
+        <pin num="J8" name="P2.02" type="bidirectional"/>
+        <pin num="J9" name="P2.01" type="bidirectional"/>
+        <pin num="K2" name="P0.02" type="bidirectional"/>
+        <pin num="K3" name="SWDCLK" type="bidirectional"/>
+        <pin num="K4" name="P0.01" type="bidirectional"/>
+        <pin num="K5" name="P2.10" type="bidirectional"/>
+        <pin num="K6" name="P2.08" type="bidirectional"/>
+        <pin num="K7" name="P2.06" type="bidirectional"/>
+        <pin num="K8" name="P2.05" type="bidirectional"/>
+        <pin num="K9" name="P2.04" type="bidirectional"/>
       </pins>
     </libpart>
     <libpart lib="partdb" part="KGM21AR50J476MU">
@@ -1392,209 +1424,204 @@
     <library logical="Device">
       <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
     </library>
+    <library logical="Mechanical">
+      <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
+    </library>
     <library logical="Sensor_Optical">
       <uri>${KICAD10_SYMBOL_DIR}/Sensor_Optical.kicad_sym</uri>
-    </library>
-    <library logical="Transistor_FET">
-      <uri>${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
     <net code="1" name="+BATT" class="Default">
-      <node ref="C102" pin="1" pintype="passive"/>
-      <node ref="C104" pin="1" pintype="passive"/>
-      <node ref="C105" pin="1" pintype="passive"/>
-      <node ref="C106" pin="1" pintype="passive"/>
-      <node ref="C107" pin="1" pintype="passive"/>
-      <node ref="C108" pin="1" pintype="passive"/>
-      <node ref="IC102" pin="3" pinfunction="VDD_3" pintype="power_in"/>
-      <node ref="IC103" pin="2" pinfunction="CSB_2" pintype="input"/>
-      <node ref="IC103" pin="6" pinfunction="VDDIO_6" pintype="power_in"/>
-      <node ref="IC103" pin="8" pinfunction="VDD_8" pintype="power_in"/>
-      <node ref="M101" pin="26" pinfunction="VDD_26" pintype="passive"/>
-      <node ref="Q101" pin="2" pinfunction="S_2" pintype="passive"/>
-      <node ref="R101" pin="1" pintype="passive"/>
-      <node ref="R102" pin="2" pintype="passive"/>
-      <node ref="R103" pin="1" pintype="passive"/>
-      <node ref="R104" pin="1" pintype="passive"/>
-      <node ref="R105" pin="1" pintype="passive"/>
-      <node ref="R106" pin="1" pintype="passive"/>
-      <node ref="R107" pin="1" pintype="passive"/>
-      <node ref="X102" pin="1" pinfunction="VTref_1" pintype="power_in"/>
+      <node ref="C402" pin="1" pintype="passive"/>
+      <node ref="C403" pin="1" pintype="passive"/>
+      <node ref="C404" pin="1" pintype="passive"/>
+      <node ref="C405" pin="1" pintype="passive"/>
+      <node ref="C406" pin="1" pintype="passive"/>
+      <node ref="C407" pin="1" pintype="passive"/>
+      <node ref="IC401" pin="3" pinfunction="VDD_3" pintype="power_in"/>
+      <node ref="IC402" pin="2" pinfunction="CSB_2" pintype="input"/>
+      <node ref="IC402" pin="6" pinfunction="VDDIO_6" pintype="power_in"/>
+      <node ref="IC402" pin="8" pinfunction="VDD_8" pintype="power_in"/>
+      <node ref="M401" pin="B8" pinfunction="VDD_B8" pintype="power_in"/>
+      <node ref="M401" pin="C8" pinfunction="VDD_C8" pintype="power_in"/>
+      <node ref="R401" pin="1" pintype="passive"/>
+      <node ref="R402" pin="1" pintype="passive"/>
+      <node ref="R403" pin="1" pintype="passive"/>
+      <node ref="R404" pin="2" pintype="passive"/>
+      <node ref="R405" pin="1" pintype="passive"/>
+      <node ref="R406" pin="1" pintype="passive"/>
+      <node ref="X401" pin="1" pinfunction="VTref_1" pintype="power_in"/>
     </net>
-    <net code="2" name="Enable-Battery" class="Default">
-      <node ref="M101" pin="11" pinfunction="P2.04_11" pintype="bidirectional"/>
-      <node ref="Q101" pin="1" pinfunction="G_1" pintype="input"/>
-      <node ref="R107" pin="2" pintype="passive"/>
+    <net code="2" name="GND" class="Default">
+      <node ref="BT401" pin="2" pinfunction="-_2" pintype="passive"/>
+      <node ref="C401" pin="2" pintype="passive"/>
+      <node ref="C402" pin="2" pintype="passive"/>
+      <node ref="C403" pin="2" pintype="passive"/>
+      <node ref="C404" pin="2" pintype="passive"/>
+      <node ref="C405" pin="2" pintype="passive"/>
+      <node ref="C406" pin="2" pintype="passive"/>
+      <node ref="C407" pin="2" pintype="passive"/>
+      <node ref="IC401" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="IC402" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="IC402" pin="5" pinfunction="SDO_5" pintype="bidirectional"/>
+      <node ref="IC402" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="M401" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="M401" pin="A9" pinfunction="GND_A9" pintype="passive"/>
+      <node ref="M401" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="M401" pin="B7" pinfunction="GND_B7" pintype="passive"/>
+      <node ref="M401" pin="B9" pinfunction="GND_B9" pintype="passive"/>
+      <node ref="M401" pin="D1" pinfunction="GND_D1" pintype="passive"/>
+      <node ref="M401" pin="E1" pinfunction="GND_E1" pintype="passive"/>
+      <node ref="M401" pin="F1" pinfunction="GND_F1" pintype="passive"/>
+      <node ref="M401" pin="H8" pinfunction="GND_H8" pintype="passive"/>
+      <node ref="SW401" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW401" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="X401" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="X401" pin="5" pinfunction="GND_5" pintype="passive"/>
     </net>
-    <net code="3" name="GND" class="Default">
-      <node ref="BT101" pin="2" pinfunction="-_2" pintype="passive"/>
-      <node ref="C101" pin="2" pintype="passive"/>
-      <node ref="C102" pin="2" pintype="passive"/>
-      <node ref="C103" pin="2" pintype="passive"/>
-      <node ref="C104" pin="2" pintype="passive"/>
-      <node ref="C105" pin="2" pintype="passive"/>
-      <node ref="C106" pin="2" pintype="passive"/>
-      <node ref="C107" pin="2" pintype="passive"/>
-      <node ref="C108" pin="2" pintype="passive"/>
-      <node ref="IC102" pin="6" pinfunction="GND_6" pintype="power_in"/>
-      <node ref="IC103" pin="1" pinfunction="GND_1" pintype="power_in"/>
-      <node ref="IC103" pin="5" pinfunction="SDO_5" pintype="bidirectional"/>
-      <node ref="IC103" pin="7" pinfunction="GND_7" pintype="power_in"/>
-      <node ref="M101" pin="1" pinfunction="GND_1" pintype="passive"/>
-      <node ref="M101" pin="16" pinfunction="GND_16" pintype="passive"/>
-      <node ref="M101" pin="27" pinfunction="GND_27" pintype="passive"/>
-      <node ref="M101" pin="39" pinfunction="GND_39" pintype="passive"/>
-      <node ref="R109" pin="2" pintype="passive"/>
-      <node ref="SW101" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW101" pin="3" pinfunction="3_3" pintype="passive"/>
-      <node ref="X102" pin="3" pinfunction="GND_3" pintype="power_in"/>
-      <node ref="X102" pin="5" pinfunction="GND_5" pintype="passive"/>
+    <net code="3" name="INT" class="Default">
+      <node ref="IC401" pin="4" pinfunction="INT_4" pintype="open_collector"/>
+      <node ref="M401" pin="B6" pinfunction="P1.14/AIN7_B6" pintype="bidirectional"/>
+      <node ref="R405" pin="2" pintype="passive"/>
     </net>
-    <net code="4" name="INT" class="Default">
-      <node ref="IC102" pin="4" pinfunction="INT_4" pintype="open_collector"/>
-      <node ref="M101" pin="32" pinfunction="P1.14/AIN7_32" pintype="bidirectional"/>
-      <node ref="R106" pin="2" pintype="passive"/>
+    <net code="4" name="Net-(BT401-+)" class="Default">
+      <node ref="BT401" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="R404" pin="1" pintype="passive"/>
     </net>
-    <net code="5" name="Net-(BT101-+)" class="Default">
-      <node ref="BT101" pin="1" pinfunction="+_1" pintype="passive"/>
-      <node ref="R102" pin="1" pintype="passive"/>
+    <net code="5" name="Net-(D401-A)" class="Default">
+      <node ref="D401" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R406" pin="2" pintype="passive"/>
     </net>
-    <net code="6" name="Net-(D101-A)" class="Default">
-      <node ref="D101" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="R103" pin="2" pintype="passive"/>
+    <net code="6" name="Net-(D401-K)" class="Default">
+      <node ref="D401" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="M401" pin="F9" pinfunction="P1.06/AIN2_F9" pintype="bidirectional"/>
     </net>
-    <net code="7" name="Net-(D101-K)" class="Default">
-      <node ref="D101" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="M101" pin="24" pinfunction="P1.01/32K_24" pintype="bidirectional"/>
+    <net code="7" name="Net-(M401-P1.00/32K)" class="Default">
+      <node ref="M401" pin="D8" pinfunction="P1.00/32K_D8" pintype="bidirectional"/>
+      <node ref="Y401" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="8" name="Net-(M101-P1.00/32K)" class="Default">
-      <node ref="M101" pin="25" pinfunction="P1.00/32K_25" pintype="bidirectional"/>
-      <node ref="SW101" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="SW101" pin="4" pinfunction="4_4" pintype="passive"/>
+    <net code="8" name="Net-(M401-P1.01/32K)" class="Default">
+      <node ref="M401" pin="C9" pinfunction="P1.01/32K_C9" pintype="bidirectional"/>
+      <node ref="Y401" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="9" name="Net-(Q101-D)" class="Default">
-      <node ref="Q101" pin="3" pinfunction="D_3" pintype="passive"/>
-      <node ref="R108" pin="1" pintype="passive"/>
+    <net code="9" name="Net-(M401-P1.04/AIN0)" class="Default">
+      <node ref="M401" pin="E9" pinfunction="P1.04/AIN0_E9" pintype="bidirectional"/>
+      <node ref="SW401" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW401" pin="4" pinfunction="4_4" pintype="passive"/>
     </net>
     <net code="10" name="SCL" class="Default">
-      <node ref="IC102" pin="1" pinfunction="SCL_1" pintype="input"/>
-      <node ref="IC103" pin="4" pinfunction="SCK_4" pintype="input"/>
-      <node ref="M101" pin="36" pinfunction="P0.03_36" pintype="bidirectional"/>
-      <node ref="R105" pin="2" pintype="passive"/>
+      <node ref="IC401" pin="1" pinfunction="SCL_1" pintype="input"/>
+      <node ref="IC402" pin="4" pinfunction="SCK_4" pintype="input"/>
+      <node ref="M401" pin="J2" pinfunction="P0.03_J2" pintype="bidirectional"/>
+      <node ref="R402" pin="2" pintype="passive"/>
     </net>
     <net code="11" name="SDA" class="Default">
-      <node ref="IC102" pin="2" pinfunction="SDA_2" pintype="bidirectional"/>
-      <node ref="IC103" pin="3" pinfunction="SDI_3" pintype="bidirectional"/>
-      <node ref="M101" pin="31" pinfunction="P0.04_31" pintype="bidirectional"/>
-      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="IC401" pin="2" pinfunction="SDA_2" pintype="bidirectional"/>
+      <node ref="IC402" pin="3" pinfunction="SDI_3" pintype="bidirectional"/>
+      <node ref="M401" pin="H2" pinfunction="P0.04_H2" pintype="bidirectional"/>
+      <node ref="R403" pin="2" pintype="passive"/>
     </net>
     <net code="12" name="SWDCLK" class="Default">
-      <node ref="M101" pin="6" pinfunction="SWDCLK_6" pintype="input"/>
-      <node ref="X102" pin="4" pinfunction="SWCLK/TCK_4" pintype="output"/>
+      <node ref="M401" pin="K3" pinfunction="SWDCLK_K3" pintype="bidirectional"/>
+      <node ref="X401" pin="4" pinfunction="SWCLK/TCK_4" pintype="output"/>
     </net>
     <net code="13" name="SWDIO" class="Default">
-      <node ref="M101" pin="5" pinfunction="SWDIO_5" pintype="bidirectional"/>
-      <node ref="X102" pin="2" pinfunction="SWDIO/TMS_2" pintype="bidirectional"/>
+      <node ref="M401" pin="J3" pinfunction="SWDIO_J3" pintype="bidirectional"/>
+      <node ref="X401" pin="2" pinfunction="SWDIO/TMS_2" pintype="bidirectional"/>
     </net>
-    <net code="14" name="V_{BAT}" class="Default">
-      <node ref="C103" pin="1" pintype="passive"/>
-      <node ref="M101" pin="23" pinfunction="P1.04/AIN0_23" pintype="bidirectional"/>
-      <node ref="R108" pin="2" pintype="passive"/>
-      <node ref="R109" pin="1" pintype="passive"/>
+    <net code="14" name="unconnected-(IC401-NC-Pad5)" class="Default">
+      <node ref="IC401" pin="5" pinfunction="NC_5" pintype="no_connect"/>
     </net>
-    <net code="15" name="unconnected-(IC102-NC-Pad5)" class="Default">
-      <node ref="IC102" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    <net code="15" name="unconnected-(M401-P0.00-PadJ4)" class="Default">
+      <node ref="M401" pin="J4" pinfunction="P0.00_J4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="16" name="unconnected-(M101-O1.06/AIN2-Pad21)" class="Default">
-      <node ref="M101" pin="21" pinfunction="O1.06/AIN2_21" pintype="bidirectional+no_connect"/>
+    <net code="16" name="unconnected-(M401-P0.01-PadK4)" class="Default">
+      <node ref="M401" pin="K4" pinfunction="P0.01_K4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="17" name="unconnected-(M101-P0.00-Pad17)" class="Default">
-      <node ref="M101" pin="17" pinfunction="P0.00_17" pintype="bidirectional+no_connect"/>
+    <net code="17" name="unconnected-(M401-P0.02-PadK2)" class="Default">
+      <node ref="M401" pin="K2" pinfunction="P0.02_K2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="18" name="unconnected-(M101-P0.01-Pad18)" class="Default">
-      <node ref="M101" pin="18" pinfunction="P0.01_18" pintype="bidirectional+no_connect"/>
+    <net code="18" name="unconnected-(M401-P1.02/NFC1-PadD9)" class="Default">
+      <node ref="M401" pin="D9" pinfunction="P1.02/NFC1_D9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="19" name="unconnected-(M101-P0.02-Pad19)" class="Default">
-      <node ref="M101" pin="19" pinfunction="P0.02_19" pintype="bidirectional+no_connect"/>
+    <net code="19" name="unconnected-(M401-P1.03/NFC2-PadE8)" class="Default">
+      <node ref="M401" pin="E8" pinfunction="P1.03/NFC2_E8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="20" name="unconnected-(M101-P1.02/NFC1-Pad15)" class="Default">
-      <node ref="M101" pin="15" pinfunction="P1.02/NFC1_15" pintype="bidirectional+no_connect"/>
+    <net code="20" name="unconnected-(M401-P1.05/AIN1-PadF8)" class="Default">
+      <node ref="M401" pin="F8" pinfunction="P1.05/AIN1_F8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="21" name="unconnected-(M101-P1.03/NFC2-Pad14)" class="Default">
-      <node ref="M101" pin="14" pinfunction="P1.03/NFC2_14" pintype="bidirectional+no_connect"/>
+    <net code="21" name="unconnected-(M401-P1.07/AIN3-PadG9)" class="Default">
+      <node ref="M401" pin="G9" pinfunction="P1.07/AIN3_G9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="22" name="unconnected-(M101-P1.05/AIN1-Pad22)" class="Default">
-      <node ref="M101" pin="22" pinfunction="P1.05/AIN1_22" pintype="bidirectional+no_connect"/>
+    <net code="22" name="unconnected-(M401-P1.08-PadG8)" class="Default">
+      <node ref="M401" pin="G8" pinfunction="P1.08_G8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="23" name="unconnected-(M101-P1.07/AIN3-Pad20)" class="Default">
-      <node ref="M101" pin="20" pinfunction="P1.07/AIN3_20" pintype="bidirectional+no_connect"/>
+    <net code="23" name="unconnected-(M401-P1.09-PadA3)" class="Default">
+      <node ref="M401" pin="A3" pinfunction="P1.09_A3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="24" name="unconnected-(M101-P1.08-Pad30)" class="Default">
-      <node ref="M101" pin="30" pinfunction="P1.08_30" pintype="bidirectional+no_connect"/>
+    <net code="24" name="unconnected-(M401-P1.10-PadB2)" class="Default">
+      <node ref="M401" pin="B2" pinfunction="P1.10_B2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="25" name="unconnected-(M101-P1.09-Pad29)" class="Default">
-      <node ref="M101" pin="29" pinfunction="P1.09_29" pintype="bidirectional+no_connect"/>
+    <net code="25" name="unconnected-(M401-P1.11/AIN4-PadB3)" class="Default">
+      <node ref="M401" pin="B3" pinfunction="P1.11/AIN4_B3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="26" name="unconnected-(M101-P1.10-Pad28)" class="Default">
-      <node ref="M101" pin="28" pinfunction="P1.10_28" pintype="bidirectional+no_connect"/>
+    <net code="26" name="unconnected-(M401-P1.12/AIN5-PadB4)" class="Default">
+      <node ref="M401" pin="B4" pinfunction="P1.12/AIN5_B4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="27" name="unconnected-(M101-P1.11/AIN4-Pad35)" class="Default">
-      <node ref="M101" pin="35" pinfunction="P1.11/AIN4_35" pintype="bidirectional+no_connect"/>
+    <net code="27" name="unconnected-(M401-P1.13/AIN6-PadB5)" class="Default">
+      <node ref="M401" pin="B5" pinfunction="P1.13/AIN6_B5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="28" name="unconnected-(M101-P1.12/AIN5-Pad34)" class="Default">
-      <node ref="M101" pin="34" pinfunction="P1.12/AIN5_34" pintype="bidirectional+no_connect"/>
+    <net code="28" name="unconnected-(M401-P2.00-PadH9)" class="Default">
+      <node ref="M401" pin="H9" pinfunction="P2.00_H9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="29" name="unconnected-(M101-P1.13/AIN6-Pad33)" class="Default">
-      <node ref="M101" pin="33" pinfunction="P1.13/AIN6_33" pintype="bidirectional+no_connect"/>
+    <net code="29" name="unconnected-(M401-P2.01-PadJ9)" class="Default">
+      <node ref="M401" pin="J9" pinfunction="P2.01_J9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="30" name="unconnected-(M101-P2.00-Pad9)" class="Default">
-      <node ref="M101" pin="9" pinfunction="P2.00_9" pintype="bidirectional+no_connect"/>
+    <net code="30" name="unconnected-(M401-P2.02-PadJ8)" class="Default">
+      <node ref="M401" pin="J8" pinfunction="P2.02_J8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="31" name="unconnected-(M101-P2.01-Pad10)" class="Default">
-      <node ref="M101" pin="10" pinfunction="P2.01_10" pintype="bidirectional+no_connect"/>
+    <net code="31" name="unconnected-(M401-P2.03-PadJ7)" class="Default">
+      <node ref="M401" pin="J7" pinfunction="P2.03_J7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="32" name="unconnected-(M101-P2.02-Pad8)" class="Default">
-      <node ref="M101" pin="8" pinfunction="P2.02_8" pintype="bidirectional+no_connect"/>
+    <net code="32" name="unconnected-(M401-P2.04-PadK9)" class="Default">
+      <node ref="M401" pin="K9" pinfunction="P2.04_K9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="33" name="unconnected-(M101-P2.03-Pad13)" class="Default">
-      <node ref="M101" pin="13" pinfunction="P2.03_13" pintype="bidirectional+no_connect"/>
+    <net code="33" name="unconnected-(M401-P2.05-PadK8)" class="Default">
+      <node ref="M401" pin="K8" pinfunction="P2.05_K8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="34" name="unconnected-(M101-P2.05-Pad12)" class="Default">
-      <node ref="M101" pin="12" pinfunction="P2.05_12" pintype="bidirectional+no_connect"/>
+    <net code="34" name="unconnected-(M401-P2.06-PadK7)" class="Default">
+      <node ref="M401" pin="K7" pinfunction="P2.06_K7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="35" name="unconnected-(M101-P2.06-Pad38)" class="Default">
-      <node ref="M101" pin="38" pinfunction="P2.06_38" pintype="bidirectional+no_connect"/>
+    <net code="35" name="unconnected-(M401-P2.07-PadJ6)" class="Default">
+      <node ref="M401" pin="J6" pinfunction="P2.07_J6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="36" name="unconnected-(M101-P2.07-Pad4)" class="Default">
-      <node ref="M101" pin="4" pinfunction="P2.07_4" pintype="bidirectional+no_connect"/>
+    <net code="36" name="unconnected-(M401-P2.08-PadK6)" class="Default">
+      <node ref="M401" pin="K6" pinfunction="P2.08_K6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="37" name="unconnected-(M101-P2.08-Pad3)" class="Default">
-      <node ref="M101" pin="3" pinfunction="P2.08_3" pintype="bidirectional+no_connect"/>
+    <net code="37" name="unconnected-(M401-P2.09-PadJ5)" class="Default">
+      <node ref="M401" pin="J5" pinfunction="P2.09_J5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="38" name="unconnected-(M101-P2.09-Pad2)" class="Default">
-      <node ref="M101" pin="2" pinfunction="P2.09_2" pintype="bidirectional+no_connect"/>
+    <net code="38" name="unconnected-(M401-P2.10-PadK5)" class="Default">
+      <node ref="M401" pin="K5" pinfunction="P2.10_K5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="39" name="unconnected-(M101-P2.10-Pad37)" class="Default">
-      <node ref="M101" pin="37" pinfunction="P2.10_37" pintype="bidirectional+no_connect"/>
+    <net code="39" name="unconnected-(X401-GNDDetect-Pad9)" class="Default">
+      <node ref="X401" pin="9" pinfunction="GNDDetect_9" pintype="passive+no_connect"/>
     </net>
-    <net code="40" name="unconnected-(X102-GNDDetect-Pad9)" class="Default">
-      <node ref="X102" pin="9" pinfunction="GNDDetect_9" pintype="passive+no_connect"/>
+    <net code="40" name="unconnected-(X401-KEY-Pad7)" class="Default">
+      <node ref="X401" pin="7" pinfunction="KEY_7" pintype="no_connect"/>
     </net>
-    <net code="41" name="unconnected-(X102-KEY-Pad7)" class="Default">
-      <node ref="X102" pin="7" pinfunction="KEY_7" pintype="no_connect"/>
+    <net code="41" name="unconnected-(X401-NC/TDI-Pad8)" class="Default">
+      <node ref="X401" pin="8" pinfunction="NC/TDI_8" pintype="output+no_connect"/>
     </net>
-    <net code="42" name="unconnected-(X102-NC/TDI-Pad8)" class="Default">
-      <node ref="X102" pin="8" pinfunction="NC/TDI_8" pintype="output+no_connect"/>
+    <net code="42" name="unconnected-(X401-SWO/TDO-Pad6)" class="Default">
+      <node ref="X401" pin="6" pinfunction="SWO/TDO_6" pintype="input+no_connect"/>
     </net>
-    <net code="43" name="unconnected-(X102-SWO/TDO-Pad6)" class="Default">
-      <node ref="X102" pin="6" pinfunction="SWO/TDO_6" pintype="input+no_connect"/>
-    </net>
-    <net code="44" name="~{RESET}" class="Default">
-      <node ref="C101" pin="1" pintype="passive"/>
-      <node ref="M101" pin="7" pinfunction="~{RESET}_7" pintype="input"/>
-      <node ref="R101" pin="2" pintype="passive"/>
-      <node ref="X102" pin="10" pinfunction="~{RESET}_10" pintype="open_collector"/>
+    <net code="43" name="~{RESET}" class="Default">
+      <node ref="C401" pin="1" pintype="passive"/>
+      <node ref="M401" pin="G2" pinfunction="~{RESET}_G2" pintype="bidirectional"/>
+      <node ref="R401" pin="2" pintype="passive"/>
+      <node ref="X401" pin="10" pinfunction="~{RESET}_10" pintype="open_collector"/>
     </net>
   </nets>
 </export>
