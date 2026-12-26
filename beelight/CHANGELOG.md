@@ -19,6 +19,7 @@
 - Keep the copper away from the screw heads and add the mounting holes H401 and H402 to the schematic
 - Update the block diagram (`docs/BeeLight.drawio` and the Block Diagram sheet)
 - Move the revision text out of the area of the battery holder
+- Assemble the pull-up resistor (R405) of the light sensor interrupt
 
 **Removed:**
 
