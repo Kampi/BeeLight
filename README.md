@@ -183,7 +183,7 @@ nrfjprog --program zigbee_config.hex --verify
 
 ### Housing
 
-The housing is optimized for 3D printing and needs ~12 g of filament (PLA). You can find the Fusion project and the STEP files in the [cad](cad/README.md) directory and the print project for Bambu Studio in the [3d-print](3d-print) directory of this project.
+The housing is optimized for 3D printing and needs ~12 g of filament (PLA). It consists of a bottom part and a lid with clamping ribs, screws are not required. You can find the Fusion project, the STEP files and the notes for printing and assembly in the [cad](cad/README.md) directory and the print project for Bambu Studio in the [3d-print](3d-print) directory of this project.
 
 ### Zigbee
 
@@ -264,7 +264,7 @@ You can test the device by using the NCS Zigbee Shell example and an nRF54DK or 
 ## Directory structure
 
 - `3d-print`: Print project of the housing (Bambu Studio)
-- `cad`: [Fusion project and STEP models](cad/README.md) of the housing, the PCB and the subcomponents
+- `cad`: [Fusion project, STEP models and assembly notes](cad/README.md) of the housing, models of the PCB and the subcomponents
 - `docs`: Project documentation
   - `firmware`: Firmware documentation
   - `images`: All documentation-related images
