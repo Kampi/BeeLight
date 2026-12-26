@@ -2,14 +2,14 @@
 <export version="E">
   <design>
     <source>/__w/BeeLight/BeeLight/beelight/BeeLight.kicad_sch</source>
-    <date>2026-12-26T16:41:27</date>
+    <date>2026-12-26T18:29:35</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">BeeLight</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">cec500e</textvar>
+    <textvar name="GIT_HASH_PCB">1756ae0</textvar>
     <textvar name="GIT_HASH_SCH">b14b712</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/BeeLight</textvar>
     <textvar name="PCB_VARIANT">PRELIMINARY</textvar>
@@ -487,6 +487,7 @@
     <comp ref="D401">
       <value>Identify</value>
       <footprint>LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder</footprint>
+      <datasheet>https://docs.broadcom.com/doc/AV02-0112EN</datasheet>
       <description>Light emitting diode</description>
       <fields>
         <field name="manf">Broadcom / Avago</field>
@@ -497,7 +498,7 @@
         <field name="alt_manf#"/>
         <field name="Config"/>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://docs.broadcom.com/doc/AV02-0112EN</field>
         <field name="Description">Light emitting diode</field>
       </fields>
       <libsource lib="Device" part="LED" description="Light emitting diode"/>
@@ -913,8 +914,6 @@
       <property name="mouser#" value="603-RC0402FR-071K8L"/>
       <property name="Sheetname" value="Main"/>
       <property name="Sheetfile" value="Main.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="dnp"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Project Architecture/Main/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
