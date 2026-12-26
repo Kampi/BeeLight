@@ -12,7 +12,7 @@ outputs:
   dir: '@DIR@'
   options:
     format: XLSX
-    group_fields: ['Value', '@MPN_FIELD@', '@ASSEMBLY_FIELD@']
+    group_fields: ['Value', '@MPN_FIELD@', '@ALT_MPN_FIELD@', '@ASSEMBLY_FIELD@']
     count_smd_tht: true
     distributors:
         - Mouser
@@ -35,6 +35,10 @@ outputs:
       - "References"
       - "manf"
       - "manf#"
+      - field: "@ALT_MAN_FIELD@"
+        name: "Alternative Manufacturer"
+      - field: "@ALT_MPN_FIELD@"
+        name: "Alternative Manufacturer Part Number"
       - "Datasheet"
       - "Footprint"
       - "Description"
@@ -56,4 +60,6 @@ definitions:
   KICOST_CONFIG: ''
   FILT_PRE_TRANSFORM: field_rename
   MPN_FIELD: 'manf#'
+  ALT_MPN_FIELD: 'alt_manf#'
+  ALT_MAN_FIELD: 'alt_manf'
   ASSEMBLY_FIELD: 'assembly'

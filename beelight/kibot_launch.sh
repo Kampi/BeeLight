@@ -157,6 +157,9 @@ case "$variant" in
         ;;
 esac
 
+# Origin of the STEP file: center of the board outline, like "Board center" in KiCad
+step_origin=$(python3 kibot_resources/scripts/get_board_center.py "$(ls *.kicad_pcb | grep -v -e '^kibot_' -e '^Template - ' | head -n 1)" 2>/dev/null || echo grid)
+
 # Determine command based on variant
 if [[ "$costs_flag" == true ]]; then
     kibot_command1="$kibot_base --skip-pre erc,drc,draw_fancy_stackup $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' -E KICOST_CONFIG='kibot_yaml/kicost_config_local.yaml' xlsx_bom"
@@ -168,11 +171,11 @@ else
             ;;
         PRELIMINARY)
             kibot_command1="$kibot_base --skip-pre erc,drc $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' notes"
-            kibot_command2="$kibot_base --skip-pre erc,drc $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' all_group"
+            kibot_command2="$kibot_base --skip-pre erc,drc $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' -E STEP_ORIGIN='$step_origin' all_group"
             ;;
         CHECKED|RELEASED|*)
             kibot_command1="$kibot_base --skip-pre set_text_variables,draw_fancy_stackup,erc,drc $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' notes"
-            kibot_command2="$kibot_base $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' all_group"
+            kibot_command2="$kibot_base $kibot_config -d '$output_dir' -g variant=$variant -E REVISION='$revision' -E STEP_ORIGIN='$step_origin' all_group"
             ;;
     esac
 fi

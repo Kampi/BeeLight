@@ -16,7 +16,12 @@ def parse_changelog(file_path, version, title_only, extra_spaces, separators):
     match = version_pattern.search(changelog)
 
     if not match:
-        print(f"Version {version} not found.")
+        # 'x.y.z' is the free column of the revision history (create-dev-branch skill), it stays
+        # empty until the create-release skill replaces it with the version
+        if version == "x.y.z":
+            print(" ")
+        else:
+            print(f"Version {version} not found.")
         return
 
     date, content = match.groups()

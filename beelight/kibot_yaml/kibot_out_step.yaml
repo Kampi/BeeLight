@@ -12,8 +12,12 @@ outputs:
   dir: '@DIR@'
   options:
     output: '%f%I%v.%x'
+    # grid, drill or 'X,Y' in mm. The pipelines pass the center of the board outline
+    # (kibot_resources/scripts/get_board_center.py), like the option "Board center" in KiCad
+    origin: '@ORIGIN@'
 
 definitions:
   NAME: step
   COMMENT: PCB 3D model in STEP format
   DIR: 3D
+  ORIGIN: grid

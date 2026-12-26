@@ -14,7 +14,7 @@ outputs:
     options:
       output: '%f-%I%v.txt'
       template: @TEMPLATE@
-      exclude_filter: '_mechanical'
+      exclude_filter: 'exclude_mechanical'
       mm_digits: 3
       display_trailing_zeros: True
       # The templates use no images of the schematic or the PCB. Otherwise KiBot

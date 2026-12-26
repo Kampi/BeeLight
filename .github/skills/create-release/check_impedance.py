@@ -194,7 +194,9 @@ def main():
                 problems.append("Net class '%s' has the width %s mm, the tracks on %s use %s mm" % (
                     name, width, layer, ", ".join(widths)))
             old = existing.get(bus)
-            tol = tolerance or (old[2] if old and len(old) > 2 and old[2] else "?")
+            # An existing tolerance is kept, --tolerance only fills missing values
+            old_tol = old[2] if old and len(old) > 2 and old[2] not in ("", "?") else None
+            tol = old_tol or tolerance or "?"
             expected.append([bus, ohms, tol, layer, width, gap, reference_layers(layer)])
 
     columns = [c.strip() for c in header.split(",")]

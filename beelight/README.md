@@ -43,6 +43,7 @@
     ├─ *.kicad_pro           # KiCad project file
     ├─ *.xml                 # Netlist of the schematic (updated by the pipeline)
     ├─ CHANGELOG.md          # Changelog of the hardware
+    ├─ KICAD_SETTINGS.md     # KiCad settings and symbol fields of the project
     ├─ LICENSE               # Project license
     ├─ README.md             # Project README
     └─ kibot_launch.sh       # KiBot automation script

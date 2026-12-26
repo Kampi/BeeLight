@@ -24,6 +24,8 @@
 #       the release.
 #       The result is stored as checklist '<board>-bom_check.md' next to the BoM.
 #       Readable titles are set for the PDF and HTML results (set_output_titles.py).
+#       The STEP file has its origin in the center of the board outline
+#       (get_board_center.py).
 #     - release: Creates a GitHub Release with the generated ZIP artifact.
 #       Only runs on tag pushes.
 #     - deploy: Publishes the generated outputs to GitHub Pages. A failed
@@ -61,7 +63,7 @@ on:
       - '[0-9]*.[0-9]*_Dev'
     # Not evaluated for tag pushes, a version tag always starts the release
     paths:
-      - 'hardware/**'
+      - 'beelight/**'
       - '.github/workflows/hw-pcb.yaml'
 
 env:
@@ -72,7 +74,7 @@ env:
   kibot_config: kibot_yaml/kibot_main.yaml
 
   # Input directory with the KiCad project and the KiBot files
-  kibot_input_dir: hardware
+  kibot_input_dir: beelight
 
   # Output directory for the run results from KiBot
   kibot_output_dir: beelight
@@ -85,7 +87,7 @@ env:
   # PRELIMINARY: Will generate both schematic and PCB documents, but no ERC/DRC
   # CHECKED: Will generate both schematic and PCB documents, with ERC/DRC
   # RELEASED: Similar to CHECKED, automatically selected when pushing a tag to main
-  kibot_variant: CHECKED
+  kibot_variant: PRELIMINARY
 
   # Master branch. Can be changed for testing
   master_branch: master
@@ -101,10 +103,6 @@ permissions:
   contents: write
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   release:
@@ -225,6 +223,11 @@ jobs:
             --prev-tag "${prev_tag}" \
             --repo-url "${repo_url}"
 
+      # No force push: a commit pushed to the main branch in the meantime lets the push
+      # fail instead of being overwritten.
+      # skip_fetch: The action fetches with '--depth=1', which turns the full clone into
+      # a shallow one and leaves KiRI only one commit. The main branch is already
+      # fetched by the checkout and the pull above.
       - name: Commit updated CHANGELOG
         if: ${{ github.ref_type == 'tag' }}
         uses: stefanzweifel/git-auto-commit-action@v7
@@ -232,7 +235,7 @@ jobs:
           branch: ${{ env.master_branch }}
           commit_message: Update CHANGELOG
           file_pattern: ${{ env.kibot_input_dir }}/CHANGELOG.md
-          push_options: '--force'
+          skip_fetch: true
 
       # KiBot only stores the downloaded 3D models in the cache directory if KIBOT_3D_MODELS is set
       - name: Prepare 3D models cache
@@ -260,10 +263,13 @@ jobs:
           restore-keys: |
             kicost_cache-
 
+      # The PCB file is marked as unchanged, otherwise KiRI shows the replacement as
+      # additional revision "Local changes not committed"
       - name: Replace .wrl with .step in PCB file
         shell: bash
         run: |
           sed -i 's/\.wrl/.step/g' ${{ env.kibot_input_dir }}/${{ env.kicad_board }}.kicad_pcb
+          git update-index --assume-unchanged ${{ env.kibot_input_dir }}/${{ env.kicad_board }}.kicad_pcb
 
       - name: Determine VERSION argument and override variant if tag
         shell: bash
@@ -322,17 +328,15 @@ jobs:
         shell: bash
         run: |
           cd ${{ env.kibot_input_dir }}
-          kibot -vvvv -c ${{ env.kibot_config }} -d ${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -b ${{ env.kicad_board }}.kicad_pcb -g variant=${{ env.kibot_variant }} -E PDF_REPORT_ROOT_DIR=${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -E "REVISION=${{ env.kibot_revision }}" ${{ env.additional_args }} 2> ../log/kibot_output.log
+          # Origin of the STEP file: center of the board outline, like "Board center" in KiCad
+          step_origin=$(python3 kibot_resources/scripts/get_board_center.py ${{ env.kicad_board }}.kicad_pcb)
+          echo "STEP origin: ${step_origin}"
+          kibot -vvvv -c ${{ env.kibot_config }} -d ${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -b ${{ env.kicad_board }}.kicad_pcb -g variant=${{ env.kibot_variant }} -E "STEP_ORIGIN=${step_origin}" -E PDF_REPORT_ROOT_DIR=${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -E "REVISION=${{ env.kibot_revision }}" ${{ env.additional_args }} 2> ../log/kibot_output.log
 
       - name: Collect PCB costs
         shell: bash
         run: |
           cd ${{ env.kibot_input_dir }}
-          revision=$(python3 kibot_resources/scripts/get_changelog_version.py -f CHANGELOG.md)
-          if [[ $? -ne 0 ]]; then
-              echo -e "${YELLOW}Warning: Unable to determine version from CHANGELOG.md. Defaulting to empty revision.${NC}"
-              revision=""
-          fi
           # KiCost waits for the Mouser API rate limit itself (30 calls/minute, 1 call/part).
           # The run is only repeated if parts are still missing afterwards. Each run caches
           # its results, the next run only queries the remaining parts. The loop ends as soon
@@ -456,6 +460,11 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "GitHub Actions"
 
+          # Restore the PCB file changed by the .wrl replacement before the pull
+          pcb_file="${{ env.kibot_input_dir }}/${{ env.kicad_board }}.kicad_pcb"
+          git update-index --no-assume-unchanged "${pcb_file}"
+          git checkout -- "${pcb_file}"
+
           git add "${{ env.kibot_input_dir }}"/*.xml || echo "::warning::No netlist XML generated"
           if git diff --cached --quiet; then
             echo "Netlist XML unchanged"
@@ -471,6 +480,12 @@ jobs:
   deploy:
     needs: generate_outputs
     runs-on: ubuntu-latest
+
+    # Only the deployment is serialized. A group on workflow level holds one pending
+    # run and cancels it when another run arrives, which could drop a release run.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
 
     permissions:
       pages: write

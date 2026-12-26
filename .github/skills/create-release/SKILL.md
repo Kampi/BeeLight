@@ -1,6 +1,6 @@
 ---
 name: create-release
-description: Create a hardware release x.y.z of this KiCad project. Runs ERC/DRC, checks and fixes the page numbers of the schematic, checks the impedance table against the net classes of the layout, sets the changelog variables of the release in the KiBot configuration and the schematic, switches the KiBot variant to CHECKED, pushes "Prepare Release x.y.z" to the development branch, waits for the KiBot pipeline, reviews its logs, documents the findings and reports critical problems before the merge, merges into the main branch, creates and pushes the tag x.y.z, waits for the release pipeline, pulls the released state of the main branch and finishes with the main branch checked out. Use when the user asks to prepare, create or publish a release.
+description: Create a hardware release x.y.z of this KiCad project. Runs ERC/DRC, checks the revision text on the copper of the layout, checks and fixes the page numbers of the schematic, checks the impedance table against the net classes of the layout, sets the changelog variables of the release in the KiBot configuration and the schematic and the revision in the project file, switches the KiBot variant to CHECKED, pushes "Prepare Release x.y.z" to the development branch, waits for the KiBot pipeline, reviews its logs, documents the findings and reports critical problems before the merge, merges into the main branch, creates and pushes the tag x.y.z, waits for the release pipeline, pulls the released state of the main branch and finishes with the main branch checked out. Use when the user asks to prepare, create or publish a release.
 ---
 
 # Create Release
@@ -22,7 +22,7 @@ All commands are run from the repository root.
 
 | Parameter     | Value                   | Description                                                 |
 | ------------- | ----------------------- | ----------------------------------------------------------- |
-| `INPUT_DIR`   | `hardware`   | Directory with the KiCad project and the KiBot files        |
+| `INPUT_DIR`   | `beelight`   | Directory with the KiCad project and the KiBot files        |
 | `BOARD`       | `BeeLight`         | Base name of the `.kicad_pro` / `.kicad_sch` / `.kicad_pcb` |
 | `MAIN_BRANCH` | `master`      | Main branch, receives the release                           |
 | `DEV_BRANCH`  | `x.y.z_Dev`             | Current branch (`git branch --show-current`)                |
@@ -32,18 +32,19 @@ Files changed by this skill:
 
 | File                                                             | Step |
 | ---------------------------------------------------------------- | ---- |
-| `hardware/*.kicad_sch` (page numbers and page links)    | 2    |
-| `hardware/kibot_resources/templates/impedance_table.txt` | 3   |
-| `hardware/BeeLight.kicad_pro` (unused net classes, only with approval) | 3 |
-| `hardware/kibot_yaml/kibot_pre_set_text_variables.yaml` | 4    |
-| `hardware/Revision History.kicad_sch`                   | 4    |
+| `beelight/*.kicad_sch` (page numbers and page links)    | 2    |
+| `beelight/kibot_resources/templates/impedance_table.txt` | 3   |
+| `beelight/BeeLight.kicad_pro` (unused net classes, only with approval) | 3 |
+| `beelight/kibot_yaml/kibot_pre_set_text_variables.yaml` | 4    |
+| `beelight/Revision History.kicad_sch`                   | 4    |
+| `beelight/BeeLight.kicad_pro` (text variable `REVISION`) | 4 |
 | `.github/workflows/hw-pcb.yaml`                                     | 5    |
 | `release-checks/<VERSION>.md` (new, review of the pipeline)          | 8    |
 
 Shell state is not kept between commands, so set the parameters again in every command that uses them:
 
 ```bash
-INPUT_DIR='hardware'
+INPUT_DIR='beelight'
 BOARD='BeeLight'
 MAIN_BRANCH='master'
 
@@ -57,7 +58,7 @@ VERSION_RE=${VERSION//./\\.}
 TEXT_VARS="$INPUT_DIR/kibot_yaml/kibot_pre_set_text_variables.yaml"
 ```
 
-`VERSION` is used for the changelog variables (step 4), the commit message (step 6), the report (step 8) and the tag (step 10).
+`VERSION` is used for the changelog variables and the revision (step 4), the commit message (step 6), the report (step 8) and the tag (step 10).
 
 ## GitHub user
 
@@ -109,7 +110,7 @@ before anything is pushed.
 
 Stop at the first failing step, report the error and do not continue.
 
-### 1. Run ERC and DRC
+### 1. Run ERC, DRC and the revision check
 
 ```bash
 cd "$INPUT_DIR"
@@ -123,6 +124,28 @@ cd -
 
 A non-zero exit code means violations. Summarize the errors from the reports for the user and abort.
 Warnings do not block the release.
+
+Every board carries its hardware revision on the top or bottom copper, so a board can be identified
+without a label. The usual way is a board text `${REVISION}` on `F.Cu` or `B.Cu`: the release pipeline
+sets the text variable `REVISION` to the tag, so the Gerbers of the release show `VERSION`.
+[check_revision.py](check_revision.py) from this directory checks the layout:
+
+```bash
+python3 .github/skills/create-release/check_revision.py "$INPUT_DIR/$BOARD.kicad_pcb" --version "$VERSION"
+```
+
+It accepts a visible text (board text, text box or text of a footprint) on `F.Cu` or `B.Cu` that contains
+`${REVISION}` or `VERSION` as fixed text. A text on `B.Cu` must be mirrored and a text on `F.Cu` must not,
+otherwise it is written backwards. A fixed version on the copper that differs from `VERSION` (e.g. `Rev 1.0.0`)
+is reported as well. The value of the text variable `REVISION` in the project file is set and checked
+in step 4.
+
+- Exit code `0`: the revision text is correct, continue with step 2.
+- Exit code `1`: show the problems to the user and abort. Do not change the layout: the user places the text
+  `${REVISION}` on a free spot of the copper (with clearance to tracks and zones), checks the DRC and starts
+  the release again. Texts with the revision on other layers (e.g. silkscreen) are listed as hint, they
+  do not replace the text on the copper.
+- Exit code `2`: the layout can not be read, abort.
 
 ### 2. Check the page numbers
 
@@ -193,7 +216,7 @@ is only removed from `BOARD.kicad_pro` (entry in `net_settings.classes` and its 
 the approval of the user and while KiCad is closed (no `*.lck` files in `INPUT_DIR`). Do not continue
 before the check returns `0`.
 
-### 4. Set the version of the changelog variables
+### 4. Set the version of the changelog variables and the revision
 
 The changelog of a version is written into the text variables `RELEASE_TITLE_<version>` and
 `RELEASE_BODY_<version>` by the KiBot preflight `set_text_variables`. The table on the revision history
@@ -304,11 +327,42 @@ with open(path, "w", encoding="utf-8", newline="") as f:
 EOF
 ```
 
-Verify the result. KiBot and the schematic must use the same names, the schematic each exactly once:
+**Project:** The board text `${REVISION}` shows the text variable `REVISION` of `BOARD.kicad_pro`.
+The pipeline sets it to the tag only in its own copy and never commits it back, so without this change
+the layout in the repository (opened in KiCad) keeps showing the previous version. Set it to `VERSION`.
+KiCad must be closed (no `*.lck` files in `INPUT_DIR`), otherwise it overwrites the value when the
+project is saved:
+
+```bash
+python3 - "$INPUT_DIR/$BOARD.kicad_pro" "$VERSION" <<'EOF'
+import json
+import re
+import sys
+
+path, version = sys.argv[1], sys.argv[2]
+with open(path, encoding="utf-8", newline="") as f:
+    text = f.read()
+
+# Only the value is replaced, the formatting of KiCad stays untouched
+text, count = re.subn(r'("REVISION":\s*")(?:\\.|[^"\\])*(")', lambda m: m.group(1) + version + m.group(2), text)
+if count != 1 or json.loads(text).get("text_variables", {}).get("REVISION") != version:
+    sys.exit("%s: expected exactly one text variable REVISION, found %d" % (path, count))
+
+with open(path, "w", encoding="utf-8", newline="") as f:
+    f.write(text)
+EOF
+```
+
+If the project has no text variable `REVISION`, stop and ask the user.
+
+Verify the result. KiBot and the schematic must use the same names, the schematic each exactly once,
+and the revision check must pass with the project file:
 
 ```bash
 grep -E "^\s*(- variable|  command): '@(RELEASE_(TITLE|BODY)_VAR@|GET_(TITLE|BODY)_CMD@ )${VERSION_RE}'" "$TEXT_VARS"
 grep -oE "\\$\{RELEASE_(TITLE|BODY)_${VERSION_RE}\}" "$REV_SHEET"
+python3 .github/skills/create-release/check_revision.py "$INPUT_DIR/$BOARD.kicad_pcb" --version "$VERSION" \
+    --project "$INPUT_DIR/$BOARD.kicad_pro"
 git diff --stat
 ```
 
@@ -510,13 +564,21 @@ TAG_RUN_ID=$(gh run list --workflow hw-pcb.yaml --commit "$SHA" --json databaseI
 gh run watch "$TAG_RUN_ID" --exit-status
 ```
 
-If the tag run fails, show the failed log (`gh run view "$TAG_RUN_ID" --log-failed | tail -n 100`) and abort.
+If the tag run fails, do not print its log, it can contain credentials. Name the failed jobs and steps:
+
+```bash
+gh run view "$TAG_RUN_ID" --json jobs --jq '.jobs[] | select(.conclusion == "failure") |
+    .name + ": " + ([.steps[] | select(.conclusion == "failure") | .name] | join(", "))'
+```
+
+Then review the run like step 8 with `RUN_ID="$TAG_RUN_ID"` and the artifacts `Log-RELEASED.zip` and
+`RELEASED.zip` (they can be missing after a failure), report only the findings of this review and abort.
 Never delete or move the tag without asking the user.
 
 If the tag run succeeds, the release is done. If the list shows other runs of this commit (projects with
 an older workflow also build the main branch), wait for them as well (`gh run watch <RUN_ID> --exit-status`).
-A failure of such a run does not fail the release: report it as a warning with the failed step
-(`gh run view <RUN_ID> --log-failed | tail -n 30`) and continue.
+A failure of such a run does not fail the release: report it as a warning with the failed jobs and steps
+(same `gh run view <RUN_ID> --json jobs` command as for the tag run, never the raw log) and continue.
 
 Report the release URL (`gh release view "$VERSION" --json url --jq .url`).
 

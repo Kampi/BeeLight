@@ -1,6 +1,6 @@
 ---
 name: create-dev-branch
-description: Create the development branch x.y.z_Dev for the next hardware release of this KiCad project. Asks for the version, pulls the main branch, creates the branch, removes the production data of the previous release, sets the KiBot variant to PRELIMINARY, adds a free x.y.z entry for the changelog variables to the KiBot configuration and the schematic, commits "Prepare Development Branch for Release x.y.z" and pushes the branch. Use when the user asks to create or prepare a development branch or to start the work on a new version.
+description: Create the development branch x.y.z_Dev for the next hardware release of this KiCad project. Asks for the version, pulls the main branch, creates the branch, removes the production data of the previous release, sets the KiBot variant to PRELIMINARY, adds a free x.y.z entry for the changelog variables to the KiBot configuration and the schematic, sets the revision in the project file to x.y.z_Dev, commits "Prepare Development Branch for Release x.y.z" and pushes the branch. Use when the user asks to create or prepare a development branch or to start the work on a new version.
 ---
 
 # Create Development Branch
@@ -14,6 +14,7 @@ The skill leaves the branch in the state `create-release` expects:
 - Branch `x.y.z_Dev`, pushed to `origin`
 - A free `x.y.z` entry for the changelog variables in the KiBot configuration and in the schematic
 - `kibot_variant: PRELIMINARY` in [hw-pcb.yaml](../../workflows/hw-pcb.yaml)
+- Text variable `REVISION` of the project set to `x.y.z_Dev`
 
 ## Prerequisites
 
@@ -26,7 +27,7 @@ All commands are run from the repository root.
 
 | Parameter     | Value                   | Description                                                 |
 | ------------- | ----------------------- | ----------------------------------------------------------- |
-| `INPUT_DIR`   | `hardware`   | Directory with the KiCad project and the KiBot files        |
+| `INPUT_DIR`   | `beelight`   | Directory with the KiCad project and the KiBot files        |
 | `BOARD`       | `BeeLight`         | Base name of the `.kicad_pro` / `.kicad_sch` / `.kicad_pcb` |
 | `MAIN_BRANCH` | `master`      | Main branch, the development branch starts here             |
 | `VERSION`     | `x.y.z`                 | Version of the next release, entered by the user (step 1)   |
@@ -38,13 +39,14 @@ Files changed by this skill:
 | ---------------------------------------------------------------- | ---- |
 | Production directory (`kibot_output_path` in `hw-pcb.yaml`)         | 4    |
 | `.github/workflows/hw-pcb.yaml`                                     | 5    |
-| `hardware/kibot_yaml/kibot_pre_set_text_variables.yaml` | 6    |
-| `hardware/Revision History.kicad_sch`                   | 6    |
+| `beelight/kibot_yaml/kibot_pre_set_text_variables.yaml` | 6    |
+| `beelight/Revision History.kicad_sch`                   | 6    |
+| `beelight/BeeLight.kicad_pro` (text variable `REVISION`) | 7 |
 
 Shell state is not kept between commands, so set the parameters again in every command that uses them:
 
 ```bash
-INPUT_DIR='hardware'
+INPUT_DIR='beelight'
 BOARD='BeeLight'
 MAIN_BRANCH='master'
 TEXT_VARS="$INPUT_DIR/kibot_yaml/kibot_pre_set_text_variables.yaml"
@@ -373,7 +375,39 @@ git diff --stat
 
 Only change these values, keep the rest of the files untouched.
 
-### 7. Check the changelog
+### 7. Set the revision of the project
+
+The board text `${REVISION}` on the copper shows the text variable `REVISION` of `BOARD.kicad_pro`.
+The pipeline sets it only in its own copy, so the layout in the repository shows the value of the
+project file. Set it to `DEV_BRANCH` (e.g. `1.3.0_Dev`), so a layout opened in KiCad is marked as work
+in progress and does not show the previous release. `create-release` sets it to the version of the release.
+KiCad must be closed (no `*.lck` files in `INPUT_DIR`), otherwise it overwrites the value when the
+project is saved:
+
+```bash
+python3 - "$INPUT_DIR/$BOARD.kicad_pro" "$DEV_BRANCH" <<'EOF'
+import json
+import re
+import sys
+
+path, revision = sys.argv[1], sys.argv[2]
+with open(path, encoding="utf-8", newline="") as f:
+    text = f.read()
+
+# Only the value is replaced, the formatting of KiCad stays untouched
+text, count = re.subn(r'("REVISION":\s*")(?:\\.|[^"\\])*(")', lambda m: m.group(1) + revision + m.group(2), text)
+if count != 1 or json.loads(text).get("text_variables", {}).get("REVISION") != revision:
+    sys.exit("%s: expected exactly one text variable REVISION, found %d" % (path, count))
+
+with open(path, "w", encoding="utf-8", newline="") as f:
+    f.write(text)
+EOF
+grep -n '"REVISION"' "$INPUT_DIR/$BOARD.kicad_pro"
+```
+
+If the project has no text variable `REVISION`, stop and ask the user.
+
+### 8. Check the changelog
 
 ```bash
 grep -n '^## \[Unreleased\]' "$INPUT_DIR/CHANGELOG.md"
@@ -382,12 +416,12 @@ grep -n '^## \[Unreleased\]' "$INPUT_DIR/CHANGELOG.md"
 If the `## [Unreleased]` section is missing, stop and ask the user. Do not add entries to the section,
 they are written by the user during the design work.
 
-### 8. Commit
+### 9. Commit
 
 The commit message uses the version from step 1, e.g. `Prepare Development Branch for Release 1.3.0`.
 
 ```bash
-# Working tree was clean before, so this only stages the changes of steps 4 to 6
+# Working tree was clean before, so this only stages the changes of steps 4 to 7
 git add -u
 git diff --cached --stat
 git commit --allow-empty -m "Prepare Development Branch for Release $VERSION"
@@ -395,7 +429,7 @@ git commit --allow-empty -m "Prepare Development Branch for Release $VERSION"
 
 `--allow-empty` creates the commit also if the main branch was already prepared (new project).
 
-### 9. Push the development branch
+### 10. Push the development branch
 
 Show the user a short summary (version, development branch, main branch, GitHub user, changed files, removed
 release from the revision history) and get a confirmation before the branch is pushed.
@@ -410,7 +444,7 @@ If the user declines, tell them to push the branch before the release.
 If the commit changed the hardware directory or `hw-pcb.yaml`, the push starts the `Hardware / PCB Data` workflow
 with the `PRELIMINARY` variant. It pushes the generated netlist XML back to the development branch.
 
-### 10. Report the next steps
+### 11. Report the next steps
 
 1. Pull the branch after the pipeline run, if one was started (`git pull --rebase origin "$DEV_BRANCH"`)
 2. Do the design work and document all changes in the `## [Unreleased]` section of `INPUT_DIR/CHANGELOG.md`

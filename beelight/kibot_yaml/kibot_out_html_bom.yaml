@@ -1,5 +1,5 @@
-# KiBot output for generating Bill of Materials in CSV format
-# https://kibot.readthedocs.io/en/latest/configuration/outputs/bom.html
+# KiBot output for generating Interactive HTML BoM
+# https://kibot.readthedocs.io/en/latest/configuration/outputs/ibom.html
 
 kibot:
   version: 1
@@ -11,12 +11,15 @@ outputs:
   category: '@DIR@'
   dir: '@DIR@'
   options:
-    format: CSV
-    csv:
-      hide_pcb_info: true
-      hide_stats_info: true
+    format: HTML
+    html:
+      title: 'Bill of Materials'
+      datasheet_as_link: "Datasheet"
+      lcsc_link: true
+      logo: false
+      style: modern-blue
 
-    group_fields: ['Value', '@MPN_FIELD@', '@ASSEMBLY_FIELD@']
+    group_fields: ['Value', '@MPN_FIELD@', '@ALT_MPN_FIELD@', '@ASSEMBLY_FIELD@']
 
     columns:
       - "Row"
@@ -28,6 +31,10 @@ outputs:
       - "Description"
       - "@MAN_FIELD@"
       - "@MPN_FIELD@"
+      - field: "@ALT_MAN_FIELD@"
+        name: "Alternative Manufacturer"
+      - field: "@ALT_MPN_FIELD@"
+        name: "Alternative Manufacturer Part Number"
       - field: "@ASSEMBLY_FIELD@"
         name: "Assembly"
       # - "arrow#"
@@ -40,9 +47,11 @@ outputs:
 
 ...
 definitions:
-  NAME: csv_bom
-  COMMENT: Bill of Materials in CSV format
+  NAME: html_bom
+  COMMENT: BOM in HTML format
   DIR: Manufacturing/Assembly
   MPN_FIELD: 'Manufacturer Part Number'
   MAN_FIELD: 'Manufacturer'
+  ALT_MPN_FIELD: 'alt_manf#'
+  ALT_MAN_FIELD: 'alt_manf'
   ASSEMBLY_FIELD: 'assembly'

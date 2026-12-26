@@ -14,7 +14,7 @@ outputs:
     options:
       output: '%f-%I%v.csv'
       template: @TEMPLATE@
-      exclude_filter: '_mechanical'
+      exclude_filter: 'exclude_mechanical'
       csv_remove_leading_spaces: true
 ...
 definitions:

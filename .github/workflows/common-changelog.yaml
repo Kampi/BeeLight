@@ -38,7 +38,7 @@ env:
   # Changelogs of the hardware, the firmware and an ESP-IDF component (repository root).
   # Missing files are skipped
   changelog_files: |
-    hardware/CHANGELOG.md
+    beelight/CHANGELOG.md
     firmware/CHANGELOG.md
     CHANGELOG.md
 

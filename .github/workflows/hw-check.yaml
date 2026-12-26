@@ -1,0 +1,122 @@
+# =============================================================================
+# Workflow: Hardware Check
+# =============================================================================
+#
+# Trigger:
+#   - workflow_dispatch: Manual trigger via GitHub UI
+#   - pull_request: On open, synchronize, or reopen targeting any branch
+#   - push to the main branch, branch 'dev' or a development branch
+#     'x.y.z_Dev' / 'x.y_Dev'
+#   Pull requests and pushes only when the hardware directory, the check script
+#   or this file change
+#
+# Function:
+#   Runs static checks of the KiCad project with 'scripts/python/check-hardware.py'.
+#   No KiBot run is needed, so the result is available within seconds:
+#     - Component count: Counts the components of the schematic and the
+#       footprints of the layout (SMD / THT, top / bottom side, DNP, pads)
+#     - Schematic / layout: Every component placed on the board has one footprint
+#       with the same reference, footprint, value and DNP state and vice versa.
+#       References are annotated and unique. With the KiBot variant DRAFT
+#       (kibot_variant in hw-pcb.yaml) differences are only reported as warnings,
+#       because the layout is not started yet
+#     - Component type: The type ('attr') of every footprint of the layout and of
+#       the project libraries matches its pads ('smd' without plated through-hole
+#       pads, 'through_hole' with them). Thermal vias in an exposed pad are allowed
+#     - Temporary files: No KiCad lock, autosave, backup or cache files committed
+#   The report is shown as job summary and uploaded as artifact
+#   'hardware-check'. The job fails on errors.
+#
+# Variables:
+#   kicad_board         - Name of the KiCad schematic and PCB file (without extension)
+#   kicad_input_dir     - Directory containing the KiCad project
+#   ignore_type         - References (e.g. J1) or footprint names excluded from the
+#                         component type check, separated by spaces. Use it for
+#                         checked legitimate hits, e.g. plated retention pegs or
+#                         shield tabs of SMD connectors
+#
+# Secrets:
+#   (none)
+# =============================================================================
+
+name: Hardware / Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'beelight/**'
+      - 'scripts/python/check-hardware.py'
+      - 'scripts/python/check-bom.py'
+      - '.github/workflows/hw-check.yaml'
+  push:
+    branches:
+      - master
+      - dev
+      - '[0-9]*.[0-9]*.[0-9]*_Dev'
+      - '[0-9]*.[0-9]*_Dev'
+    paths:
+      - 'beelight/**'
+      - 'scripts/python/check-hardware.py'
+      - 'scripts/python/check-bom.py'
+      - '.github/workflows/hw-check.yaml'
+
+env:
+  # Name of the KiCad schematic and PCB file
+  kicad_board: BeeLight
+
+  # Directory with the KiCad project
+  kicad_input_dir: beelight
+
+  # Checked footprints excluded from the component type check (e.g. "J1 USB_C_Receptacle")
+  ignore_type: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Run hardware check
+        shell: bash
+        run: |
+          options=()
+
+          # The layout is not started with the variant DRAFT
+          variant=$(sed -n 's/^  kibot_variant: *//p' .github/workflows/hw-pcb.yaml 2>/dev/null | tr -d '"' | head -n 1)
+          echo "KiBot variant: ${variant:-unknown}"
+          if [ "$variant" = "DRAFT" ]; then
+            options+=(--parity-warn-only)
+          fi
+
+          if [ -n "${{ env.ignore_type }}" ]; then
+            options+=(--ignore-type "${{ env.ignore_type }}")
+          fi
+
+          set +e
+          python3 -I scripts/python/check-hardware.py \
+            -s "${{ env.kicad_input_dir }}/${{ env.kicad_board }}.kicad_sch" \
+            -p "${{ env.kicad_input_dir }}/${{ env.kicad_board }}.kicad_pcb" \
+            -d "${{ env.kicad_input_dir }}" \
+            -r hardware-check.md \
+            "${options[@]}"
+          result=$?
+          set -e
+
+          if [ -f hardware-check.md ]; then
+            cat hardware-check.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $result
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hardware-check
+          path: hardware-check.md
+          if-no-files-found: ignore

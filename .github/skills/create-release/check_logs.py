@@ -37,10 +37,16 @@ MESSAGE = re.compile(r"\b(WARNING|ERROR|CRITICAL):\s*(.*)")
 TRACEBACK = "Traceback (most recent call last)"
 ANNOTATION = re.compile(r"##\[(error|warning)\](.*)")
 # Values of credentials, e.g. "Mouser.key = 1234...", "- client_secret: abcd..." or "apiKey=1234..."
+# Names that always mark a secret match every value. The generic name 'key' only matches values with a
+# digit, otherwise every "key: <name>" line of a log would be a finding. The value includes dots, so a
+# dotted token is redacted completely.
 CREDENTIAL = re.compile(
-    r"(?i)((?:\b|[._-])(?:api[_-]?key|key|client[_-]?secret|app[_-]?secret|secret|"
+    r"(?i)((?:\b|[._-])(?:api[_-]?key|client[_-]?secret|app[_-]?secret|secret|"
     r"(?:access[_-]?|refresh[_-]?)?token|password)['\"`]?\s*[=:]\s*['\"`]?)"
-    r"(?=[A-Za-z0-9+/_.-]*\d)([A-Za-z0-9+/_-]{16,}={0,2})")
+    r"([A-Za-z0-9+/_.-]{16,}={0,2})")
+GENERIC_KEY = re.compile(
+    r"(?i)((?:\b|[._-])key['\"`]?\s*[=:]\s*['\"`]?)"
+    r"(?=[A-Za-z0-9+/_.-]*\d)([A-Za-z0-9+/_.-]{16,}={0,2})")
 BEARER = re.compile(r"(?i)(\bBearer\s+)([A-Za-z0-9+/_.=-]{16,})")
 # Masked values are no finding. KiCost keeps the first and the last character and the '-' and replaces
 # the rest by 'X' (hide_secrets), e.g. "1XXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXX2"
@@ -73,14 +79,14 @@ def read_lines(path):
 
 
 def redact(text):
-    for pattern in (CREDENTIAL, BEARER):
+    for pattern in (CREDENTIAL, GENERIC_KEY, BEARER):
         text = pattern.sub(r"\1<redacted>", text)
     return text.strip()[:300]
 
 
 def has_credential(line):
     return any(not MASKED.fullmatch(match.group(2)) and not CACHE_KEY.fullmatch(match.group(2))
-               for pattern in (CREDENTIAL, BEARER) for match in pattern.finditer(line))
+               for pattern in (CREDENTIAL, GENERIC_KEY, BEARER) for match in pattern.finditer(line))
 
 
 def find_credentials(name, lines, critical):

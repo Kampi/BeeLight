@@ -1,0 +1,38 @@
+# KiBot Filter for mechanical parts
+# Same as the internal filter '_mechanical', but without 'exclude_virtual': KiBot treats parts that are
+# excluded from the BoM and the position files as virtual. This also applies to DNP parts. The component
+# count is nested in the assembly document. When it excludes parts that the document has crossed out, KiBot
+# removes the crosses from the wrong footprints and crashes (segmentation fault)
+
+kibot:
+  version: 1
+
+filters:
+  - name: '@NAME@'
+    comment: '@COMMENT@'
+    type: generic
+    exclude_all_hash_ref: true
+    exclude_any:
+      - column: Reference
+        regex: '^TP[0-9]*'
+      - column: Reference
+        regex: '^FID'
+      - column: Part
+        regex: '^mount.*hole'
+      - column: Part
+        regex: 'solder.*bridge'
+      - column: Part
+        regex: 'solder.*jump'
+      - column: Part
+        regex: 'test.*point'
+      - column: Footprint
+        regex: 'test.*point'
+      - column: Footprint
+        regex: '^mount.*hole'
+      - column: Footprint
+        regex: 'fiducial'
+
+...
+definitions:
+  NAME: exclude_mechanical
+  COMMENT: Exclude mechanical parts
