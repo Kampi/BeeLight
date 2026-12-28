@@ -1,2 +1,12 @@
 {
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/app/build",
+        "--query-driver=**/arm-zephyr-eabi-*",
+        "--header-insertion=never"
+    ]
 }

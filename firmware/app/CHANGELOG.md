@@ -11,6 +11,7 @@
 - Increase the resolution of the APDS9306 from 13 to 18 bit (about 0.44 lux instead of 14 lux per count)
 - Use the board revision 3 as default
 - Report 100 % battery at 3.0 V (nominal voltage of a coin cell) instead of 3.3 V
+- Switch the code formatting from AStyle to clangd / clang-format (Zephyr rules with 4 spaces instead of tabs), `west format` formats the code
 
 **Removed:**
 

@@ -1,0 +1,3 @@
+# GCC options that clangd doesn't know
+CompileFlags:
+  Remove: [-fno-reorder-functions, -mfp16-format=*, -fno-printf-return-value, --param=*, -fno-freestanding, -mabi=*, -specs=*]

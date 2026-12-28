@@ -25,52 +25,26 @@
 static struct k_work_delayable periodic_24h_work;
 static struct k_work_delayable periodic_5min_work;
 
-ZBUS_CHAN_DEFINE(periodic_24h_chan,
-                 struct periodic_event,
-                 NULL,
-                 &periodic_24h_work,
-                 ZBUS_OBSERVERS_EMPTY,
-                 ZBUS_MSG_INIT()
-                );
+ZBUS_CHAN_DEFINE(periodic_24h_chan, struct periodic_event, NULL, &periodic_24h_work,
+                 ZBUS_OBSERVERS_EMPTY, ZBUS_MSG_INIT());
 
-ZBUS_CHAN_DEFINE(periodic_5min_chan,
-                 struct periodic_event,
-                 NULL,
-                 &periodic_5min_work,
-                 ZBUS_OBSERVERS_EMPTY,
-                 ZBUS_MSG_INIT()
-                );
+ZBUS_CHAN_DEFINE(periodic_5min_chan, struct periodic_event, NULL, &periodic_5min_work,
+                 ZBUS_OBSERVERS_EMPTY, ZBUS_MSG_INIT());
 
-ZBUS_CHAN_DEFINE(light_data_chan,
-                 struct light_event,
-                 NULL,
-                 NULL,
-                 ZBUS_OBSERVERS_EMPTY,
-                 ZBUS_MSG_INIT()
-                );
+ZBUS_CHAN_DEFINE(light_data_chan, struct light_event, NULL, NULL, ZBUS_OBSERVERS_EMPTY,
+                 ZBUS_MSG_INIT());
 
-ZBUS_CHAN_DEFINE(env_data_chan,
-                 struct env_event,
-                 NULL,
-                 NULL,
-                 ZBUS_OBSERVERS_EMPTY,
-                 ZBUS_MSG_INIT()
-                );
+ZBUS_CHAN_DEFINE(env_data_chan, struct env_event, NULL, NULL, ZBUS_OBSERVERS_EMPTY,
+                 ZBUS_MSG_INIT());
 
-ZBUS_CHAN_DEFINE(battery_data_chan,
-                 struct battery_event,
-                 NULL,
-                 NULL,
-                 ZBUS_OBSERVERS_EMPTY,
-                 ZBUS_MSG_INIT()
-                );
+ZBUS_CHAN_DEFINE(battery_data_chan, struct battery_event, NULL, NULL, ZBUS_OBSERVERS_EMPTY,
+                 ZBUS_MSG_INIT());
 
 LOG_MODULE_REGISTER(events, LOG_LEVEL_DBG);
 
 static void handle_24h_timeout(struct k_work *item)
 {
-    struct periodic_event evt = {
-    };
+    struct periodic_event evt = {};
     struct k_work_delayable *work = NULL;
 
     LOG_DBG("24 h timeout");
@@ -89,8 +63,7 @@ static void handle_24h_timeout(struct k_work *item)
 
 static void handle_5min_timeout(struct k_work *item)
 {
-    struct periodic_event evt = {
-    };
+    struct periodic_event evt = {};
     struct k_work_delayable *work = NULL;
 
     LOG_DBG("5 min timeout");

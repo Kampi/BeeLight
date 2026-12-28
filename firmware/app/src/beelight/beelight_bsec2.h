@@ -19,7 +19,8 @@
 
 #include <zb_ha_device_config.h>
 
-/** @brief See https://zigbeealliance.org/wp-content/uploads/2021/10/07-5123-08-Zigbee-Cluster-Library.pdf for additional informations
+/** @brief See the Zigbee Cluster Library for additional informations:
+ *         https://zigbeealliance.org/wp-content/uploads/2021/10/07-5123-08-Zigbee-Cluster-Library.pdf
  *  @details
  *          Server
  *              - @ref ZB_ZCL_BASIC \n
@@ -38,16 +39,16 @@
  */
 
 /** @brief Number of IN (server) clusters.
-*/
-#define BEELIGHT_IN_CLUSTER_NUM             10
+ */
+#define BEELIGHT_IN_CLUSTER_NUM 10
 
 /** @brief Number of OUT (client) clusters.
-*/
-#define BEELIGHT_OUT_CLUSTER_NUM            1
+ */
+#define BEELIGHT_OUT_CLUSTER_NUM 1
 
 /** @brief Number of attributes.
-*/
-#define BEELIGHT_REPORT_ATTR_COUNT          10
+ */
+#define BEELIGHT_REPORT_ATTR_COUNT 10
 
 /** @brief                              Declare the cluster list for the Environment Sensor device.
  *  @param cluster_list_name            Cluster list variable name
@@ -63,33 +64,20 @@
  *  @param iaq_attr_list                Attribute list for IAQ Measurement cluster
  *  @param voc_attr_list                Attribute list for VOC Measurement cluster
  */
-#define BEELIGHT_DECLARE_CLUSTER_LIST(                                      \
-    cluster_list_name,                                                      \
-    basic_attr_list,                                                        \
-    identify_server_attr_list,                                              \
-    identify_client_attr_list,                                              \
-    power_attr_list,                                                        \
-    illu_attr_list,                                                         \
-    temp_attr_list,                                                         \
-    pres_attr_list,                                                         \
-    hum_attr_list,                                                          \
-    co2_attr_list,                                                          \
-    iaq_attr_list,                                                          \
-    voc_attr_list)                                                          \
-    static zb_zcl_cluster_desc_t cluster_list_name[] =                      \
-    {                                                                       \
-        BEELIGHT_CLUSTER_BASIC_DESC(basic_attr_list)                        \
-        BEELIGHT_CLUSTER_IDENTIFY_SERVER_DESC(identify_server_attr_list)    \
-        BEELIGHT_CLUSTER_POWER_DESC(power_attr_list)                        \
-        BEELIGHT_CLUSTER_ILLUMINANCE_DESC(illu_attr_list)                   \
-        BEELIGHT_CLUSTER_TEMP_DESC(temp_attr_list)                          \
-        BEELIGHT_CLUSTER_PRESSURE_DESC(pres_attr_list)                      \
-        BEELIGHT_CLUSTER_HUMIDITY_DESC(hum_attr_list)                       \
-        BEELIGHT_CLUSTER_CO2_DESC(co2_attr_list)                            \
-        BEELIGHT_CLUSTER_IAQ_DESC(iaq_attr_list)                            \
-        BEELIGHT_CLUSTER_VOC_DESC(voc_attr_list)                            \
-        BEELIGHT_CLUSTER_IDENTIFY_CLIENT_DESC(identify_client_attr_list)    \
-    }
+#define BEELIGHT_DECLARE_CLUSTER_LIST(                                                             \
+    cluster_list_name, basic_attr_list, identify_server_attr_list, identify_client_attr_list,      \
+    power_attr_list, illu_attr_list, temp_attr_list, pres_attr_list, hum_attr_list, co2_attr_list, \
+    iaq_attr_list, voc_attr_list)                                                                  \
+    static zb_zcl_cluster_desc_t cluster_list_name[] = {                                           \
+        BEELIGHT_CLUSTER_BASIC_DESC(basic_attr_list) BEELIGHT_CLUSTER_IDENTIFY_SERVER_DESC(        \
+            identify_server_attr_list) BEELIGHT_CLUSTER_POWER_DESC(power_attr_list)                \
+            BEELIGHT_CLUSTER_ILLUMINANCE_DESC(illu_attr_list) BEELIGHT_CLUSTER_TEMP_DESC(          \
+                temp_attr_list) BEELIGHT_CLUSTER_PRESSURE_DESC(pres_attr_list)                     \
+                BEELIGHT_CLUSTER_HUMIDITY_DESC(hum_attr_list)                                      \
+                    BEELIGHT_CLUSTER_CO2_DESC(co2_attr_list)                                       \
+                        BEELIGHT_CLUSTER_IAQ_DESC(iaq_attr_list)                                   \
+                            BEELIGHT_CLUSTER_VOC_DESC(voc_attr_list)                               \
+                                BEELIGHT_CLUSTER_IDENTIFY_CLIENT_DESC(identify_client_attr_list)}
 
 /** @brief                  Declare simple descriptor for the Environment Sensor device.
  *  @param ep_name          Endpoint variable name
@@ -97,19 +85,16 @@
  *  @param in_clust_num     Number of supported input clusters
  *  @param out_clust_num    Number of supported output clusters
  */
-#define BEELIGHT_DECLARE_SIMPLE_DESC(ep_name, ep_id, in_clust_num, out_clust_num) \
-    ZB_DECLARE_SIMPLE_DESC(in_clust_num, out_clust_num); \
-    ZB_AF_SIMPLE_DESC_TYPE(in_clust_num, out_clust_num) simple_desc_##ep_name = \
-    { \
-        ep_id, \
-        ZB_PROFILE_ID, \
-        ZB_DEVICE_ID, \
-        ZB_DEVICE_VER, \
-        0, \
-        in_clust_num, \
-        out_clust_num, \
-        { \
-            BEELIGHT_CLUSTER_IDS_EXTENDED \
-            ZB_ZCL_CLUSTER_ID_IDENTIFY, \
-        } \
-    }
+#define BEELIGHT_DECLARE_SIMPLE_DESC(ep_name, ep_id, in_clust_num, out_clust_num)                  \
+    ZB_DECLARE_SIMPLE_DESC(in_clust_num, out_clust_num);                                           \
+    ZB_AF_SIMPLE_DESC_TYPE(in_clust_num, out_clust_num)                                            \
+    simple_desc_##ep_name = {ep_id,                                                                \
+                             ZB_PROFILE_ID,                                                        \
+                             ZB_DEVICE_ID,                                                         \
+                             ZB_DEVICE_VER,                                                        \
+                             0,                                                                    \
+                             in_clust_num,                                                         \
+                             out_clust_num,                                                        \
+                             {                                                                     \
+                                 BEELIGHT_CLUSTER_IDS_EXTENDED ZB_ZCL_CLUSTER_ID_IDENTIFY,         \
+                             }}

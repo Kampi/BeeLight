@@ -23,33 +23,32 @@
 
 /** @brief
  */
-struct periodic_event {
-};
+struct periodic_event {};
 
 /** @brief
  */
 struct light_event {
-    uint32_t light;             /**< Illuminance in lux. Direct sunlight exceeds 16 bit. */
+    uint32_t light; /**< Illuminance in lux. Direct sunlight exceeds 16 bit. */
 };
 
 /** @brief
  */
 struct env_event {
-    float temperature;          /**< */
-    float pressure;             /**< */
-    float humidity;             /**< */
+    float temperature; /**< */
+    float pressure;    /**< */
+    float humidity;    /**< */
 #if CONFIG_BME68X_IAQ
     struct {
-        float value;            /**< */
-        uint32_t tolerance;     /**< */
+        float value;        /**< */
+        uint32_t tolerance; /**< */
     } iaq;
     struct {
-        float value;            /**< */
-        uint32_t tolerance;     /**< */
+        float value;        /**< */
+        uint32_t tolerance; /**< */
     } voc;
     struct {
-        float value;            /**< */
-        uint32_t tolerance;     /**< */
+        float value;        /**< */
+        uint32_t tolerance; /**< */
     } co2;
 #endif /* CONFIG_BME68X_IAQ */
 };
@@ -57,6 +56,6 @@ struct env_event {
 /** @brief
  */
 struct battery_event {
-    uint32_t voltage;           /**< */
-    uint8_t percent;            /**< */
+    uint32_t voltage; /**< */
+    uint8_t percent;  /**< */
 };

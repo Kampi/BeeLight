@@ -22,10 +22,10 @@
 #include "events.h"
 
 /** @brief  Time between the start of a measurement and reading the result.
- *          The driver measures in the background and needs up to 500 ms (400 ms integration time at 20 bit
- *          and 100 ms startup time). The rest is margin.
+ *          The driver measures in the background and needs up to 500 ms (400 ms integration
+ *          time at 20 bit and 100 ms startup time). The rest is margin.
  */
-#define LIGHT_MEASUREMENT_DELAY_MS              600
+#define LIGHT_MEASUREMENT_DELAY_MS 600
 
 static void zbus_5min_callback(const struct zbus_channel *chan);
 static void light_read_handler(struct k_work *work);
@@ -83,8 +83,10 @@ static void zbus_5min_callback(const struct zbus_channel *chan)
     int ret;
 
     if ((apds9306 != NULL) && (device_is_ready(apds9306))) {
-        /* This only starts the measurement. The driver reads the result with a work item in the system workqueue, */
-        /* which also runs this callback. So do not wait here, read the result later with a separate work item. */
+        /* This only starts the measurement. The driver reads the result with a work item in
+         */
+        /* the system workqueue, which also runs this callback. So do not wait here, read */
+        /* the result later with a separate work item. */
         ret = sensor_sample_fetch(apds9306);
         if (ret != 0) {
             LOG_ERR("Failed to start light measurement: %d", ret);

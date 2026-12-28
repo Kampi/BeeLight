@@ -40,11 +40,11 @@
 
 /** @brief Fast polling time after joining or rejoining the network in milliseconds.
  */
-#define BEELIGHT_NETWORK_START_TURBO_POLL_MS    (60 * 1000UL)
+#define BEELIGHT_NETWORK_START_TURBO_POLL_MS (60 * 1000UL)
 
 /** @brief Long poll interval in milliseconds.
  */
-#define BEELIGHT_LONG_POLL_INTERVAL_MS          (10 * 60 * 1000UL)
+#define BEELIGHT_LONG_POLL_INTERVAL_MS (10 * 60 * 1000UL)
 
 /** @brief Zigbee device application context storage.
  */
@@ -63,141 +63,102 @@ static void zbus_on_env_callback(const struct zbus_channel *chan);
 static void zbus_on_battery_callback(const struct zbus_channel *chan);
 
 /* Declare attribute list for Identify cluster (client). */
-ZB_ZCL_DECLARE_IDENTIFY_CLIENT_ATTRIB_LIST(
-    identify_client_attr_list);
+ZB_ZCL_DECLARE_IDENTIFY_CLIENT_ATTRIB_LIST(identify_client_attr_list);
 
 /** @brief Declare attribute list for Identify cluster (server).
  */
-ZB_ZCL_DECLARE_IDENTIFY_SERVER_ATTRIB_LIST(
-    identify_server_attr_list,
-    &dev_ctx.identify_attr.identify_time);
+ZB_ZCL_DECLARE_IDENTIFY_SERVER_ATTRIB_LIST(identify_server_attr_list,
+                                           &dev_ctx.identify_attr.identify_time);
 
 /** @brief
  */
 ZB_ZCL_DECLARE_BASIC_ATTRIB_LIST_EXT(
-    basic_attr_list,
-    &dev_ctx.basic_attr.zcl_version,
-    &dev_ctx.basic_attr.app_version,
-    &dev_ctx.basic_attr.stack_version,
-    &dev_ctx.basic_attr.hw_version,
-    dev_ctx.basic_attr.mf_name,
-    dev_ctx.basic_attr.model_id,
-    dev_ctx.basic_attr.date_code,
-    &dev_ctx.basic_attr.power_source,
-    dev_ctx.basic_attr.location_id,
-    &dev_ctx.basic_attr.ph_env,
-    dev_ctx.basic_attr.sw_ver);
+    basic_attr_list, &dev_ctx.basic_attr.zcl_version, &dev_ctx.basic_attr.app_version,
+    &dev_ctx.basic_attr.stack_version, &dev_ctx.basic_attr.hw_version, dev_ctx.basic_attr.mf_name,
+    dev_ctx.basic_attr.model_id, dev_ctx.basic_attr.date_code, &dev_ctx.basic_attr.power_source,
+    dev_ctx.basic_attr.location_id, &dev_ctx.basic_attr.ph_env, dev_ctx.basic_attr.sw_ver);
 
 /** @brief Power cluster attributes additions data.
  */
 ZB_ZCL_DECLARE_POWER_CONFIG_BATTERY_ATTRIB_LIST_EXT(
-    power_attr_list,
-    &dev_ctx.power_attr.voltage,
-    &dev_ctx.power_attr.size,
-    &dev_ctx.power_attr.quantity,
-    &dev_ctx.power_attr.rated_voltage,
-    &dev_ctx.power_attr.alarm_mask,
-    &dev_ctx.power_attr.voltage_min_threshold,
-    &dev_ctx.power_attr.percent_remaining,
-    &dev_ctx.power_attr.voltage_threshold_1,
-    &dev_ctx.power_attr.voltage_threshold_2,
-    &dev_ctx.power_attr.voltage_threshold_3,
-    &dev_ctx.power_attr.percent_min_threshold,
-    &dev_ctx.power_attr.percent_threshold_1,
-    &dev_ctx.power_attr.percent_threshold_2,
-    &dev_ctx.power_attr.percent_threshold_3,
-    &dev_ctx.power_attr.alarm_state);
+    power_attr_list, &dev_ctx.power_attr.voltage, &dev_ctx.power_attr.size,
+    &dev_ctx.power_attr.quantity, &dev_ctx.power_attr.rated_voltage, &dev_ctx.power_attr.alarm_mask,
+    &dev_ctx.power_attr.voltage_min_threshold, &dev_ctx.power_attr.percent_remaining,
+    &dev_ctx.power_attr.voltage_threshold_1, &dev_ctx.power_attr.voltage_threshold_2,
+    &dev_ctx.power_attr.voltage_threshold_3, &dev_ctx.power_attr.percent_min_threshold,
+    &dev_ctx.power_attr.percent_threshold_1, &dev_ctx.power_attr.percent_threshold_2,
+    &dev_ctx.power_attr.percent_threshold_3, &dev_ctx.power_attr.alarm_state);
 
 /** @brief Illuminance cluster attributes additions data.
  */
-ZB_ZCL_DECLARE_ILLUMINANCE_MEASUREMENT_ATTRIB_LIST(
-    light_sensor_attr_list,
-    &dev_ctx.illuminance_attr.measurement_attr,
-    &dev_ctx.illuminance_attr.min_attr,
-    &dev_ctx.illuminance_attr.max_attr);
+ZB_ZCL_DECLARE_ILLUMINANCE_MEASUREMENT_ATTRIB_LIST(light_sensor_attr_list,
+                                                   &dev_ctx.illuminance_attr.measurement_attr,
+                                                   &dev_ctx.illuminance_attr.min_attr,
+                                                   &dev_ctx.illuminance_attr.max_attr);
 
 /** @brief Temperature cluster attributes additions data.
  */
-ZB_ZCL_DECLARE_TEMP_MEASUREMENT_ATTRIB_LIST(
-    temp_sensor_attr_list,
-    &dev_ctx.temperature_attr.measurement_attr,
-    &dev_ctx.temperature_attr.min_attr,
-    &dev_ctx.temperature_attr.max_attr,
-    &dev_ctx.temperature_attr.tolerance);
+ZB_ZCL_DECLARE_TEMP_MEASUREMENT_ATTRIB_LIST(temp_sensor_attr_list,
+                                            &dev_ctx.temperature_attr.measurement_attr,
+                                            &dev_ctx.temperature_attr.min_attr,
+                                            &dev_ctx.temperature_attr.max_attr,
+                                            &dev_ctx.temperature_attr.tolerance);
 
 /** @brief Pressure cluster attributes additions data.
  */
-ZB_ZCL_DECLARE_PRESSURE_MEASUREMENT_ATTRIB_LIST(
-    pres_sensor_attr_list,
-    &dev_ctx.pressure_attr.measurement_attr,
-    &dev_ctx.pressure_attr.min_attr,
-    &dev_ctx.pressure_attr.max_attr,
-    &dev_ctx.pressure_attr.tolerance);
+ZB_ZCL_DECLARE_PRESSURE_MEASUREMENT_ATTRIB_LIST(pres_sensor_attr_list,
+                                                &dev_ctx.pressure_attr.measurement_attr,
+                                                &dev_ctx.pressure_attr.min_attr,
+                                                &dev_ctx.pressure_attr.max_attr,
+                                                &dev_ctx.pressure_attr.tolerance);
 
 /** @brief Humidity cluster attributes additions data.
  */
-ZB_ZCL_DECLARE_REL_HUMIDITY_MEASUREMENT_ATTRIB_LIST(
-    hum_sensor_attr_list,
-    &dev_ctx.humidity_attr.measurement_attr,
-    &dev_ctx.humidity_attr.min_attr,
-    &dev_ctx.humidity_attr.max_attr);
+ZB_ZCL_DECLARE_REL_HUMIDITY_MEASUREMENT_ATTRIB_LIST(hum_sensor_attr_list,
+                                                    &dev_ctx.humidity_attr.measurement_attr,
+                                                    &dev_ctx.humidity_attr.min_attr,
+                                                    &dev_ctx.humidity_attr.max_attr);
 
 #if CONFIG_BME68X_IAQ
 /** @brief Carbon Dioxide cluster attributes additions data.
  */
-ZB_BEELIGHT_DECLARE_CO2_MEASUREMENT_ATTRIB_LIST(
-    co2_sensor_attr_list,
-    &dev_ctx.co2_attr.measurement_attr,
-    &dev_ctx.co2_attr.min_attr,
-    &dev_ctx.co2_attr.max_attr,
-    &dev_ctx.co2_attr.tolerance);
+ZB_BEELIGHT_DECLARE_CO2_MEASUREMENT_ATTRIB_LIST(co2_sensor_attr_list,
+                                                &dev_ctx.co2_attr.measurement_attr,
+                                                &dev_ctx.co2_attr.min_attr,
+                                                &dev_ctx.co2_attr.max_attr,
+                                                &dev_ctx.co2_attr.tolerance);
 
 /** @brief IAQ cluster attributes additions data.
  */
-ZB_BEELIGHT_DECLARE_IAQ_MEASUREMENT_ATTRIB_LIST(
-    iaq_sensor_attr_list,
-    &dev_ctx.iaq_attr.measurement_attr,
-    &dev_ctx.iaq_attr.min_attr,
-    &dev_ctx.iaq_attr.max_attr,
-    &dev_ctx.iaq_attr.tolerance);
+ZB_BEELIGHT_DECLARE_IAQ_MEASUREMENT_ATTRIB_LIST(iaq_sensor_attr_list,
+                                                &dev_ctx.iaq_attr.measurement_attr,
+                                                &dev_ctx.iaq_attr.min_attr,
+                                                &dev_ctx.iaq_attr.max_attr,
+                                                &dev_ctx.iaq_attr.tolerance);
 
 /** @brief VOC cluster attributes additions data.
  */
-ZB_BEELIGHT_DECLARE_VOC_MEASUREMENT_ATTRIB_LIST(
-    voc_sensor_attr_list,
-    &dev_ctx.voc_attr.measurement_attr,
-    &dev_ctx.voc_attr.min_attr,
-    &dev_ctx.voc_attr.max_attr,
-    &dev_ctx.voc_attr.tolerance);
+ZB_BEELIGHT_DECLARE_VOC_MEASUREMENT_ATTRIB_LIST(voc_sensor_attr_list,
+                                                &dev_ctx.voc_attr.measurement_attr,
+                                                &dev_ctx.voc_attr.min_attr,
+                                                &dev_ctx.voc_attr.max_attr,
+                                                &dev_ctx.voc_attr.tolerance);
 #endif /* CONFIG_BME68X_IAQ */
 
-BEELIGHT_DECLARE_CLUSTER_LIST(
-    env_sensor_clusters,
-    basic_attr_list,
-    identify_client_attr_list,
-    identify_server_attr_list,
-    power_attr_list,
-    light_sensor_attr_list,
-    temp_sensor_attr_list,
-    pres_sensor_attr_list,
+BEELIGHT_DECLARE_CLUSTER_LIST(env_sensor_clusters, basic_attr_list, identify_client_attr_list,
+                              identify_server_attr_list, power_attr_list, light_sensor_attr_list,
+                              temp_sensor_attr_list, pres_sensor_attr_list,
 #if CONFIG_BME68X_IAQ
-    hum_sensor_attr_list,
-    co2_sensor_attr_list,
-    iaq_sensor_attr_list,
-    voc_sensor_attr_list
+                              hum_sensor_attr_list, co2_sensor_attr_list, iaq_sensor_attr_list,
+                              voc_sensor_attr_list
 #else
-    hum_sensor_attr_list
+                              hum_sensor_attr_list
 #endif /* CONFIG_BME68X_IAQ */
 );
 
-BEELIGHT_DECLARE_EP(
-    env_sensor_ep,
-    BEELIGHT_ENDPOINT,
-    env_sensor_clusters);
+BEELIGHT_DECLARE_EP(env_sensor_ep, BEELIGHT_ENDPOINT, env_sensor_clusters);
 
-ZBOSS_DECLARE_DEVICE_CTX_1_EP(
-    env_sensor_ctx,
-    env_sensor_ep);
+ZBOSS_DECLARE_DEVICE_CTX_1_EP(env_sensor_ctx, env_sensor_ep);
 
 ZBUS_CHAN_DECLARE(light_data_chan);
 ZBUS_LISTENER_DEFINE(light_data_lis, zbus_on_light_callback);
@@ -222,7 +183,8 @@ static void toggle_identify_led(zb_cb_param_t param)
     identify_led_on = !identify_led_on;
     dk_set_led(ZIGBEE_NETWORK_STATE_LED, identify_led_on);
 
-    ZB_SCHEDULE_APP_ALARM(toggle_identify_led, ZB_UNPACK_BUF_REF(param), ZB_MILLISECONDS_TO_BEACON_INTERVAL(100));
+    ZB_SCHEDULE_APP_ALARM(toggle_identify_led, ZB_UNPACK_BUF_REF(param),
+                          ZB_MILLISECONDS_TO_BEACON_INTERVAL(100));
 }
 
 /** @brief          Starts identifying the device.
@@ -233,7 +195,7 @@ static void start_identifying(zb_cb_param_t param)
     ZVUNUSED(param);
 
     if (ZB_JOINED()) {
-        /* Check if endpoint is in identifying mode, if not, put desired endpoint in identifying mode. */
+        /* Check if endpoint is in identifying mode, if not, put it in identifying mode. */
         if (dev_ctx.identify_attr.identify_time == ZB_ZCL_IDENTIFY_IDENTIFY_TIME_DEFAULT_VALUE) {
 
             zb_ret_t zb_err_code = zb_bdb_finding_binding_target(BEELIGHT_ENDPOINT);
@@ -259,7 +221,8 @@ static void on_Identify_Handler(zb_cb_param_t param)
     zb_ret_t err = RET_OK;
 
     if (param) {
-        /* Stop a running toggling function, otherwise a repeated request starts a second one */
+        /* Stop a running toggling function, otherwise a repeated request starts a second
+         * one */
         (void)ZB_SCHEDULE_APP_ALARM_CANCEL(toggle_identify_led, ZB_ALARM_ANY_PARAM);
         identify_led_on = false;
 
@@ -272,8 +235,7 @@ static void on_Identify_Handler(zb_cb_param_t param)
         }
     } else {
         /* Cancel the toggling function alarm and turn off LED */
-        err = ZB_SCHEDULE_APP_ALARM_CANCEL(toggle_identify_led,
-                                           ZB_ALARM_ANY_PARAM);
+        err = ZB_SCHEDULE_APP_ALARM_CANCEL(toggle_identify_led, ZB_ALARM_ANY_PARAM);
         if (err) {
             LOG_ERR("Failed to schedule app alarm cancel: %d", err);
         } else {
@@ -335,40 +297,25 @@ static void app_clusters_attr_init(void)
     /* should contain string length without trailing zero. */
     /* For example "test" string will be encoded as: */
     /*   [(0x4), 't', 'e', 's', 't'] */
-    ZB_ZCL_SET_STRING_VAL(
-        dev_ctx.basic_attr.mf_name,
-        INIT_BASIC_MANUF_NAME,
-        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_MANUF_NAME)
-    );
+    ZB_ZCL_SET_STRING_VAL(dev_ctx.basic_attr.mf_name, INIT_BASIC_MANUF_NAME,
+                          ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_MANUF_NAME));
 
-    ZB_ZCL_SET_STRING_VAL(
-        dev_ctx.basic_attr.model_id,
-        INIT_BASIC_MODEL_ID,
-        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_MODEL_ID)
-    );
+    ZB_ZCL_SET_STRING_VAL(dev_ctx.basic_attr.model_id, INIT_BASIC_MODEL_ID,
+                          ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_MODEL_ID));
 
-    ZB_ZCL_SET_STRING_VAL(
-        dev_ctx.basic_attr.date_code,
-        INIT_BASIC_DATE_CODE,
-        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_DATE_CODE)
-    );
+    ZB_ZCL_SET_STRING_VAL(dev_ctx.basic_attr.date_code, INIT_BASIC_DATE_CODE,
+                          ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_DATE_CODE));
 
     dev_ctx.basic_attr.power_source = ZB_ZCL_BASIC_POWER_SOURCE_BATTERY;
 
-    ZB_ZCL_SET_STRING_VAL(
-        dev_ctx.basic_attr.location_id,
-        INIT_BASIC_LOCATION_DESC,
-        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_LOCATION_DESC)
-    );
+    ZB_ZCL_SET_STRING_VAL(dev_ctx.basic_attr.location_id, INIT_BASIC_LOCATION_DESC,
+                          ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_LOCATION_DESC));
 
     BUILD_ASSERT((sizeof(INIT_BASIC_SW_BUILD_ID) - 1) < sizeof(dev_ctx.basic_attr.sw_ver),
                  "SW build ID does not fit into the Basic cluster attribute");
 
-    ZB_ZCL_SET_STRING_VAL(
-        dev_ctx.basic_attr.sw_ver,
-        INIT_BASIC_SW_BUILD_ID,
-        ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_SW_BUILD_ID)
-    );
+    ZB_ZCL_SET_STRING_VAL(dev_ctx.basic_attr.sw_ver, INIT_BASIC_SW_BUILD_ID,
+                          ZB_ZCL_STRING_CONST_SIZE(INIT_BASIC_SW_BUILD_ID));
 
     dev_ctx.basic_attr.ph_env = ZB_ZCL_BASIC_ENV_UNSPECIFIED;
 
@@ -376,8 +323,10 @@ static void app_clusters_attr_init(void)
     dev_ctx.identify_attr.identify_time = ZB_ZCL_IDENTIFY_IDENTIFY_TIME_DEFAULT_VALUE;
 
     /* No illuminance measured yet, so min and max are undefined. */
-    dev_ctx.illuminance_attr.min_attr = ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED;
-    dev_ctx.illuminance_attr.max_attr = ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED;
+    dev_ctx.illuminance_attr.min_attr =
+        ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED;
+    dev_ctx.illuminance_attr.max_attr =
+        ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED;
 
 #if CONFIG_BME68X_IAQ
     /* Initialize IAQ/VOC/CO2 min and max with their INVALID sentinels so that
@@ -391,23 +340,14 @@ static void app_clusters_attr_init(void)
     dev_ctx.power_attr.quantity = 1;
     dev_ctx.power_attr.rated_voltage = BEELIGHT_RATED_VOLTAGE_MV / 100;
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_VOLTAGE_ID,
-        (zb_uint8_t *)&dev_ctx.power_attr.voltage,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_VOLTAGE_ID,
+                         (zb_uint8_t *)&dev_ctx.power_attr.voltage, ZB_FALSE);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_PERCENTAGE_REMAINING_ID,
-        (zb_uint8_t *)&dev_ctx.power_attr.percent_remaining,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE,
+                         ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_PERCENTAGE_REMAINING_ID,
+                         (zb_uint8_t *)&dev_ctx.power_attr.percent_remaining, ZB_FALSE);
 }
 
 #ifdef CONFIG_ZIGBEE_FOTA
@@ -417,7 +357,8 @@ static void app_clusters_attr_init(void)
 static void on_zcl_cb_handler(zb_cb_param_t param)
 {
     zb_bufid_t bufid = ZB_UNPACK_BUF_REF(param);
-    zb_zcl_device_callback_param_t *device_cb_param = ZB_BUF_GET_PARAM(bufid, zb_zcl_device_callback_param_t);
+    zb_zcl_device_callback_param_t *device_cb_param =
+        ZB_BUF_GET_PARAM(bufid, zb_zcl_device_callback_param_t);
 
     if (device_cb_param->device_cb_id == ZB_ZCL_OTA_UPGRADE_VALUE_CB_ID) {
         zigbee_fota_zcl_cb(bufid);
@@ -439,51 +380,53 @@ void zboss_signal_handler(zb_cb_param_t param)
 
     /* Update network status LED. */
     switch (sig) {
-        case ZB_SIGNAL_JOIN_DONE: {
-            dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
-            if (status == RET_OK) {
-                for (uint8_t i = 0; i < 4; i++) {
-                    dk_set_led_on(ZIGBEE_NETWORK_STATE_LED);
-                    k_msleep(100);
-                    dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
-                    k_msleep(100);
-                }
-            }
-
-            break;
-        }
-        case ZB_BDB_SIGNAL_DEVICE_FIRST_START:
-        case ZB_BDB_SIGNAL_DEVICE_REBOOT:
-        case ZB_BDB_SIGNAL_STEERING: {
-            if (status == RET_OK) {
-                /* The stack resets the long poll interval during a join, so set it afterwards */
-                zb_zdo_pim_set_long_poll_interval(BEELIGHT_LONG_POLL_INTERVAL_MS);
-
-                /* Stay responsive so the coordinator can interview and configure the device */
-                zb_zdo_pim_start_turbo_poll_continuous(BEELIGHT_NETWORK_START_TURBO_POLL_MS);
-            }
-
-            break;
-        }
-        case ZB_ZDO_SIGNAL_LEAVE: {
-            for (uint8_t i = 0; i < 2; i++) {
+    case ZB_SIGNAL_JOIN_DONE: {
+        dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
+        if (status == RET_OK) {
+            for (uint8_t i = 0; i < 4; i++) {
                 dk_set_led_on(ZIGBEE_NETWORK_STATE_LED);
                 k_msleep(100);
                 dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
                 k_msleep(100);
             }
+        }
 
-            break;
+        break;
+    }
+    case ZB_BDB_SIGNAL_DEVICE_FIRST_START:
+    case ZB_BDB_SIGNAL_DEVICE_REBOOT:
+    case ZB_BDB_SIGNAL_STEERING: {
+        if (status == RET_OK) {
+            /* The stack resets the long poll interval during a join, so set it
+             * afterwards */
+            zb_zdo_pim_set_long_poll_interval(BEELIGHT_LONG_POLL_INTERVAL_MS);
+
+            /* Stay responsive so the coordinator can interview and configure the device
+             */
+            zb_zdo_pim_start_turbo_poll_continuous(BEELIGHT_NETWORK_START_TURBO_POLL_MS);
         }
-        case ZB_ZDO_SIGNAL_SKIP_STARTUP: {
-            LOG_DBG("Add observers for sensors");
-            zbus_chan_add_obs(&battery_data_chan, &battery_data_lis, K_MSEC(100));
-            zbus_chan_add_obs(&light_data_chan, &light_data_lis, K_MSEC(100));
-            zbus_chan_add_obs(&env_data_chan, &env_data_lis, K_MSEC(100));
+
+        break;
+    }
+    case ZB_ZDO_SIGNAL_LEAVE: {
+        for (uint8_t i = 0; i < 2; i++) {
+            dk_set_led_on(ZIGBEE_NETWORK_STATE_LED);
+            k_msleep(100);
+            dk_set_led_off(ZIGBEE_NETWORK_STATE_LED);
+            k_msleep(100);
         }
-        default: {
-            break;
-        }
+
+        break;
+    }
+    case ZB_ZDO_SIGNAL_SKIP_STARTUP: {
+        LOG_DBG("Add observers for sensors");
+        zbus_chan_add_obs(&battery_data_chan, &battery_data_lis, K_MSEC(100));
+        zbus_chan_add_obs(&light_data_chan, &light_data_lis, K_MSEC(100));
+        zbus_chan_add_obs(&env_data_chan, &env_data_lis, K_MSEC(100));
+    }
+    default: {
+        break;
+    }
     }
 
     /* No application-specific behavior is required. Call default signal handler. */
@@ -502,9 +445,8 @@ void zbus_on_light_callback(const struct zbus_channel *chan)
 
     /* Compute ZCL-scaled value; clamp 0 lux per spec */
     /* See chapter 4.2.2.2.1 if the ZCL Specification */
-    zb_uint16_t measured = (evt->light == 0)
-                           ? 0
-                           : (zb_uint16_t)(10000 * log10((double)evt->light) + 1);
+    zb_uint16_t measured =
+        (evt->light == 0) ? 0 : (zb_uint16_t)(10000 * log10((double)evt->light) + 1);
 
     /* Only update when values differ */
     if (measured == dev_ctx.illuminance_attr.measurement_attr) {
@@ -516,12 +458,14 @@ void zbus_on_light_callback(const struct zbus_channel *chan)
     /* Min and max use the ZCL scale like the measured value. A value of 0 means "too low to */
     /* be measured" and is no valid min or max. The first valid value sets both. */
     if (measured != ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MEASURED_VALUE_TOO_LOW) {
-        if ((dev_ctx.illuminance_attr.max_attr == ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED) ||
+        if ((dev_ctx.illuminance_attr.max_attr ==
+             ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_UNDEFINED) ||
             (measured > dev_ctx.illuminance_attr.max_attr)) {
             dev_ctx.illuminance_attr.max_attr = measured;
         }
 
-        if ((dev_ctx.illuminance_attr.min_attr == ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED) ||
+        if ((dev_ctx.illuminance_attr.min_attr ==
+             ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_UNDEFINED) ||
             (measured < dev_ctx.illuminance_attr.min_attr)) {
             dev_ctx.illuminance_attr.min_attr = measured;
         }
@@ -531,32 +475,20 @@ void zbus_on_light_callback(const struct zbus_channel *chan)
     LOG_DBG("Light min: %u", dev_ctx.illuminance_attr.min_attr);
     LOG_DBG("Light max: %u", dev_ctx.illuminance_attr.max_attr);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MEASURED_VALUE_ID,
-        (zb_uint8_t *)&dev_ctx.illuminance_attr.measurement_attr,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE,
+                         ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MEASURED_VALUE_ID,
+                         (zb_uint8_t *)&dev_ctx.illuminance_attr.measurement_attr, ZB_FALSE);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_ID,
-        (zb_uint8_t *)&dev_ctx.illuminance_attr.min_attr,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE,
+                         ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MIN_MEASURED_VALUE_ID,
+                         (zb_uint8_t *)&dev_ctx.illuminance_attr.min_attr, ZB_FALSE);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_ID,
-        (zb_uint8_t *)&dev_ctx.illuminance_attr.max_attr,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_ILLUMINANCE_MEASUREMENT,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE,
+                         ZB_ZCL_ATTR_ILLUMINANCE_MEASUREMENT_MAX_MEASURED_VALUE_ID,
+                         (zb_uint8_t *)&dev_ctx.illuminance_attr.max_attr, ZB_FALSE);
 }
 
 static void zbus_on_env_callback(const struct zbus_channel *chan)
@@ -570,14 +502,9 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
 
         // TODO: Add Min / Max
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_ZCL_CLUSTER_ID_TEMP_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_ZCL_ATTR_TEMP_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.temperature_attr.measurement_attr,
-            ZB_FALSE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_TEMP_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_ZCL_ATTR_TEMP_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.temperature_attr.measurement_attr, ZB_FALSE);
 
         LOG_DBG("Temperature: %u", dev_ctx.temperature_attr.measurement_attr);
     }
@@ -588,14 +515,9 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
 
         // TODO: Add Min / Max
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_ZCL_CLUSTER_ID_PRESSURE_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_ZCL_ATTR_PRESSURE_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.pressure_attr.measurement_attr,
-            ZB_FALSE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_PRESSURE_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_ZCL_ATTR_PRESSURE_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.pressure_attr.measurement_attr, ZB_FALSE);
 
         LOG_DBG("Pressure: %u", dev_ctx.pressure_attr.measurement_attr);
     }
@@ -606,14 +528,10 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
 
         // TODO: Add Min / Max
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_ZCL_CLUSTER_ID_REL_HUMIDITY_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_ZCL_ATTR_REL_HUMIDITY_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.humidity_attr.measurement_attr,
-            ZB_FALSE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_REL_HUMIDITY_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE,
+                             ZB_ZCL_ATTR_REL_HUMIDITY_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.humidity_attr.measurement_attr, ZB_FALSE);
 
         LOG_DBG("Humidity: %u", dev_ctx.humidity_attr.measurement_attr);
     }
@@ -624,14 +542,9 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
         dev_ctx.co2_attr.measurement_attr = (zb_uint16_t)evt->co2.value;
         dev_ctx.co2_attr.tolerance = (zb_uint8_t)evt->co2.tolerance;
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_BEELIGHT_CLUSTER_ID_CO2_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_BEELIGHT_ATTR_CO2_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.co2_attr.measurement_attr,
-            ZB_TRUE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_BEELIGHT_CLUSTER_ID_CO2_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_BEELIGHT_ATTR_CO2_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.co2_attr.measurement_attr, ZB_TRUE);
 
         LOG_DBG("CO2: %u", dev_ctx.co2_attr.measurement_attr);
     }
@@ -641,14 +554,9 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
         dev_ctx.iaq_attr.measurement_attr = (zb_uint16_t)evt->iaq.value;
         dev_ctx.iaq_attr.tolerance = (zb_uint8_t)evt->iaq.tolerance;
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_BEELIGHT_CLUSTER_ID_IAQ_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_BEELIGHT_ATTR_IAQ_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.iaq_attr.measurement_attr,
-            ZB_TRUE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_BEELIGHT_CLUSTER_ID_IAQ_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_BEELIGHT_ATTR_IAQ_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.iaq_attr.measurement_attr, ZB_TRUE);
 
         LOG_DBG("IAQ: %u", dev_ctx.iaq_attr.measurement_attr);
     }
@@ -658,14 +566,9 @@ static void zbus_on_env_callback(const struct zbus_channel *chan)
         dev_ctx.voc_attr.measurement_attr = (zb_uint16_t)evt->voc.value;
         dev_ctx.voc_attr.tolerance = (zb_uint8_t)evt->voc.tolerance;
 
-        ZB_ZCL_SET_ATTRIBUTE(
-            BEELIGHT_ENDPOINT,
-            ZB_BEELIGHT_CLUSTER_ID_VOC_MEASUREMENT,
-            ZB_ZCL_CLUSTER_SERVER_ROLE,
-            ZB_BEELIGHT_ATTR_VOC_MEASUREMENT_VALUE_ID,
-            (zb_uint8_t *)&dev_ctx.voc_attr.measurement_attr,
-            ZB_TRUE
-        );
+        ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_BEELIGHT_CLUSTER_ID_VOC_MEASUREMENT,
+                             ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_BEELIGHT_ATTR_VOC_MEASUREMENT_VALUE_ID,
+                             (zb_uint8_t *)&dev_ctx.voc_attr.measurement_attr, ZB_TRUE);
 
         LOG_DBG("VOC: %u", dev_ctx.voc_attr.measurement_attr);
     }
@@ -703,23 +606,14 @@ static void zbus_on_battery_callback(const struct zbus_channel *chan)
     LOG_DBG("Battery voltage: %u", dev_ctx.power_attr.voltage);
     LOG_DBG("Battery remaining: %u", dev_ctx.power_attr.percent_remaining);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_VOLTAGE_ID,
-        (zb_uint8_t *)&dev_ctx.power_attr.voltage,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE, ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_VOLTAGE_ID,
+                         (zb_uint8_t *)&dev_ctx.power_attr.voltage, ZB_FALSE);
 
-    ZB_ZCL_SET_ATTRIBUTE(
-        BEELIGHT_ENDPOINT,
-        ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
-        ZB_ZCL_CLUSTER_SERVER_ROLE,
-        ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_PERCENTAGE_REMAINING_ID,
-        (zb_uint8_t *)&dev_ctx.power_attr.percent_remaining,
-        ZB_FALSE
-    );
+    ZB_ZCL_SET_ATTRIBUTE(BEELIGHT_ENDPOINT, ZB_ZCL_CLUSTER_ID_POWER_CONFIG,
+                         ZB_ZCL_CLUSTER_SERVER_ROLE,
+                         ZB_ZCL_ATTR_POWER_CONFIG_BATTERY_PERCENTAGE_REMAINING_ID,
+                         (zb_uint8_t *)&dev_ctx.power_attr.percent_remaining, ZB_FALSE);
 }
 
 int main(void)
@@ -764,11 +658,13 @@ int main(void)
     LOG_INF("BeeLight application started");
 
 #if CONFIG_BME68X_IAQ
-    LOG_INF("BME68X IAQ support enabled - ensure that the sensor is connected and configured correctly");
+    LOG_INF("BME68X IAQ support enabled - ensure that the sensor is connected and configured "
+            "correctly");
 #endif
 
 #if CONFIG_APDS9306
-    LOG_INF("APDS9306 support enabled - ensure that the sensor is connected and configured correctly");
+    LOG_INF("APDS9306 support enabled - ensure that the sensor is connected and configured "
+            "correctly");
 #endif
 
     /* Put the MCU into power down mode */

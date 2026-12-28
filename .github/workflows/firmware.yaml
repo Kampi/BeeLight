@@ -36,14 +36,8 @@ jobs:
 
       - name: Dependencies
         run: |
-          wget https://sourceforge.net/projects/astyle/files/astyle/astyle%203.4/astyle-3.4.10.tar.bz2/download -O astyle.tar.bz2
-          tar -xf astyle.tar.bz2
-          cd astyle-3.4.10
-          mkdir -p as-gcc-exe
-          cd as-gcc-exe
-          cmake ../
-          make
-          make install
+          # Used by 'west format', the version must match the one used to format the code
+          PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install 'clang-format==23.1.*'
 
       - name: Initialize
         working-directory: BeeLight/firmware/app

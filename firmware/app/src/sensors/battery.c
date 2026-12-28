@@ -52,8 +52,9 @@ static void battery_publish(uint32_t voltage)
 }
 
 /** @brief          Measure the battery voltage.
- *                  The source depends on the board revision and is selected in the devicetree (node 'vbatt'):
- *                  Revision 1 uses a switched voltage divider, revision 3 the internal VDD input of the ADC.
+ *                  The source depends on the board revision and is selected in the
+ *                  devicetree (node 'vbatt'): Revision 1 uses a switched voltage divider,
+ *                  revision 3 the internal VDD input of the ADC.
  *  @param voltage  Pointer to the battery voltage in millivolts
  *  @return         0 when successful
  */

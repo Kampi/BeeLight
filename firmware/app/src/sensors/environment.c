@@ -29,11 +29,11 @@
 #include "events.h"
 
 #if !CONFIG_BME68X_IAQ && DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(bme688))
-#define BEELIGHT_BME688_DISABLE_GAS             1
+#define BEELIGHT_BME688_DISABLE_GAS 1
 
 /** @brief BME688 register with the run_gas bits.
  */
-#define BEELIGHT_BME688_REG_CTRL_GAS_1          0x71
+#define BEELIGHT_BME688_REG_CTRL_GAS_1 0x71
 
 static const struct i2c_dt_spec bme688_i2c = I2C_DT_SPEC_GET(DT_NODELABEL(bme688));
 #endif
@@ -59,8 +59,9 @@ static void zbus_5min_callback(const struct zbus_channel *chan)
 
     if ((bme688 != NULL) && (device_is_ready(bme688))) {
 #ifdef BEELIGHT_BME688_DISABLE_GAS
-        /* The Zephyr driver always enables the gas heater, which dominates the power consumption.
-         * Clear it before every measurement because the driver sets it again on a power up. */
+        /* The Zephyr driver always enables the gas heater, which dominates the power
+         * consumption. Clear it before every measurement because the driver sets it again
+         * on a power up. */
         ret = i2c_reg_write_byte_dt(&bme688_i2c, BEELIGHT_BME688_REG_CTRL_GAS_1, 0x00);
         if (ret != 0) {
             LOG_ERR("Failed to disable the gas heater: %d", ret);
@@ -102,7 +103,8 @@ static void zbus_5min_callback(const struct zbus_channel *chan)
                 evt.iaq.value = sensor_val.val1;
             }
 
-            /* val2 of the value channels is the fractional part, the BSEC accuracy has its own channels */
+            /* val2 of the value channels is the fractional part, */
+            /* the BSEC accuracy has its own channels */
             if (sensor_channel_get(bme688, SENSOR_CHAN_CO2_ACC, &sensor_val) == 0) {
                 evt.co2.tolerance = sensor_val.val1;
             }
@@ -117,15 +119,17 @@ static void zbus_5min_callback(const struct zbus_channel *chan)
 #endif /* CONFIG_BME68X_IAQ */
 
 #if CONFIG_BME68X_IAQ
-            /* BSEC delivers its first output only after the first sample. Until then all values
-             * are zero, so do not report them. An atmospheric pressure of 0 is never valid. */
+            /* BSEC delivers its first output only after the first sample. Until then
+             * all values are zero, so do not report them. An atmospheric pressure of 0
+             * is never valid. */
             if (evt.pressure <= 0) {
                 LOG_DBG("No BSEC output yet");
                 return;
             }
 
-            /* The first BSEC output after a start is not settled yet (temperature and humidity
-             * are off by several units), so drop it and report from the next cycle on. */
+            /* The first BSEC output after a start is not settled yet (temperature and
+             * humidity are off by several units), so drop it and report from the next
+             * cycle on. */
             if (first_output) {
                 first_output = false;
                 LOG_DBG("Drop first BSEC output");
@@ -166,7 +170,6 @@ static void zbus_5min_callback(const struct zbus_channel *chan)
     if (ret != 0) {
         LOG_ERR("Failed to publish env data: %d", ret);
     }
-
 }
 
 static int beelight_env_sensor_init(void)
