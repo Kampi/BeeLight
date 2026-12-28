@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-28
+
 **Added:**
 
 - Add a 32.768 kHz crystal (Y401) to P1.00 and P1.01
@@ -38,5 +40,9 @@
 - Update the project to the latest KiCad template and KiCad 10
 - Rename the text variable VARIANT to PCB_VARIANT
 
-[unreleased]: https://github.com/Kampi/BeeLight/compare/2.1.0...HEAD
+[unreleased]: https://github.com/Kampi/BeeLight/compare/3.0.0...HEAD
+[3.0.0]: https://github.com/Kampi/BeeLight/compare/2.1.0...3.0.0
 [2.1.0]: https://github.com/Kampi/BeeLight/compare/718af6ff59b60978bdc50ecaf49e134dc6c5a77d...2.1.0
+
+**Full Changelog**:
+https://github.com/Kampi/BeeLight/compare/2.1.0...3.0.0
